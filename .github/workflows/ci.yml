@@ -1,0 +1,105 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  static:
+    name: lint, format, build, typecheck, unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6.0.10
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm format:check
+      - run: pnpm build
+      - run: pnpm lint
+      - run: pnpm typecheck
+      # Vitest, the CLI tests and the release script tests.
+      - run: pnpm test
+      - run: node --test scripts/*.test.mjs
+      # MCP Apps isolation in the Chrome of the runner, headless, on two loopback origins.
+      - run: pnpm test:browser
+
+  ember:
+    name: ember ${{ matrix.ember }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # The latest stable release and the previous LTS.
+        ember: ['7.3', '6.12']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6.0.10
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: pnpm
+      # Put directly under the top-level `overrides:` of pnpm-workspace.yaml, so the dev copy
+      # of the packages and the test app use one ember-source.
+      - name: Pin ember-source ${{ matrix.ember }}
+        if: matrix.ember != '7.3'
+        run: |
+          sed -i "s/^overrides:$/&\n  ember-source: ~${{ matrix.ember }}.0/" pnpm-workspace.yaml
+          grep -n ember-source pnpm-workspace.yaml
+          pnpm install --no-frozen-lockfile
+      - run: pnpm install --frozen-lockfile
+        if: matrix.ember == '7.3'
+      - run: pnpm build
+      # The suite runs in the Chrome of the runner.
+      - run: pnpm test:ember
+
+  # The guide: its typecheck, and its tests (each page rendered and audited, each example's
+  # test), then the build that pages.yml deploys, under /ember-marquetry/guide/.
+  guide:
+    name: guide (each example and page)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6.0.10
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm --filter docs-app typecheck
+      - run: pnpm test:guide
+      - run: pnpm guide:build
+      - name: Check the base path and the 404 page
+        run: |
+          grep -q 'src="/ember-marquetry/guide/assets/' docs/site/guide/index.html
+          cmp docs/site/guide/index.html docs/site/404.html
+
+  examples:
+    name: example (${{ matrix.example }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        example: [ember-vite-basic, ember-classic]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6.0.10
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      # The smoke test runs in the Chrome of the runner.
+      - run: pnpm --filter ${{ matrix.example }} test

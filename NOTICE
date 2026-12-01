@@ -1,0 +1,13 @@
+Marquetry
+Copyright (c) 2026 Joe Gaudet. MIT licensed; see LICENSE.md.
+
+Marquetry is an original design. Two projects gave it ideas and formats, and Marquetry copies
+no code from them:
+
+- json-render (Vercel, Apache 2.0): the idea of a catalog that limits a model, a flat element
+  map, and a spec that streams as JSON Lines of RFC 6902 patches.
+- A2UI (Google, Apache 2.0): the v0.9 message format that @ember-marquetry/a2ui reads.
+
+@ember-marquetry/ag-ui reads the event format of the AG-UI protocol, and
+@ember-marquetry/ai-sdk reads the UI message stream format of the Vercel AI SDK. Marquetry
+depends on neither package.

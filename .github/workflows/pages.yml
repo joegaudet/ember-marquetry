@@ -1,0 +1,59 @@
+name: pages
+
+# Publishes docs/site to GitHub Pages at joegaudet.com/ember-marquetry/: the marketing page, styled
+# with Joinery's CSS (copied into docs/site/joinery by `pnpm site:css`), plus the demo (built
+# from test-app into docs/site/demo) and the guide (built from docs-app into docs/site/guide,
+# with docs/site/404.html so the deep links of the guide load).
+#
+# It deploys only once the repository's Pages source is set to "GitHub Actions" (Settings,
+# Pages). That's a repository setting, so the maintainer sets it.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/site/**'
+      - 'test-app/app/**'
+      - 'test-app/index.html'
+      - 'test-app/public/**'
+      - 'docs-app/**'
+      - 'recordings/**'
+      - 'packages/*/src/**'
+      - 'scripts/gen-*.mjs'
+      - 'scripts/site-css.mjs'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6.0.10
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          # No `cache: pnpm`: this job deploys the demo, where visitors paste API keys. Unprivileged
+          # jobs can write that store, so a deploy job never restores it.
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm site:css
+      - run: pnpm demo:build
+      - run: pnpm guide:build
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
+        with:
+          path: docs/site
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5

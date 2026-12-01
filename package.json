@@ -1,0 +1,49 @@
+{
+  "name": "ember-marquetry-monorepo",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "license": "MIT",
+  "scripts": {
+    "build": "tsc --build --force && pnpm -r --filter './packages/*' run build",
+    "typecheck": "tsc --build && tsc -p tsconfig.tools.json && tsc -p examples/server-node && pnpm --filter @ember-marquetry/ember --filter @ember-marquetry/test-support --filter @ember-marquetry/joinery --filter @ember-marquetry/formwright --filter @ember-marquetry/inspector --filter @ember-marquetry/chat --filter test-app --filter docs-app run typecheck",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run && node --test packages/cli/tests/*.test.mjs",
+    "clean": "rm -rf packages/*/dist packages/*/declarations packages/*/*.tsbuildinfo test-app/dist test-app/tmp",
+    "test:ember": "pnpm --filter test-app test",
+    "release": "pnpm build && node scripts/publish.mjs",
+    "changeset": "changeset",
+    "test:scripts": "node --test scripts/*.test.mjs",
+    "test:browser": "node --test packages/mcp-apps/tests-browser/*.test.mjs",
+    "guide:build": "pnpm --filter docs-app run build",
+    "guide:start": "pnpm --filter docs-app start",
+    "docs:build": "pnpm guide:build",
+    "test:guide": "pnpm --filter docs-app test",
+    "demo:build": "pnpm --filter test-app run build:demo",
+    "site:css": "node scripts/site-css.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.3",
+    "eslint": "^10.12.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-ember": "^13.6.1",
+    "globals": "^16.4.0",
+    "prettier": "^3.9.10",
+    "prettier-plugin-ember-template-tag": "^2.1.8",
+    "tsup": "^8.5.1",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.71.2",
+    "vite": "^8.3.4",
+    "vitest": "^5.0.4",
+    "zod": "^4.1.0",
+    "@changesets/cli": "^3.0.3",
+    "playwright": "1.65.1"
+  }
+}
