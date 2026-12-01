@@ -1,0 +1,43 @@
+{
+  "name": "ember-marquetry",
+  "version": "0.0.0",
+  "description": "Copy Marquetry's Joinery components into your Ember app, and update them.",
+  "keywords": [
+    "ember",
+    "generative-ui",
+    "cli",
+    "ui-components",
+    "joinery"
+  ],
+  "license": "MIT",
+  "author": "Joe Gaudet <joe@joegaudet.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/joegaudet/ember-marquetry.git",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://joegaudet.com/ember-marquetry/",
+  "bugs": "https://github.com/joegaudet/ember-marquetry/issues",
+  "type": "module",
+  "bin": {
+    "ember-marquetry": "./bin/ember-marquetry.mjs"
+  },
+  "exports": {
+    ".": "./lib/cli.mjs"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "registry",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE.md"
+  ],
+  "scripts": {
+    "build": "node lib/build-registry.mjs",
+    "prepack": "node lib/build-registry.mjs"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}
