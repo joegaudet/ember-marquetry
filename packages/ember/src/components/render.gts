@@ -1,0 +1,346 @@
+import Component from '@glimmer/component'
+import { tracked } from '@glimmer/tracking'
+import { isDestroying } from '@ember/destroyable'
+import { waitForPromise } from '@ember/test-waiters'
+import type { ComponentLike } from '@glint/template'
+import {
+  actionCalls,
+  applyPatch,
+  isStateAction,
+  resolveAction,
+  stateActionPatches,
+  type PatchOp,
+  type Scope,
+  type Spec,
+} from '@ember-marquetry/core'
+import type { RenderCatalog, RenderContext, RepeatScope } from '../context.ts'
+import { MarquetryError } from '../errors.ts'
+import { translate } from '../i18n.ts'
+import { messages } from '../messages.ts'
+import type { Registry } from '../registry.ts'
+import { isObject, StateStore, type State } from '../state-store.ts'
+import { Confirm, type ConfirmSignature } from './confirm.gts'
+import { MarquetryElement } from './element.gts'
+import { Fallback, type FallbackSignature } from './fallback.gts'
+import { Skeleton, type SkeletonSignature } from './skeleton.gts'
+
+/** What a handler gets with the params. */
+export interface ActionContext {
+  /** The id of the spec element that started the action. */
+  elementId: string
+  /** The name of the event. */
+  event: string
+  /** What the component gave to `@emit`. */
+  detail: unknown
+  /** The state when the action started. */
+  state: State
+}
+
+/** A handler for a catalog action. The params are the output of the schema of the action. */
+export type ActionHandler = (
+  params: Record<string, unknown>,
+  context: ActionContext,
+) => unknown | Promise<unknown>
+
+/** What `@onAction` gets after each action: `result`, or `error` when the handler failed. */
+export interface ActionEvent {
+  action: string
+  params: Record<string, unknown>
+  elementId: string
+  event: string
+  detail: unknown
+  result?: unknown
+  error?: unknown
+}
+
+export interface RenderSignature {
+  Args: {
+    spec: Spec
+    catalog: RenderCatalog
+    registry: Registry
+    /** True while the stream is open. An element that did not arrive yet shows a skeleton. */
+    streaming?: boolean
+    /** Controlled state. Pass it together with `@onStateChange`. */
+    state?: State
+    /** Uncontrolled state: the first state. Default: the state of the spec. */
+    defaultState?: State
+    /** Runs after each change, with the new state and the patches that made it. */
+    onStateChange?: (state: State, patches: PatchOp[]) => void
+    /** Catalog action name to handler. */
+    actions?: Record<string, ActionHandler>
+    onAction?: (event: ActionEvent) => void
+    onError?: (error: MarquetryError) => void
+    Fallback?: ComponentLike<FallbackSignature>
+    Skeleton?: ComponentLike<SkeletonSignature>
+    Confirm?: ComponentLike<ConfirmSignature>
+    fallbackLabel?: string
+    skeletonLabel?: string
+    /** The title of the confirm dialog for an action that has no title in the catalog. */
+    confirmTitle?: string
+    confirmLabel?: string
+    cancelLabel?: string
+  }
+}
+
+interface PendingConfirm {
+  title: string
+  description: string | undefined
+  action: string
+  params: Record<string, unknown>
+  resolve: (agreed: boolean) => void
+}
+
+const NO_ANCESTORS: readonly string[] = Object.freeze([])
+
+/**
+ * Renders a spec with the components of a registry.
+ *
+ *   <Render @spec={{this.generation.spec}} @catalog={{catalog}} @registry={{registry}}
+ *     @streaming={{this.generation.isStreaming}} @actions={{this.actions}} />
+ */
+export class Render extends Component<RenderSignature> implements RenderContext {
+  // The store is not tracked: `version` tells the readers of a write.
+  @tracked version = 0
+  // A render reads the state, and the owner can change tracked state in the callback.
+  readonly store = new StateStore((state, patches) =>
+    this.later(() => this.args.onStateChange?.(state, patches)),
+  )
+
+  @tracked pending: PendingConfirm | null = null
+  readonly #reported = new Set<string>()
+
+  get spec(): Spec {
+    return this.args.spec
+  }
+
+  get catalog(): RenderCatalog {
+    return this.args.catalog
+  }
+
+  get registry(): Registry {
+    return this.args.registry
+  }
+
+  get streaming(): boolean {
+    return this.args.streaming ?? false
+  }
+
+  get hasRoot(): boolean {
+    return typeof this.spec.root === 'string'
+  }
+
+  get rootId(): string {
+    return this.spec.root ?? ''
+  }
+
+  get Fallback(): ComponentLike<FallbackSignature> {
+    return this.args.Fallback ?? Fallback
+  }
+
+  get Skeleton(): ComponentLike<SkeletonSignature> {
+    return this.args.Skeleton ?? Skeleton
+  }
+
+  get Confirm(): ComponentLike<ConfirmSignature> {
+    return this.args.Confirm ?? Confirm
+  }
+
+  get fallbackLabel(): string {
+    return this.args.fallbackLabel ?? translate(this, messages.fallbackLabel)
+  }
+
+  get skeletonLabel(): string {
+    return this.args.skeletonLabel ?? translate(this, messages.skeletonLabel)
+  }
+
+  get confirmLabel(): string {
+    return this.args.confirmLabel ?? translate(this, messages.confirmLabel)
+  }
+
+  get cancelLabel(): string {
+    return this.args.cancelLabel ?? translate(this, messages.cancelLabel)
+  }
+
+  /** The state: `@state` when the owner controls it, else the state of this component. */
+  get state(): State {
+    void this.version
+    return this.store.read(this.spec.state, this.args.defaultState, this.args.state)
+  }
+
+  /** Runs `callback` after the render. `settled()` waits for it. */
+  later(callback: () => void): void {
+    void waitForPromise(
+      Promise.resolve().then(() => {
+        if (!isDestroying(this)) callback()
+      }),
+    )
+  }
+
+  /** Applies patches from the user to the state. Throws when a patch does not fit. */
+  commit(patches: PatchOp[]): void {
+    if (patches.length === 0) return
+    let next: unknown = this.state
+    for (const patch of patches) next = applyPatch(next, patch)
+    if (!isObject(next)) throw new Error('The state must be an object')
+    if (this.args.state === undefined) {
+      this.store.write(next)
+      this.version++
+    }
+    this.args.onStateChange?.(next, patches)
+  }
+
+  report(error: MarquetryError): void {
+    // A component can report more than one problem, so the key of its report has the message.
+    const message = error.code === 'component-error' ? error.message : ''
+    const key = `${error.elementId ?? ''}\n${error.code}\n${message}`
+    if (this.#reported.has(key)) return
+    this.#reported.add(key)
+    this.later(() => this.args.onError?.(error))
+  }
+
+  write(id: string, path: string, value: unknown): void {
+    try {
+      this.commit([{ op: 'replace', path, value }])
+    } catch (cause) {
+      this.args.onError?.(
+        new MarquetryError('state-failed', `"${id}" cannot write the state at "${path}"`, {
+          elementId: id,
+          cause,
+        }),
+      )
+    }
+  }
+
+  async emit(
+    id: string,
+    event: string,
+    detail: unknown,
+    repeat: RepeatScope | undefined,
+  ): Promise<void> {
+    const element = Object.hasOwn(this.spec.elements, id) ? this.spec.elements[id] : undefined
+    const on: unknown = element?.on
+    const calls = isObject(on) && Object.hasOwn(on, event) ? actionCalls(element?.on?.[event]) : []
+    const fail = (error: MarquetryError) => this.args.onError?.(error)
+
+    for (const call of calls) {
+      if (isDestroying(this)) return
+      const action = String(call?.action)
+      const scope: Scope = { state: this.state, ...repeat }
+      const base = { action, elementId: id, event, detail }
+
+      if (isStateAction(action)) {
+        // Resolve with the state before this action, as the patches do.
+        let params: Record<string, unknown>
+        try {
+          params = resolveAction(call, scope).params
+          this.commit(stateActionPatches(call, scope))
+        } catch (cause) {
+          const message = cause instanceof Error ? cause.message : `${action} failed`
+          return fail(new MarquetryError('state-failed', message, { elementId: id, action, cause }))
+        }
+        this.args.onAction?.({ ...base, params, result: undefined })
+        continue
+      }
+
+      const valid = this.catalog.validateAction(action, resolveAction(call, scope).params)
+      if (!valid.ok) {
+        const unknown = valid.issues[0]?.code === 'unknown-action'
+        return fail(
+          new MarquetryError(
+            unknown ? 'unknown-action' : 'invalid-params',
+            unknown
+              ? `"${action}" is not in the catalog`
+              : `The params of "${action}" are not valid`,
+            { elementId: id, action, issues: valid.issues },
+          ),
+        )
+      }
+      const params = valid.props
+      const handlers = this.args.actions
+      const handler = handlers && Object.hasOwn(handlers, action) ? handlers[action] : undefined
+      if (!handler) {
+        return fail(
+          new MarquetryError('missing-handler', `"${action}" has no handler in @actions`, {
+            elementId: id,
+            action,
+          }),
+        )
+      }
+      const confirm = this.catalog.actions[action]?.confirm
+      if (confirm && !(await this.ask(action, params, confirm))) return
+
+      let result: unknown
+      try {
+        // `settled()` waits for the handler. It does not wait for the answer in the dialog.
+        result = await waitForPromise(
+          Promise.resolve(handler(params, { elementId: id, event, detail, state: this.state })),
+        )
+      } catch (error) {
+        this.args.onAction?.({ ...base, params, error })
+        return fail(
+          new MarquetryError('action-failed', `The handler of "${action}" failed`, {
+            elementId: id,
+            action,
+            cause: error,
+          }),
+        )
+      }
+      this.args.onAction?.({ ...base, params, result })
+    }
+  }
+
+  /** Shows the confirm dialog, and resolves with the answer of the user. */
+  ask(
+    action: string,
+    params: Record<string, unknown>,
+    confirm: true | { title?: string; description?: string },
+  ): Promise<boolean> {
+    const options = confirm === true ? {} : confirm
+    // One question at a time: a new question refuses the question that waits.
+    this.pending?.resolve(false)
+    return new Promise(resolve => {
+      this.pending = {
+        title: options.title ?? this.args.confirmTitle ?? translate(this, messages.confirmTitle),
+        description: options.description,
+        action,
+        params,
+        resolve,
+      }
+    })
+  }
+
+  answer(agreed: boolean): void {
+    const pending = this.pending
+    this.pending = null
+    pending?.resolve(agreed)
+  }
+
+  agree = () => this.answer(true)
+  refuse = () => this.answer(false)
+
+  override willDestroy(): void {
+    super.willDestroy()
+    this.pending?.resolve(false)
+  }
+
+  <template>
+    {{#if this.hasRoot}}
+      <MarquetryElement @id={{this.rootId}} @context={{this}} @ancestors={{NO_ANCESTORS}} />
+    {{else if this.streaming}}
+      <this.Skeleton data-test-mq-skeleton="" @id="" @label={{this.skeletonLabel}} />
+    {{/if}}
+    {{#if this.pending}}
+      <this.Confirm
+        data-test-mq-confirm
+        @title={{this.pending.title}}
+        @description={{this.pending.description}}
+        @confirmLabel={{this.confirmLabel}}
+        @cancelLabel={{this.cancelLabel}}
+        @action={{this.pending.action}}
+        @params={{this.pending.params}}
+        @onConfirm={{this.agree}}
+        @onCancel={{this.refuse}}
+      />
+    {{/if}}
+  </template>
+}
