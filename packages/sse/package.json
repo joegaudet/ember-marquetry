@@ -1,0 +1,50 @@
+{
+  "name": "@ember-marquetry/sse",
+  "version": "0.0.0",
+  "description": "A plain fetch client for Marquetry: reads a JSONL or SSE endpoint and gives the stream to the spec compiler.",
+  "keywords": [
+    "generative-ui",
+    "genui",
+    "llm",
+    "ember",
+    "json-patch",
+    "streaming"
+  ],
+  "license": "MIT",
+  "author": "Joe Gaudet joe@joegaudet.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/joegaudet/ember-marquetry.git",
+    "directory": "packages/sse"
+  },
+  "homepage": "https://joegaudet.com/ember-marquetry/",
+  "bugs": "https://github.com/joegaudet/ember-marquetry/issues",
+  "type": "module",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md",
+    "README.md",
+    "LICENSE.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "dependencies": {
+    "@ember-marquetry/core": "workspace:*"
+  }
+}
