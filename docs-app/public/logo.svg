@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="t">
+  <title id="t">Marquetry</title>
+  <style>
+    .a { stop-color: #0f766e; }
+    .b { stop-color: #134e4a; }
+    @media (prefers-color-scheme: dark) {
+      .a { stop-color: #14b8a6; }
+      .b { stop-color: #115e59; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop class="a" offset="0"/>
+      <stop class="b" offset="1"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#g)"/>
+  <!-- a marquetry star: eight inlaid points in two veneers -->
+  <path d="M32 8L36 28L32 32L28 28Z M56 32L36 36L32 32L36 28Z M32 56L28 36L32 32L36 36Z M8 32L28 28L32 32L28 36Z" fill="#fff"/>
+  <path d="M49 15L37 31L32 32L33 27Z M49 49L33 37L32 32L37 33Z M15 49L27 33L32 32L31 37Z M15 15L31 27L32 32L27 31Z" fill="#fff" fill-opacity="0.55"/>
+</svg>

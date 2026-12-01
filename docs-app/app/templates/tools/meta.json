@@ -1,0 +1,1 @@
+{ "order": ["server-node", "server-rails", "inspector", "eslint-plugin", "skills", "copy-cli"] }

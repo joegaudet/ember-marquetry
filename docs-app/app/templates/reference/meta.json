@@ -1,0 +1,17 @@
+{
+  "order": [
+    "core",
+    "ember",
+    "joinery",
+    "formwright",
+    "chat",
+    "markdown",
+    "sse",
+    "ai-sdk",
+    "ag-ui",
+    "a2ui",
+    "mcp-apps",
+    "inspector",
+    "test-support"
+  ]
+}
