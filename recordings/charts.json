@@ -1,0 +1,240 @@
+{
+  "format": "marquetry-recording",
+  "version": 1,
+  "source": "scripted",
+  "prompt": "Show the visits of the last six months by device, and the share of each browser.",
+  "chunks": [
+    {
+      "at": 350,
+      "text": "{\"op\":\"add\",\"path\":\"/root\",\"va"
+    },
+    {
+      "at": 368,
+      "text": "lue\":\"page\"}\n{\"op\":\"add\",\"path"
+    },
+    {
+      "at": 386,
+      "text": "\":\"/elements/page\",\"value\":{\"t"
+    },
+    {
+      "at": 404,
+      "text": "ype\":\"Stack\",\"props\":{\"gap\":4}"
+    },
+    {
+      "at": 422,
+      "text": ",\"children\":[\"visits-card\",\"br"
+    },
+    {
+      "at": 440,
+      "text": "owsers-card\"]}}\n{\"op\":\"add\",\"p"
+    },
+    {
+      "at": 458,
+      "text": "ath\":\"/state/visits\",\"value\":["
+    },
+    {
+      "at": 476,
+      "text": "{\"month\":\"January\",\"desktop\":1"
+    },
+    {
+      "at": 494,
+      "text": "86,\"mobile\":80},{\"month\":\"Febr"
+    },
+    {
+      "at": 512,
+      "text": "uary\",\"desktop\":305,\"mobile\":2"
+    },
+    {
+      "at": 530,
+      "text": "00},{\"month\":\"March\",\"desktop\""
+    },
+    {
+      "at": 548,
+      "text": ":237,\"mobile\":120},{\"month\":\"A"
+    },
+    {
+      "at": 566,
+      "text": "pril\",\"desktop\":73,\"mobile\":19"
+    },
+    {
+      "at": 584,
+      "text": "0},{\"month\":\"May\",\"desktop\":20"
+    },
+    {
+      "at": 602,
+      "text": "9,\"mobile\":130},{\"month\":\"June"
+    },
+    {
+      "at": 620,
+      "text": "\",\"desktop\":214,\"mobile\":140}]"
+    },
+    {
+      "at": 638,
+      "text": "}\n{\"op\":\"add\",\"path\":\"/state/b"
+    },
+    {
+      "at": 656,
+      "text": "rowsers\",\"value\":[{\"browser\":\""
+    },
+    {
+      "at": 674,
+      "text": "chrome\",\"visitors\":275},{\"brow"
+    },
+    {
+      "at": 692,
+      "text": "ser\":\"safari\",\"visitors\":200},"
+    },
+    {
+      "at": 710,
+      "text": "{\"browser\":\"firefox\",\"visitors"
+    },
+    {
+      "at": 728,
+      "text": "\":187},{\"browser\":\"other\",\"vis"
+    },
+    {
+      "at": 746,
+      "text": "itors\":90}]}\n{\"op\":\"add\",\"path"
+    },
+    {
+      "at": 764,
+      "text": "\":\"/elements/visits-card\",\"val"
+    },
+    {
+      "at": 782,
+      "text": "ue\":{\"type\":\"Card\",\"props\":{\"t"
+    },
+    {
+      "at": 800,
+      "text": "itle\":\"Visits\",\"description\":\""
+    },
+    {
+      "at": 818,
+      "text": "January to June, by device.\"},"
+    },
+    {
+      "at": 836,
+      "text": "\"children\":[\"visits\"]}}\n{\"op\":"
+    },
+    {
+      "at": 854,
+      "text": "\"add\",\"path\":\"/elements/visits"
+    },
+    {
+      "at": 872,
+      "text": "\",\"value\":{\"type\":\"BarChart\",\""
+    },
+    {
+      "at": 890,
+      "text": "props\":{\"title\":\"Visits by mon"
+    },
+    {
+      "at": 908,
+      "text": "th and device\",\"data\":{\"$state"
+    },
+    {
+      "at": 926,
+      "text": "\":\"/visits\"},\"xKey\":\"month\",\"l"
+    },
+    {
+      "at": 944,
+      "text": "egend\":true,\"series\":[{\"key\":\""
+    },
+    {
+      "at": 962,
+      "text": "desktop\",\"label\":\"Desktop\",\"co"
+    },
+    {
+      "at": 980,
+      "text": "lor\":\"chart-1\"},{\"key\":\"mobile"
+    },
+    {
+      "at": 998,
+      "text": "\",\"label\":\"Mobile\",\"color\":\"ch"
+    },
+    {
+      "at": 1016,
+      "text": "art-2\"}]}}}\n{\"op\":\"add\",\"path\""
+    },
+    {
+      "at": 1034,
+      "text": ":\"/elements/browsers-card\",\"va"
+    },
+    {
+      "at": 1052,
+      "text": "lue\":{\"type\":\"Card\",\"props\":{\""
+    },
+    {
+      "at": 1070,
+      "text": "title\":\"Browsers\",\"description"
+    },
+    {
+      "at": 1088,
+      "text": "\":\"The share of visitors by br"
+    },
+    {
+      "at": 1106,
+      "text": "owser.\"},\"children\":[\"browsers"
+    },
+    {
+      "at": 1124,
+      "text": "\"]}}\n{\"op\":\"add\",\"path\":\"/elem"
+    },
+    {
+      "at": 1142,
+      "text": "ents/browsers\",\"value\":{\"type\""
+    },
+    {
+      "at": 1160,
+      "text": ":\"PieChart\",\"props\":{\"title\":\""
+    },
+    {
+      "at": 1178,
+      "text": "Visitors by browser\",\"data\":{\""
+    },
+    {
+      "at": 1196,
+      "text": "$state\":\"/browsers\"},\"nameKey\""
+    },
+    {
+      "at": 1214,
+      "text": ":\"browser\",\"valueKey\":\"visitor"
+    },
+    {
+      "at": 1232,
+      "text": "s\",\"donut\":true,\"legend\":true,"
+    },
+    {
+      "at": 1250,
+      "text": "\"categories\":[{\"key\":\"chrome\","
+    },
+    {
+      "at": 1268,
+      "text": "\"label\":\"Chrome\",\"color\":\"char"
+    },
+    {
+      "at": 1286,
+      "text": "t-1\"},{\"key\":\"safari\",\"label\":"
+    },
+    {
+      "at": 1304,
+      "text": "\"Safari\",\"color\":\"chart-2\"},{\""
+    },
+    {
+      "at": 1322,
+      "text": "key\":\"firefox\",\"label\":\"Firefo"
+    },
+    {
+      "at": 1340,
+      "text": "x\",\"color\":\"chart-3\"},{\"key\":\""
+    },
+    {
+      "at": 1358,
+      "text": "other\",\"label\":\"Other\",\"color\""
+    },
+    {
+      "at": 1376,
+      "text": ":\"chart-4\"}]}}}\n"
+    }
+  ]
+}

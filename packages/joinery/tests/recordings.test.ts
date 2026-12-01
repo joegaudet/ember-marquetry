@@ -1,0 +1,71 @@
+import { readdirSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { compileSpec, defineCatalog } from '@ember-marquetry/core'
+import { describe, expect, it } from 'vitest'
+import { z } from 'zod'
+import { chartDefinitions } from '../src/add-ons/chart/catalog.ts'
+import { chatDefinitions } from '../src/catalog/chat.ts'
+import { displayDefinitions } from '../src/catalog/display.ts'
+import { inputsDefinitions } from '../src/catalog/inputs.ts'
+import { layoutDefinitions } from '../src/catalog/layout.ts'
+import { menusDefinitions } from '../src/catalog/menus.ts'
+import { overlaysDefinitions } from '../src/catalog/overlays.ts'
+import { validateGridAreas } from '../src/grid-check.ts'
+import { catalogContext } from '../src/options.ts'
+
+const context = catalogContext()
+// The catalog of the demo: the Joinery catalog, the chart add-on and the actions of the demo app.
+const catalog = defineCatalog({
+  components: {
+    ...layoutDefinitions(context),
+    ...displayDefinitions(context),
+    ...inputsDefinitions(context),
+    ...overlaysDefinitions(context),
+    ...menusDefinitions(context),
+    ...chatDefinitions(context),
+    ...chartDefinitions(),
+  },
+  actions: {
+    createAccount: {
+      description: 'Creates the account.',
+      params: z.strictObject({ name: z.string(), email: z.string(), plan: z.string() }),
+    },
+  },
+})
+
+const dir = join(import.meta.dirname, '../../../recordings')
+const files = readdirSync(dir).filter(file => file.endsWith('.json'))
+
+interface Recording {
+  format: string
+  version: number
+  source: string
+  prompt: string
+  chunks: { at: number; text: string }[]
+}
+
+describe('the recordings', () => {
+  it('exist', () => {
+    expect(files.length).toBeGreaterThan(0)
+  })
+
+  for (const file of files) {
+    it(`${file} is a recording whose spec fits the catalog`, () => {
+      const recording = JSON.parse(readFileSync(join(dir, file), 'utf8')) as Recording
+      expect(recording.format).toBe('marquetry-recording')
+      expect(recording.version).toBe(1)
+      expect(['model', 'scripted']).toContain(recording.source)
+      expect(recording.prompt).toBeTruthy()
+      const times = recording.chunks.map(chunk => chunk.at)
+      expect(times).toEqual([...times].sort((a, b) => a - b))
+
+      const { spec, errors } = compileSpec(recording.chunks.map(chunk => chunk.text).join(''))
+      // `packages/formwright/tests/recordings.test.ts` checks the recordings with a form.
+      const forms = ['Form', 'Field', 'Fieldset']
+      if (Object.values(spec.elements).some(element => forms.includes(String(element.type)))) return
+      expect(errors).toEqual([])
+      expect(catalog.validate(spec)).toEqual([])
+      expect(validateGridAreas(spec)).toEqual([])
+    })
+  }
+})

@@ -1,0 +1,3 @@
+{"version":"v0.9.1","createSurface":{"surfaceId":"user_profile_card","catalogId":"https://a2ui.org/specification/v0_9_1/catalogs/basic/catalog.json","theme":{"primaryColor":"#00BFFF"},"sendDataModel":true}}
+{"version":"v0.9.1","updateComponents":{"surfaceId":"user_profile_card","components":[{"id":"root","component":"Column","children":["user_name","user_title"]},{"id":"user_name","component":"Text","text":"John Doe"},{"id":"user_title","component":"Text","text":"Software Engineer"}]}}
+{"version":"v0.9.1","updateDataModel":{"surfaceId":"user_profile_card","path":"/user/name","value":"Jane Doe"}}

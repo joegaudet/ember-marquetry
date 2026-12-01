@@ -1,0 +1,173 @@
+import {
+  ArrowDown,
+  ArrowLeft,
+  ArrowRight,
+  ArrowUp,
+  Bell,
+  Calendar,
+  ChartBar,
+  ChartLine,
+  ChartPie,
+  Check,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  ChevronUp,
+  CircleAlert,
+  CircleCheck,
+  CircleHelp,
+  CircleX,
+  Clock,
+  Copy,
+  CreditCard,
+  DollarSign,
+  Download,
+  Ellipsis,
+  ExternalLink,
+  Eye,
+  EyeOff,
+  File,
+  FileText,
+  Filter,
+  Folder,
+  Globe,
+  Heart,
+  House,
+  Image,
+  Info,
+  Link,
+  Lock,
+  LogIn,
+  LogOut,
+  Mail,
+  MapPin,
+  Menu,
+  MessageSquare,
+  Minus,
+  Moon,
+  Package,
+  Pencil,
+  Phone,
+  Play,
+  Plus,
+  RefreshCw,
+  Save,
+  Search,
+  Send,
+  Settings,
+  Share2,
+  ShoppingCart,
+  Sparkles,
+  Star,
+  Sun,
+  Trash2,
+  TrendingDown,
+  TrendingUp,
+  TriangleAlert,
+  Upload,
+  User,
+  Users,
+  X,
+  Zap,
+} from 'lucide'
+import type { IconNode } from '@ember-joinery/ember'
+
+/**
+ * The curated icons. Each icon is one import, so a build does not get all of lucide. The names
+ * are the lucide names.
+ */
+const curated = new Map<string, IconNode>([
+  ['arrow-down', ArrowDown],
+  ['arrow-left', ArrowLeft],
+  ['arrow-right', ArrowRight],
+  ['arrow-up', ArrowUp],
+  ['bell', Bell],
+  ['calendar', Calendar],
+  ['chart-bar', ChartBar],
+  ['chart-line', ChartLine],
+  ['chart-pie', ChartPie],
+  ['check', Check],
+  ['chevron-down', ChevronDown],
+  ['chevron-left', ChevronLeft],
+  ['chevron-right', ChevronRight],
+  ['chevron-up', ChevronUp],
+  ['circle-alert', CircleAlert],
+  ['circle-check', CircleCheck],
+  ['circle-help', CircleHelp],
+  ['circle-x', CircleX],
+  ['clock', Clock],
+  ['copy', Copy],
+  ['credit-card', CreditCard],
+  ['dollar-sign', DollarSign],
+  ['download', Download],
+  ['ellipsis', Ellipsis],
+  ['external-link', ExternalLink],
+  ['eye', Eye],
+  ['eye-off', EyeOff],
+  ['file', File],
+  ['file-text', FileText],
+  ['filter', Filter],
+  ['folder', Folder],
+  ['globe', Globe],
+  ['heart', Heart],
+  ['house', House],
+  ['image', Image],
+  ['info', Info],
+  ['link', Link],
+  ['lock', Lock],
+  ['log-in', LogIn],
+  ['log-out', LogOut],
+  ['mail', Mail],
+  ['map-pin', MapPin],
+  ['menu', Menu],
+  ['message-square', MessageSquare],
+  ['minus', Minus],
+  ['moon', Moon],
+  ['package', Package],
+  ['pencil', Pencil],
+  ['phone', Phone],
+  ['play', Play],
+  ['plus', Plus],
+  ['refresh-cw', RefreshCw],
+  ['save', Save],
+  ['search', Search],
+  ['send', Send],
+  ['settings', Settings],
+  ['share-2', Share2],
+  ['shopping-cart', ShoppingCart],
+  ['sparkles', Sparkles],
+  ['star', Star],
+  ['sun', Sun],
+  ['trash-2', Trash2],
+  ['trending-down', TrendingDown],
+  ['trending-up', TrendingUp],
+  ['triangle-alert', TriangleAlert],
+  ['upload', Upload],
+  ['user', User],
+  ['users', Users],
+  ['x', X],
+  ['zap', Zap],
+])
+
+/** The icons that `createJoineryCatalog({ icons })` added. */
+const added = new Map<string, IconNode>()
+
+/** The names of the curated icons. */
+export function iconNames(): string[] {
+  return [...curated.keys()]
+}
+
+/** The icon for a name, or `undefined` for a name that is not in the maps. */
+export function resolveIcon(name: string | undefined): IconNode | undefined {
+  return name === undefined ? undefined : (added.get(name) ?? curated.get(name))
+}
+
+/**
+ * Adds icons for the registry components. `createJoineryCatalog({ icons })` calls this.
+ *
+ * shortcut: one map for the page, so two catalogs cannot give one name to two icons. Change
+ * this to a map for each registry when an app needs that.
+ */
+export function registerIcons(more: Readonly<Record<string, IconNode>>): void {
+  for (const name of Object.keys(more)) added.set(name, more[name]!)
+}
