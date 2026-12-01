@@ -1,0 +1,218 @@
+body {
+  margin: 0;
+  font:
+    16px/1.5 system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+}
+
+main {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+/* The live page: a prompt panel and a wide canvas. */
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+main.live {
+  max-width: 90rem;
+  padding: 1.5rem;
+}
+
+.live-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.live-header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  letter-spacing: -0.01em;
+}
+
+.live-header p {
+  margin: 0.25rem 0 0;
+}
+
+.live-muted {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+.live-body {
+  display: grid;
+  grid-template-columns: minmax(18rem, 22rem) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.live-panel {
+  position: sticky;
+  top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.live-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.live-hint {
+  margin: 0;
+}
+
+.live-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.live-examples h2 {
+  margin: 0 0 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.live-examples ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.live-example {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) - 2px);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.875rem;
+  text-align: start;
+  cursor: pointer;
+}
+
+.live-example:hover {
+  background: var(--muted);
+}
+
+.live-example:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.live-error {
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) - 2px);
+  font-size: 0.875rem;
+}
+
+.live-canvas {
+  min-height: 32rem;
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--muted);
+}
+
+.live-prompt {
+  color: var(--foreground);
+  margin: 0 0 1rem;
+  font-style: italic;
+}
+
+.live-surface {
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  background: var(--background);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 6%);
+}
+
+.live-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 29rem;
+  color: var(--foreground);
+  text-align: center;
+}
+
+@media (max-width: 56rem) {
+  .live-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .live-panel {
+    position: static;
+  }
+
+  .live-canvas {
+    min-height: 16rem;
+    padding: 1rem;
+  }
+
+  .live-empty {
+    min-height: 13rem;
+  }
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+.live-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.live-theme {
+  display: inline-flex;
+  padding: 0.125rem;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) - 2px);
+}
+
+.live-theme-option {
+  padding: 0.25rem 0.625rem;
+  border: 0;
+  border-radius: calc(var(--radius) - 4px);
+  background: transparent;
+  color: var(--foreground);
+  font: inherit;
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+
+.live-theme-option[aria-pressed='true'] {
+  background: var(--secondary);
+  font-weight: 600;
+}
+
+.live-theme-option:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 1px;
+}
