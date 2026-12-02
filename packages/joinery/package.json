@@ -60,13 +60,14 @@
     "dist",
     "README.md",
     "CHANGELOG.md",
-    "LICENSE.md"
+    "LICENSE.md",
+    "NOTICE"
   ],
   "scripts": {
     "build": "rm -rf declarations && rollup --config && cp src/marquetry.css dist/marquetry.css",
     "start": "rm -rf declarations && rollup --config --watch",
     "typecheck": "ember-tsc --noEmit",
-    "prepack": "rm -rf declarations && rollup --config && cp src/marquetry.css dist/marquetry.css"
+    "prepack": "node ../../scripts/legal-files.mjs . && rm -rf declarations && rollup --config && cp src/marquetry.css dist/marquetry.css"
   },
   "dependencies": {
     "@ember-marquetry/core": "workspace:*",

@@ -19,3 +19,7 @@ docs/site/404.html
 docs-app/app/templates/components/*.md
 !docs-app/app/templates/components/index.md
 docs-app/app/templates/components/meta.json
+
+# scripts/legal-files.mjs copies these from the root at pack time; the root files are the only copies in git.
+packages/*/LICENSE.md
+packages/*/NOTICE

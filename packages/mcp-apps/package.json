@@ -37,13 +37,15 @@
     "dist",
     "CHANGELOG.md",
     "README.md",
-    "LICENSE.md"
+    "LICENSE.md",
+    "NOTICE"
   ],
   "sideEffects": [
     "./dist/proxy.global.js"
   ],
   "scripts": {
-    "build": "tsup"
+    "build": "tsup",
+    "prepack": "node ../../scripts/legal-files.mjs ."
   },
   "publishConfig": {
     "access": "public"
