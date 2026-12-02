@@ -1,8 +1,9 @@
 import Anthropic from '@anthropic-ai/sdk'
 import OpenAI from 'openai'
+import { OPENROUTER_API } from './openrouter'
 
 /** The providers that the own-key mode can call from the browser. */
-export type ProviderId = 'anthropic' | 'openai' | 'compatible'
+export type ProviderId = 'anthropic' | 'openai' | 'openrouter' | 'compatible'
 
 export interface Provider {
   id: ProviderId
@@ -25,6 +26,14 @@ export const PROVIDERS: readonly Provider[] = [
   },
   // The model name is the one in the README of the `openai` package.
   { id: 'openai', label: 'OpenAI', model: 'gpt-5.5', modelHint: 'gpt-5.5', needsBaseURL: false },
+  // No model to start with: the list of models comes from OpenRouter when the page runs.
+  {
+    id: 'openrouter',
+    label: 'OpenRouter',
+    model: '',
+    modelHint: 'A model id from the list, for example one that ends in :free',
+    needsBaseURL: false,
+  },
   {
     id: 'compatible',
     label: 'OpenAI-compatible',
@@ -80,7 +89,7 @@ export interface ProviderRequest {
   provider: ProviderId
   apiKey: string
   model: string
-  /** Only for the OpenAI-compatible provider. */
+  /** Only for the OpenAI-compatible provider. OpenRouter has its own. */
   baseURL: string
   /** The system prompt: `catalog.prompt()`. */
   system: string
@@ -148,6 +157,13 @@ async function* openaiText(
   }
 }
 
+function openaiOptions(request: ProviderRequest): ClientOptions {
+  const options = { apiKey: request.apiKey, dangerouslyAllowBrowser: true } as const
+  if (request.provider === 'compatible') return { ...options, baseURL: request.baseURL.trim() }
+  if (request.provider === 'openrouter') return { ...options, baseURL: OPENROUTER_API }
+  return options
+}
+
 /**
  * A source for `Generation.run`: it calls the selected provider from the browser and yields
  * the text deltas of the answer. The abort signal of the run stops the request. The source runs
@@ -167,19 +183,7 @@ export function providerSource(first: ProviderRequest, clients: ClientFactories 
             request,
             signal,
           )
-        : openaiText(
-            clients.openai(
-              request.provider === 'compatible'
-                ? {
-                    apiKey: request.apiKey,
-                    baseURL: request.baseURL.trim(),
-                    dangerouslyAllowBrowser: true,
-                  }
-                : { apiKey: request.apiKey, dangerouslyAllowBrowser: true },
-            ),
-            request,
-            signal,
-          )
+        : openaiText(clients.openai(openaiOptions(request)), request, signal)
     for await (const chunk of chunks) {
       text = true
       yield chunk

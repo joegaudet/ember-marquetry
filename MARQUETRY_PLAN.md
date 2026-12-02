@@ -31,6 +31,11 @@ this file.
 - **2026-12-01, Joinery on npm:** all seven `@ember-joinery/*` packages are on npm at 1.0.1.
   The `file:` overrides, `scripts/joinery-link.mjs`, `joinery-link.json`, `.joinery/` and the
   CI link steps are deleted. The full gate passes against the npm packages.
+- **2026-12-01, sign in with OpenRouter (Joe):** a demo visitor who has no key signs in with
+  OpenRouter (OAuth PKCE, no server). The visitor's own OpenRouter account pays, so the
+  maintainer never pays. The key lasts one day with a $1 limit, and stays in memory only.
+  `sessionStorage` holds only the verifier and the state until the callback. The model list
+  comes from the public models endpoint of OpenRouter when the page runs.
 - **2026-11-30, phases (Joe):** the work starts in a local git repository. The GitHub
   repository, the npm org and the release setup are the last phase.
 

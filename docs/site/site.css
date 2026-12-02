@@ -336,16 +336,6 @@
   font-size: inherit;
 }
 
-.install-note {
-  margin: 0.6rem 0 0;
-  color: #a9bbb8;
-  font-size: 0.85rem;
-}
-
-.install-note a {
-  color: var(--site-ink-accent);
-}
-
 /* The hero plays a recorded stream: the prompt, the patches, and the interface they build. */
 .hero-demo {
   width: 100%;

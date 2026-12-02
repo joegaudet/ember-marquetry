@@ -153,10 +153,6 @@
             <span class="prompt" aria-hidden="true">$</span>
             <code>pnpm add @ember-marquetry/joinery @ember-marquetry/ember</code>
           </div>
-          <p class="install-note">
-            Marquetry publishes to npm after Joinery 1.0. Until then, the
-            <a href="guide/getting-started/installation.md">guide</a> has the steps.
-          </p>
         </div>
 
         <section id="hero-demo" class="hero-demo" data-state="idle" aria-labelledby="hero-title">
@@ -526,8 +522,9 @@ const transport = jsonlTransport('/api/generate')
           <li>A URL in a prop must pass an allow-list of schemes and hosts.</li>
           <li>An MCP App runs in a sandboxed frame on another origin, with a strict CSP.</li>
           <li>
-            The playground can call a model with your own key, from the browser. That is for a demo
-            only. In production, call the model from your server.
+            The playground can call a model with your own key, or with a key from a sign-in with
+            OpenRouter, from the browser. That is for a demo only. In production, call the model
+            from your server.
           </li>
         </ul>
         <p>See <a href="guide/production/safety.md">safety</a> in the guide.</p>

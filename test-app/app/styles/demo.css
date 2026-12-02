@@ -15,23 +15,101 @@ body:has(> .demo) {
   margin: 0;
 }
 
+/*
+ * The brand of the site: the tokens at the top of docs/site/site.css. The site is plain HTML and
+ * the demo is a Vite build, so the demo has a copy of the few tokens that it uses. The demo sets
+ * Joinery's own tokens to the teal accent, as the guide does: it does not change Joinery.
+ */
+.demo {
+  --font-sans:
+    Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --demo-ink: #0d1413;
+  --demo-ink-text: #eef6f5;
+  --demo-ink-muted: #c4d3d1;
+  --demo-accent: #0f766e;
+  --primary: #0f766e;
+  --primary-foreground: #ffffff;
+  --ring: #0f766e;
+}
+
+/* Dark mode, and the band of the header, which is dark in the two schemes. */
+.dark .demo,
+.demo .dark {
+  --demo-accent: #2dd4bf;
+  --primary: #2dd4bf;
+  --primary-foreground: #0d1413;
+  --ring: #2dd4bf;
+}
+
 .demo {
   box-sizing: border-box;
   min-height: 100vh;
-  padding: 1.5rem;
   background: var(--background);
   color: var(--foreground);
-  font:
-    16px/1.5 system-ui,
-    -apple-system,
-    'Segoe UI',
-    Roboto,
-    sans-serif;
+  font: 400 1rem/1.5 var(--font-sans);
+  -webkit-font-smoothing: antialiased;
 }
 
 .demo a {
-  color: inherit;
-  text-decoration: underline;
+  color: var(--demo-accent);
+  text-underline-offset: 0.2em;
+}
+
+.demo-band {
+  position: relative;
+  isolation: isolate;
+  padding: 0 1.5rem;
+  background: var(--demo-ink);
+  color: var(--demo-ink-text);
+}
+
+/* The teal glow of the hero of the site. */
+.demo-band::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(40rem 12rem at 80% 0%, rgb(20 184 166 / 0.22), transparent 70%);
+}
+
+.demo-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3.5rem;
+  border-bottom: 1px solid rgb(255 255 255 / 0.1);
+}
+
+.demo .demo-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--demo-ink-text);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.demo-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(0.75rem, 2vw, 1.25rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.demo-nav ul a {
+  color: var(--demo-ink-muted);
+  font-size: 0.925rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.demo-nav ul a:hover {
+  color: var(--demo-ink-text);
 }
 
 .demo-header {
@@ -40,15 +118,19 @@ body:has(> .demo) {
   align-items: flex-start;
   justify-content: space-between;
   gap: 1rem;
-  padding-bottom: 1.25rem;
-  margin-bottom: 1.5rem;
-  border-bottom: 1px solid var(--border);
+  padding: 1.5rem 0;
+}
+
+.demo-header .demo-muted {
+  color: var(--demo-ink-muted);
 }
 
 .demo-header h1 {
   margin: 0;
-  font-size: 1.5rem;
-  letter-spacing: -0.01em;
+  color: var(--demo-ink-text);
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
 }
 
 .demo-header p {
@@ -61,14 +143,9 @@ body:has(> .demo) {
   font-size: 0.875rem;
 }
 
-.demo-tools {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
 .demo-body {
   display: grid;
+  padding: 1.5rem;
   grid-template-columns: minmax(18rem, 22rem) minmax(0, 1fr) minmax(18rem, 24rem);
   gap: 1.5rem;
   align-items: start;
@@ -112,8 +189,8 @@ body:has(> .demo) {
 }
 
 .demo-theme-option[aria-pressed='true'] {
-  background: var(--secondary);
-  color: var(--secondary-foreground);
+  background: var(--primary);
+  color: var(--primary-foreground);
   font-weight: 600;
 }
 
@@ -126,6 +203,13 @@ body:has(> .demo) {
 
 .demo-form {
   gap: 1rem;
+}
+
+.demo-sign-in {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
 }
 
 .demo-actions {
@@ -166,6 +250,12 @@ body:has(> .demo) {
   color: var(--secondary-foreground);
 }
 
+.demo-inspector [role='tab'][aria-selected='true'] {
+  color: var(--demo-accent);
+  font-weight: 600;
+}
+
+.demo a:focus-visible,
 .demo-theme-option:focus-visible,
 .demo-recording:focus-visible {
   outline: 2px solid var(--ring);

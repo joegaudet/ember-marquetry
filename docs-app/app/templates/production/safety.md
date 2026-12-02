@@ -101,6 +101,12 @@ visitor can read. Call the model from your server, as the [Node](/tools/server-n
 [Rails](/tools/server-rails.md) examples do. The demo of this site keeps a pasted key in memory
 only, and sends it only to the provider. Use it only with a key that you can revoke.
 
+A visitor who has no key can sign in with OpenRouter. The demo uses the OAuth PKCE flow of
+OpenRouter, with no server. The visitor's own OpenRouter account pays. The key lasts one day and
+has a limit of $1, which the visitor can change. The demo keeps the key in memory only.
+`sessionStorage` holds only the code verifier and the state, until OpenRouter sends the visitor
+back.
+
 </div>
 
 ## The server validates again

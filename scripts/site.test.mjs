@@ -197,6 +197,11 @@ describe('docs/site hero', () => {
     for (const type of types) assert.match(script, new RegExp(`\\b${type}: `), type)
   })
 
+  it('shows the install command, and does not say that Marquetry waits for Joinery 1.0', () => {
+    assert.match(html, /pnpm add @ember-marquetry\/joinery @ember-marquetry\/ember/)
+    assert.doesNotMatch(html, /after Joinery 1\.0/)
+  })
+
   it('builds the page with DOM methods only: no HTML from a string', () => {
     assert.doesNotMatch(script, /innerHTML|outerHTML|insertAdjacentHTML|document\.write/)
   })

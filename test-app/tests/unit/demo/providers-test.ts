@@ -24,12 +24,15 @@ async function read(source: (signal: AbortSignal) => AsyncIterable<string>) {
 }
 
 module('Unit | demo | providers', function () {
-  test('it offers Anthropic, OpenAI and an OpenAI-compatible endpoint', function (assert) {
+  test('it offers Anthropic, OpenAI, OpenRouter and an OpenAI-compatible endpoint', function (assert) {
     assert.deepEqual(
       PROVIDERS.map(provider => provider.id),
-      ['anthropic', 'openai', 'compatible'],
+      ['anthropic', 'openai', 'openrouter', 'compatible'],
     )
     assert.strictEqual(PROVIDERS[0]?.model, 'claude-opus-5-5')
+    const openrouter = PROVIDERS.find(provider => provider.id === 'openrouter')!
+    assert.strictEqual(openrouter.model, '', 'no guessed model: the visitor picks one')
+    assert.false(openrouter.needsBaseURL)
   })
 
   test('Anthropic: one streamed message, with the system prompt and the key in the browser', async function (assert) {
@@ -110,6 +113,22 @@ module('Unit | demo | providers', function () {
       },
     ])
     assert.strictEqual(clients.openaiCalls[0]?.body.messages[0]?.content, 'THE SYSTEM PROMPT')
+  })
+
+  test('OpenRouter: the OpenAI client goes to the OpenRouter API', async function (assert) {
+    const clients = new FakeClients({ openai: openaiText(['{}']) })
+    await read(
+      providerSource(request({ provider: 'openrouter', model: 'some/model:free' }), clients),
+    )
+    assert.deepEqual(clients.openaiOptions, [
+      {
+        apiKey: 'sk-test-key',
+        baseURL: 'https://openrouter.ai/api/v1',
+        dangerouslyAllowBrowser: true,
+      },
+    ])
+    assert.strictEqual(clients.openaiCalls[0]?.body.model, 'some/model:free')
+    assert.deepEqual(clients.anthropicOptions, [])
   })
 
   test('OpenAI: a refusal or a content filter is an error with a clear message', async function (assert) {

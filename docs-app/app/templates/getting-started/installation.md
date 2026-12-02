@@ -9,8 +9,8 @@ and tests each one.
 
 <div class="callout">
 
-**Not on npm yet.** Marquetry publishes after Joinery 1.0 is on npm. Until then, use the steps
-that the example apps use in the repository.
+**Not on npm yet.** Joinery is on npm, but Marquetry is not on npm yet. Until the first release
+of Marquetry, use the steps that the example apps use in the repository.
 
 </div>
 

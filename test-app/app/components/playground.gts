@@ -3,6 +3,7 @@ import { tracked } from '@glimmer/tracking'
 import { fn } from '@ember/helper'
 import { on } from '@ember/modifier'
 import type Owner from '@ember/owner'
+import { waitForPromise } from '@ember/test-waiters'
 import {
   Alert,
   Badge,
@@ -25,6 +26,14 @@ import {
   type Provider,
   type ProviderId,
 } from 'test-app/demo/providers'
+import {
+  finishSignIn,
+  loadModels,
+  startSignIn,
+  windowBrowser,
+  type Browser,
+} from 'test-app/demo/openrouter'
+import config from 'test-app/config/environment'
 import { recordings, type Recording } from 'test-app/demo/recordings'
 import { Theme, type ThemeChoice } from 'test-app/demo/theme'
 
@@ -32,6 +41,8 @@ interface PlaygroundSignature {
   Args: {
     /** The SDK clients. Tests give fakes. */
     clients?: ClientFactories
+    /** The URL, the session storage, `fetch` and the redirect. Tests give a fake. */
+    browser?: Browser
   }
 }
 
@@ -56,6 +67,8 @@ export default class Playground extends Component<PlaygroundSignature> {
   theme = new Theme(this)
 
   themes = THEMES
+  /** The logo of the site: public/logo.svg is a copy of docs/site/logo.svg. */
+  logo = `${config.rootURL}logo.svg`
   speeds = SPEEDS
   providers = PROVIDERS
   recordings = recordings
@@ -75,12 +88,56 @@ export default class Playground extends Component<PlaygroundSignature> {
   @tracked baseURL = ''
   @tracked prompt = ''
 
+  /** The ids of the OpenRouter models. Empty: the model field is a free text field. */
+  @tracked models: readonly string[] = []
+  @tracked signIn: { text: string; alert: boolean } | undefined
+
   @tracked state: Record<string, unknown> | undefined
   @tracked errors: readonly MarquetryError[] = []
+
+  browser: Browser
+  #modelsLoaded = false
 
   constructor(owner: Owner, args: PlaygroundSignature['Args']) {
     super(owner, args)
     this.theme.apply()
+    this.browser = args.browser ?? windowBrowser()
+    void waitForPromise(this.#finishSignIn())
+  }
+
+  // The answer of OpenRouter after "Sign in with OpenRouter", when the page loads again.
+  async #finishSignIn() {
+    const result = await finishSignIn(this.browser)
+    if (!result) return
+    this.mode = 'key'
+    this.setProvider('openrouter')
+    if ('key' in result) {
+      this.apiKey = result.key
+      this.signIn = { text: 'You signed in with OpenRouter.', alert: false }
+    } else {
+      this.signIn = { text: result.error, alert: true }
+    }
+  }
+
+  get modelList(): boolean {
+    return this.providerId === 'openrouter' && this.models.length > 0
+  }
+
+  get canSignIn(): boolean {
+    return this.providerId === 'openrouter' && this.apiKey === ''
+  }
+
+  startSignIn = () => {
+    void waitForPromise(startSignIn(this.browser))
+  }
+
+  async #loadModels() {
+    if (this.#modelsLoaded) return
+    this.#modelsLoaded = true
+    this.models = await loadModels(this.browser)
+    if (this.providerId === 'openrouter' && this.model === '') {
+      this.model = this.models.find(id => id.endsWith(':free')) ?? ''
+    }
   }
 
   get provider(): Provider {
@@ -102,6 +159,8 @@ export default class Playground extends Component<PlaygroundSignature> {
     this.providerId = provider.id
     this.model = provider.model
     this.apiKey = ''
+    this.signIn = undefined
+    if (provider.id === 'openrouter') void waitForPromise(this.#loadModels())
   }
 
   setBaseURL = (value: string) => {
@@ -123,6 +182,7 @@ export default class Playground extends Component<PlaygroundSignature> {
 
   forgetKey = () => {
     this.apiKey = ''
+    this.signIn = undefined
   }
 
   onStateChange = (state: Record<string, unknown>) => {
@@ -199,7 +259,7 @@ export default class Playground extends Component<PlaygroundSignature> {
   get status() {
     switch (this.generation.status) {
       case GenerationState.Streaming:
-        return { text: 'Streaming', variant: 'secondary' as const }
+        return { text: 'Streaming', variant: 'default' as const }
       case GenerationState.Error:
         // Joinery's destructive badge is under 4.5:1 (MARQUETRY_PLAN.md, Risks).
         return { text: 'Error', variant: 'outline' as const }
@@ -214,26 +274,38 @@ export default class Playground extends Component<PlaygroundSignature> {
 
   <template>
     <div class="demo">
-      <header class="demo-header">
-        <div>
-          <h1>Marquetry playground</h1>
-          <p class="demo-muted">
-            A model streams a spec as JSON patches. The page renders each patch with the Joinery
-            catalog as it arrives.
-            <a href="https://joegaudet.com/ember-marquetry/guide/">Read the guide</a>.
-          </p>
-        </div>
-        <div class="demo-tools">
-          <div class="demo-theme" role="group" aria-label="Color theme">
-            {{#each this.themes as |option|}}
-              <button
-                type="button"
-                class="demo-theme-option"
-                aria-pressed={{pressed this.theme.choice option.value}}
-                data-test-theme={{option.value}}
-                {{on "click" (fn this.theme.set option.value)}}
-              >{{option.label}}</button>
-            {{/each}}
+      {{! The band is dark in the two schemes, as the hero of the site: it has the dark tokens. }}
+      <header class="demo-band dark" data-test-band>
+        <nav class="demo-nav" aria-label="Site">
+          <a href="../" class="demo-brand" data-test-brand>
+            <img src={{this.logo}} alt="" width="28" height="28" />
+            <span>Marquetry</span>
+          </a>
+          <ul>
+            <li><a href="../guide/">Guide</a></li>
+            <li><a href="https://github.com/joegaudet/ember-marquetry">GitHub</a></li>
+            <li>
+              <div class="demo-theme" role="group" aria-label="Color theme">
+                {{#each this.themes as |option|}}
+                  <button
+                    type="button"
+                    class="demo-theme-option"
+                    aria-pressed={{pressed this.theme.choice option.value}}
+                    data-test-theme={{option.value}}
+                    {{on "click" (fn this.theme.set option.value)}}
+                  >{{option.label}}</button>
+                {{/each}}
+              </div>
+            </li>
+          </ul>
+        </nav>
+        <div class="demo-header">
+          <div>
+            <h1>Marquetry playground</h1>
+            <p class="demo-muted">
+              A model streams a spec as JSON patches. The page renders each patch with the Joinery
+              catalog as it arrives.
+            </p>
           </div>
           <Badge @variant={{this.status.variant}} role="status" data-test-status>
             {{this.status.text}}
@@ -329,6 +401,29 @@ export default class Playground extends Component<PlaygroundSignature> {
                   />
                 </div>
               {{/if}}
+              {{#if this.canSignIn}}
+                <div class="demo-sign-in">
+                  <Button type="button" data-test-sign-in {{on "click" this.startSignIn}}>
+                    Sign in with OpenRouter
+                  </Button>
+                  <p class="demo-muted" data-test-sign-in-note>
+                    No key? Sign in, and your own OpenRouter account pays for the requests. The key
+                    lasts one day and has a $1 limit, which you can change on OpenRouter. It stays
+                    in the memory of this page. Or paste a key below.
+                  </p>
+                </div>
+              {{/if}}
+              {{#if this.signIn}}
+                {{#if this.signIn.alert}}
+                  <p class="demo-message" role="alert" data-test-sign-in-message>
+                    {{this.signIn.text}}
+                  </p>
+                {{else}}
+                  <p class="demo-message" role="status" data-test-sign-in-message>
+                    {{this.signIn.text}}
+                  </p>
+                {{/if}}
+              {{/if}}
               <div class="demo-field">
                 <Label for="demo-key">API key</Label>
                 <Input
@@ -348,10 +443,18 @@ export default class Playground extends Component<PlaygroundSignature> {
                   autocomplete="off"
                   spellcheck="false"
                   placeholder={{this.provider.modelHint}}
+                  list={{if this.modelList "demo-models"}}
                   @value={{this.model}}
                   @onValueChange={{this.setModel}}
                   data-test-model
                 />
+                {{#if this.modelList}}
+                  <datalist id="demo-models">
+                    {{#each this.models as |id|}}
+                      <option value={{id}}></option>
+                    {{/each}}
+                  </datalist>
+                {{/if}}
               </div>
               <div class="demo-field">
                 <Label for="demo-prompt">What do you want to see?</Label>
