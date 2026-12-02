@@ -1,0 +1,212 @@
+{
+  "format": "marquetry-recording",
+  "version": 1,
+  "source": "scripted",
+  "prompt": "Make a form to create an account, with a name, an email, a plan and the terms.",
+  "chunks": [
+    {
+      "at": 350,
+      "text": "{\"op\":\"add\",\"path\":\"/root\",\""
+    },
+    {
+      "at": 368,
+      "text": "value\":\"card\"}\n{\"op\":\"add\",\""
+    },
+    {
+      "at": 386,
+      "text": "path\":\"/elements/card\",\"valu"
+    },
+    {
+      "at": 404,
+      "text": "e\":{\"type\":\"Card\",\"props\":{\""
+    },
+    {
+      "at": 422,
+      "text": "title\":\"Create an account\",\""
+    },
+    {
+      "at": 440,
+      "text": "description\":\"It takes one m"
+    },
+    {
+      "at": 458,
+      "text": "inute.\"},\"children\":[\"fields"
+    },
+    {
+      "at": 476,
+      "text": "\"],\"slots\":{\"footer\":[\"creat"
+    },
+    {
+      "at": 494,
+      "text": "e\"]}}}\n{\"op\":\"add\",\"path\":\"/"
+    },
+    {
+      "at": 512,
+      "text": "state/account\",\"value\":{\"nam"
+    },
+    {
+      "at": 530,
+      "text": "e\":\"\",\"email\":\"\",\"plan\":\"fre"
+    },
+    {
+      "at": 548,
+      "text": "e\",\"terms\":false}}\n{\"op\":\"ad"
+    },
+    {
+      "at": 566,
+      "text": "d\",\"path\":\"/elements/fields\""
+    },
+    {
+      "at": 584,
+      "text": ",\"value\":{\"type\":\"Stack\",\"pr"
+    },
+    {
+      "at": 602,
+      "text": "ops\":{\"gap\":4},\"children\":[\""
+    },
+    {
+      "at": 620,
+      "text": "name\",\"email\",\"plan\",\"terms\""
+    },
+    {
+      "at": 638,
+      "text": "]}}\n{\"op\":\"add\",\"path\":\"/ele"
+    },
+    {
+      "at": 656,
+      "text": "ments/name\",\"value\":{\"type\":"
+    },
+    {
+      "at": 674,
+      "text": "\"Input\",\"props\":{\"label\":\"Na"
+    },
+    {
+      "at": 692,
+      "text": "me\",\"value\":{\"$bind\":\"/accou"
+    },
+    {
+      "at": 710,
+      "text": "nt/name\"},\"required\":true}}}"
+    },
+    {
+      "at": 728,
+      "text": "\n{\"op\":\"add\",\"path\":\"/elemen"
+    },
+    {
+      "at": 746,
+      "text": "ts/email\",\"value\":{\"type\":\"I"
+    },
+    {
+      "at": 764,
+      "text": "nput\",\"props\":{\"label\":\"Emai"
+    },
+    {
+      "at": 782,
+      "text": "l\",\"type\":\"email\",\"value\":{\""
+    },
+    {
+      "at": 800,
+      "text": "$bind\":\"/account/email\"},\"re"
+    },
+    {
+      "at": 818,
+      "text": "quired\":true}}}\n{\"op\":\"add\","
+    },
+    {
+      "at": 836,
+      "text": "\"path\":\"/elements/plan\",\"val"
+    },
+    {
+      "at": 854,
+      "text": "ue\":{\"type\":\"RadioGroup\",\"pr"
+    },
+    {
+      "at": 872,
+      "text": "ops\":{\"label\":\"Plan\",\"value\""
+    },
+    {
+      "at": 890,
+      "text": ":{\"$bind\":\"/account/plan\"},\""
+    },
+    {
+      "at": 908,
+      "text": "options\":[{\"value\":\"free\",\"l"
+    },
+    {
+      "at": 926,
+      "text": "abel\":\"Free\"},{\"value\":\"pro\""
+    },
+    {
+      "at": 944,
+      "text": ",\"label\":\"Pro\"}]}}}\n{\"op\":\"a"
+    },
+    {
+      "at": 962,
+      "text": "dd\",\"path\":\"/elements/terms\""
+    },
+    {
+      "at": 980,
+      "text": ",\"value\":{\"type\":\"Checkbox\","
+    },
+    {
+      "at": 998,
+      "text": "\"props\":{\"label\":\"I accept t"
+    },
+    {
+      "at": 1016,
+      "text": "he terms\",\"checked\":{\"$bind\""
+    },
+    {
+      "at": 1034,
+      "text": ":\"/account/terms\"}}}}\n{\"op\":"
+    },
+    {
+      "at": 1052,
+      "text": "\"add\",\"path\":\"/elements/crea"
+    },
+    {
+      "at": 1070,
+      "text": "te\",\"value\":{\"type\":\"Button\""
+    },
+    {
+      "at": 1088,
+      "text": ",\"props\":{\"label\":\"Create ac"
+    },
+    {
+      "at": 1106,
+      "text": "count\",\"disabled\":{\"$cond\":{"
+    },
+    {
+      "at": 1124,
+      "text": "\"$state\":\"/account/terms\"},\""
+    },
+    {
+      "at": 1142,
+      "text": "$then\":false,\"$else\":true}},"
+    },
+    {
+      "at": 1160,
+      "text": "\"on\":{\"press\":{\"action\":\"cre"
+    },
+    {
+      "at": 1178,
+      "text": "ateAccount\",\"params\":{\"name\""
+    },
+    {
+      "at": 1196,
+      "text": ":{\"$state\":\"/account/name\"},"
+    },
+    {
+      "at": 1214,
+      "text": "\"email\":{\"$state\":\"/account/"
+    },
+    {
+      "at": 1232,
+      "text": "email\"},\"plan\":{\"$state\":\"/a"
+    },
+    {
+      "at": 1250,
+      "text": "ccount/plan\"}}}}}}\n"
+    }
+  ]
+}

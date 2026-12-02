@@ -1,0 +1,228 @@
+{
+  "format": "marquetry-recording",
+  "version": 1,
+  "source": "scripted",
+  "prompt": "Make a sign-up form with a name, an email, an age, a plan and the terms. Check the data before the account is made.",
+  "chunks": [
+    {
+      "at": 350,
+      "text": "{\"op\":\"add\",\"path\":\"/root\",\"v"
+    },
+    {
+      "at": 368,
+      "text": "alue\":\"form\"}\n{\"op\":\"add\",\"pa"
+    },
+    {
+      "at": 386,
+      "text": "th\":\"/state/signup\",\"value\":{"
+    },
+    {
+      "at": 404,
+      "text": "\"name\":\"\",\"email\":\"\",\"age\":nu"
+    },
+    {
+      "at": 422,
+      "text": "ll,\"plan\":\"free\",\"terms\":fals"
+    },
+    {
+      "at": 440,
+      "text": "e}}\n{\"op\":\"add\",\"path\":\"/elem"
+    },
+    {
+      "at": 458,
+      "text": "ents/form\",\"value\":{\"type\":\"F"
+    },
+    {
+      "at": 476,
+      "text": "orm\",\"props\":{\"name\":\"signup\""
+    },
+    {
+      "at": 494,
+      "text": ",\"title\":\"Create an account\","
+    },
+    {
+      "at": 512,
+      "text": "\"description\":\"It takes one m"
+    },
+    {
+      "at": 530,
+      "text": "inute.\",\"submitLabel\":\"Sign u"
+    },
+    {
+      "at": 548,
+      "text": "p\",\"resetLabel\":\"Start again\""
+    },
+    {
+      "at": 566,
+      "text": ",\"model\":{\"$bind\":\"/signup\"},"
+    },
+    {
+      "at": 584,
+      "text": "\"schema\":{\"type\":\"object\",\"re"
+    },
+    {
+      "at": 602,
+      "text": "quired\":[\"terms\"],\"properties"
+    },
+    {
+      "at": 620,
+      "text": "\":{\"age\":{\"type\":\"integer\",\"m"
+    },
+    {
+      "at": 638,
+      "text": "inimum\":18},\"terms\":{\"const\":"
+    },
+    {
+      "at": 656,
+      "text": "true}}}},\"children\":[\"account"
+    },
+    {
+      "at": 674,
+      "text": "\",\"age\",\"plan\",\"terms\"],\"on\":"
+    },
+    {
+      "at": 692,
+      "text": "{\"submit\":{\"action\":\"createAc"
+    },
+    {
+      "at": 710,
+      "text": "count\",\"params\":{\"name\":{\"$st"
+    },
+    {
+      "at": 728,
+      "text": "ate\":\"/signup/name\"},\"email\":"
+    },
+    {
+      "at": 746,
+      "text": "{\"$state\":\"/signup/email\"},\"p"
+    },
+    {
+      "at": 764,
+      "text": "lan\":{\"$state\":\"/signup/plan\""
+    },
+    {
+      "at": 782,
+      "text": "}}}}}}\n{\"op\":\"add\",\"path\":\"/e"
+    },
+    {
+      "at": 800,
+      "text": "lements/account\",\"value\":{\"ty"
+    },
+    {
+      "at": 818,
+      "text": "pe\":\"Fieldset\",\"props\":{\"lege"
+    },
+    {
+      "at": 836,
+      "text": "nd\":\"Account\"},\"children\":[\"n"
+    },
+    {
+      "at": 854,
+      "text": "ame\",\"email\"]}}\n{\"op\":\"add\",\""
+    },
+    {
+      "at": 872,
+      "text": "path\":\"/elements/name\",\"value"
+    },
+    {
+      "at": 890,
+      "text": "\":{\"type\":\"Field\",\"props\":{\"f"
+    },
+    {
+      "at": 908,
+      "text": "or\":\"name\",\"label\":\"Name\",\"re"
+    },
+    {
+      "at": 926,
+      "text": "quired\":true,\"minLength\":2}}}"
+    },
+    {
+      "at": 944,
+      "text": "\n{\"op\":\"add\",\"path\":\"/element"
+    },
+    {
+      "at": 962,
+      "text": "s/email\",\"value\":{\"type\":\"Fie"
+    },
+    {
+      "at": 980,
+      "text": "ld\",\"props\":{\"for\":\"email\",\"l"
+    },
+    {
+      "at": 998,
+      "text": "abel\":\"Email\",\"hint\":\"We neve"
+    },
+    {
+      "at": 1016,
+      "text": "r share it.\",\"required\":true,"
+    },
+    {
+      "at": 1034,
+      "text": "\"format\":\"email\"}}}\n{\"op\":\"ad"
+    },
+    {
+      "at": 1052,
+      "text": "d\",\"path\":\"/elements/age\",\"va"
+    },
+    {
+      "at": 1070,
+      "text": "lue\":{\"type\":\"Field\",\"props\":"
+    },
+    {
+      "at": 1088,
+      "text": "{\"for\":\"age\",\"label\":\"Age\",\"c"
+    },
+    {
+      "at": 1106,
+      "text": "ontrol\":\"number\",\"required\":t"
+    },
+    {
+      "at": 1124,
+      "text": "rue}}}\n{\"op\":\"add\",\"path\":\"/e"
+    },
+    {
+      "at": 1142,
+      "text": "lements/plan\",\"value\":{\"type\""
+    },
+    {
+      "at": 1160,
+      "text": ":\"Field\",\"props\":{\"for\":\"plan"
+    },
+    {
+      "at": 1178,
+      "text": "\",\"label\":\"Plan\",\"control\":\"r"
+    },
+    {
+      "at": 1196,
+      "text": "adio\",\"options\":[{\"value\":\"fr"
+    },
+    {
+      "at": 1214,
+      "text": "ee\",\"label\":\"Free\"},{\"value\":"
+    },
+    {
+      "at": 1232,
+      "text": "\"team\",\"label\":\"Team\"}]}}}\n{\""
+    },
+    {
+      "at": 1250,
+      "text": "op\":\"add\",\"path\":\"/elements/t"
+    },
+    {
+      "at": 1268,
+      "text": "erms\",\"value\":{\"type\":\"Field\""
+    },
+    {
+      "at": 1286,
+      "text": ",\"props\":{\"for\":\"terms\",\"labe"
+    },
+    {
+      "at": 1304,
+      "text": "l\":\"I accept the terms\",\"cont"
+    },
+    {
+      "at": 1322,
+      "text": "rol\":\"checkbox\"}}}\n"
+    }
+  ]
+}

@@ -1,0 +1,336 @@
+/*
+ * The playground (components/playground.gts): a prompt panel, a wide canvas and the inspector.
+ * The design is the live page of examples/ember-vite-basic. Each rule is under `.demo`, so the
+ * tests of the packages see no change.
+ */
+html:has(> body > .demo) {
+  background: var(--background);
+}
+
+html.dark:has(> body > .demo) {
+  color-scheme: dark;
+}
+
+body:has(> .demo) {
+  margin: 0;
+}
+
+/*
+ * The brand of the site: the tokens at the top of docs/site/site.css. The site is plain HTML and
+ * the demo is a Vite build, so the demo has a copy of the few tokens that it uses. The demo sets
+ * Joinery's own tokens to the teal accent, as the guide does: it does not change Joinery.
+ */
+.demo {
+  --font-sans:
+    Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --demo-ink: #0d1413;
+  --demo-ink-text: #eef6f5;
+  --demo-ink-muted: #c4d3d1;
+  --demo-accent: #0f766e;
+  --primary: #0f766e;
+  --primary-foreground: #ffffff;
+  --ring: #0f766e;
+}
+
+/* Dark mode, and the band of the header, which is dark in the two schemes. */
+.dark .demo,
+.demo .dark {
+  --demo-accent: #2dd4bf;
+  --primary: #2dd4bf;
+  --primary-foreground: #0d1413;
+  --ring: #2dd4bf;
+}
+
+.demo {
+  box-sizing: border-box;
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--foreground);
+  font: 400 1rem/1.5 var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.demo a {
+  color: var(--demo-accent);
+  text-underline-offset: 0.2em;
+}
+
+.demo-band {
+  position: relative;
+  isolation: isolate;
+  padding: 0 1.5rem;
+  background: var(--demo-ink);
+  color: var(--demo-ink-text);
+}
+
+/* The teal glow of the hero of the site. */
+.demo-band::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(40rem 12rem at 80% 0%, rgb(20 184 166 / 0.22), transparent 70%);
+}
+
+.demo-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3.5rem;
+  border-bottom: 1px solid rgb(255 255 255 / 0.1);
+}
+
+.demo .demo-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--demo-ink-text);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.demo-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(0.75rem, 2vw, 1.25rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.demo-nav ul a {
+  color: var(--demo-ink-muted);
+  font-size: 0.925rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.demo-nav ul a:hover {
+  color: var(--demo-ink-text);
+}
+
+.demo-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem 0;
+}
+
+.demo-header .demo-muted {
+  color: var(--demo-ink-muted);
+}
+
+.demo-header h1 {
+  margin: 0;
+  color: var(--demo-ink-text);
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.demo-header p {
+  margin: 0.25rem 0 0;
+}
+
+.demo-muted {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+.demo-body {
+  display: grid;
+  padding: 1.5rem;
+  grid-template-columns: minmax(18rem, 22rem) minmax(0, 1fr) minmax(18rem, 24rem);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.demo-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--card-foreground);
+}
+
+.demo-panel h2 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.demo-theme,
+.demo-modes {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 0.125rem;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) - 2px);
+}
+
+.demo-theme-option {
+  padding: 0.25rem 0.625rem;
+  border: 0;
+  border-radius: calc(var(--radius) - 4px);
+  background: transparent;
+  color: var(--foreground);
+  font: inherit;
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+
+.demo-theme-option[aria-pressed='true'] {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-weight: 600;
+}
+
+.demo-form,
+.demo-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.demo-form {
+  gap: 1rem;
+}
+
+.demo-sign-in {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.demo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.demo-recordings {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.demo-recording {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) - 2px);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.875rem;
+  text-align: start;
+  cursor: pointer;
+}
+
+.demo-recording:hover {
+  background: var(--muted);
+}
+
+.demo-recording[aria-pressed='true'] {
+  border-color: var(--primary);
+  background: var(--secondary);
+  color: var(--secondary-foreground);
+}
+
+.demo-inspector [role='tab'][aria-selected='true'] {
+  color: var(--demo-accent);
+  font-weight: 600;
+}
+
+.demo a:focus-visible,
+.demo-theme-option:focus-visible,
+.demo-recording:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.demo-message {
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) - 2px);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.demo-canvas {
+  min-height: 32rem;
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--muted);
+  color: var(--foreground);
+}
+
+.demo-last-prompt {
+  margin: 0 0 1rem;
+  font-style: italic;
+}
+
+.demo-surface {
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  background: var(--background);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 6%);
+}
+
+.demo-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 29rem;
+  text-align: center;
+}
+
+.demo-inspector {
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--card-foreground);
+}
+
+@media (max-width: 80rem) {
+  .demo-body {
+    grid-template-columns: minmax(18rem, 22rem) minmax(0, 1fr);
+  }
+
+  .demo-inspector {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 56rem) {
+  .demo-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .demo-canvas {
+    min-height: 16rem;
+    padding: 1rem;
+  }
+
+  .demo-empty {
+    min-height: 13rem;
+  }
+}

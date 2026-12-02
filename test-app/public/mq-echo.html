@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Echo</title>
+  </head>
+  <body>
+    <script>
+      // A test page for the McpApp tests, on the second origin. It sends each message of the
+      // host back in { mqEcho }, which the host ignores, and sends { mqSend } to the host.
+      addEventListener('message', event => {
+        if (event.data && event.data.mqSend) parent.postMessage(event.data.mqSend, '*')
+        else parent.postMessage({ mqEcho: event.data }, '*')
+      })
+      parent.postMessage({ mqEcho: 'loaded' }, '*')
+    </script>
+  </body>
+</html>

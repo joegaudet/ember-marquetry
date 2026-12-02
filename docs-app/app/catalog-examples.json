@@ -1,0 +1,2687 @@
+{
+  "Text": {
+    "group": "Layout",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "Text",
+          "props": {
+            "text": "A paragraph of plain text. The model never sends HTML."
+          }
+        }
+      },
+      "state": {}
+    }
+  },
+  "Heading": {
+    "group": "Layout",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "Heading",
+          "props": {
+            "text": "Quarterly report",
+            "level": 2
+          }
+        }
+      },
+      "state": {}
+    }
+  },
+  "Link": {
+    "group": "Layout",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "Link",
+          "props": {
+            "text": "Read the Joinery guide",
+            "href": "https://joegaudet.com/ember-joinery/guide/",
+            "external": true
+          }
+        }
+      },
+      "state": {}
+    }
+  },
+  "Image": {
+    "group": "Layout",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "Image",
+          "props": {
+            "src": "../logo.svg",
+            "alt": "The Marquetry logo",
+            "rounded": true
+          }
+        }
+      },
+      "state": {}
+    }
+  },
+  "Icon": {
+    "group": "Layout",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "Icon",
+          "props": {
+            "name": "sparkles",
+            "size": 32,
+            "label": "New"
+          }
+        }
+      },
+      "state": {}
+    }
+  },
+  "Stack": {
+    "group": "Layout",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "Stack",
+          "props": {
+            "direction": "row",
+            "gap": 2
+          },
+          "children": ["a", "b", "c"]
+        },
+        "a": {
+          "type": "Button",
+          "props": {
+            "label": "One"
+          }
+        },
+        "b": {
+          "type": "Button",
+          "props": {
+            "label": "Two",
+            "variant": "secondary"
+          }
+        },
+        "c": {
+          "type": "Button",
+          "props": {
+            "label": "Three",
+            "variant": "outline"
+          }
+        }
+      },
+      "state": {}
+    }
+  },
+  "Grid": {
+    "group": "Layout",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "Grid",
+          "props": {
+            "columns": {
+              "base": 1,
+              "md": 3
+            },
+            "gap": 4
+          },
+          "children": ["a", "b", "c"]
+        },
+        "a": {
+          "type": "Card",
+          "props": {
+            "title": "Visits",
+            "description": "1,204"
+          },
+          "children": []
+        },
+        "b": {
+          "type": "Card",
+          "props": {
+            "title": "Orders",
+            "description": "87"
+          },
+          "children": []
+        },
+        "c": {
+          "type": "Card",
+          "props": {
+            "title": "Revenue",
+            "description": "$4,310"
+          },
+          "children": []
+        }
+      },
+      "state": {}
+    }
+  },
+  "Split": {
+    "group": "Layout",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "Split",
+          "props": {
+            "orientation": "horizontal",
+            "withHandle": true
+          },
+          "children": ["left", "right"]
+        },
+        "left": {
+          "type": "SplitPane",
+          "props": {
+            "size": 40
+          },
+          "children": ["l"]
+        },
+        "right": {
+          "type": "SplitPane",
+          "props": {},
+          "children": ["r"]
+        },
+        "l": {
+          "type": "Text",
+          "props": {
+            "text": "The list"
+          }
+        },
+        "r": {
+          "type": "Text",
+          "props": {
+            "text": "The detail"
+          }
+        }
+      },
+      "state": {}
+    }
+  },
+  "SplitPane": {
+    "group": "Layout",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "Split",
+          "props": {},
+          "children": ["one", "two"]
+        },
+        "one": {
+          "type": "SplitPane",
+          "props": {
+            "size": 30,
+            "minSize": 20
+          },
+          "children": ["a"]
+        },
+        "two": {
+          "type": "SplitPane",
+          "props": {},
+          "children": ["b"]
+        },
+        "a": {
+          "type": "Text",
+          "props": {
+            "text": "A pane of 30 percent"
+          }
+        },
+        "b": {
+          "type": "Text",
+          "props": {
+            "text": "The other pane"
+          }
+        }
+      },
+      "state": {}
+    }
+  },
+  "GridAreas": {
+    "group": "Layout",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "GridAreas",
+          "props": {
+            "areas": {
+              "base": [["header"], ["main"], ["side"]],
+              "md": [
+                ["header", "header"],
+                ["main", "side"]
+              ]
+            },
+            "columns": {
+              "md": ["2fr", "1fr"]
+            },
+            "gap": 4
+          },
+          "children": ["h", "m", "s"]
+        },
+        "h": {
+          "type": "GridArea",
+          "props": {
+            "area": "header"
+          },
+          "children": ["ht"]
+        },
+        "m": {
+          "type": "GridArea",
+          "props": {
+            "area": "main"
+          },
+          "children": ["mt"]
+        },
+        "s": {
+          "type": "GridArea",
+          "props": {
+            "area": "side"
+          },
+          "children": ["st"]
+        },
+        "ht": {
+          "type": "Heading",
+          "props": {
+            "text": "Project Apollo",
+            "level": 2
+          }
+        },
+        "mt": {
+          "type": "Progress",
+          "props": {
+            "label": "Progress",
+            "value": 60
+          }
+        },
+        "st": {
+          "type": "Text",
+          "props": {
+            "text": "A note at the side."
+          }
+        }
+      },
+      "state": {}
+    }
+  },
+  "GridArea": {
+    "group": "Layout",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "GridAreas",
+          "props": {
+            "areas": [["a", "b"]],
+            "columns": ["1fr", "1fr"],
+            "gap": 4
+          },
+          "children": ["one", "two"]
+        },
+        "one": {
+          "type": "GridArea",
+          "props": {
+            "area": "a"
+          },
+          "children": ["x"]
+        },
+        "two": {
+          "type": "GridArea",
+          "props": {
+            "area": "b"
+          },
+          "children": ["y"]
+        },
+        "x": {
+          "type": "Text",
+          "props": {
+            "text": "Area a"
+          }
+        },
+        "y": {
+          "type": "Text",
+          "props": {
+            "text": "Area b"
+          }
+        }
+      },
+      "state": {}
+    }
+  },
+  "DashboardPage": {
+    "group": "Layout",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "DashboardPage",
+          "props": {
+            "title": "Sales",
+            "description": "This week",
+            "headingLevel": 2
+          },
+          "children": ["table"],
+          "slots": {
+            "actions": ["refresh"],
+            "metrics": ["m1", "m2"]
+          }
+        },
+        "refresh": {
+          "type": "Button",
+          "props": {
+            "label": "Refresh",
+            "variant": "outline"
+          }
+        },
+        "m1": {
+          "type": "Card",
+          "props": {
+            "title": "Revenue",
+            "description": "$12,400"
+          },
+          "children": []
+        },
+        "m2": {
+          "type": "Card",
+          "props": {
+            "title": "Orders",
+            "description": "318"
+          },
+          "children": []
+        },
+        "table": {
+          "type": "Table",
+          "props": {
+            "columns": [
+              {
+                "key": "region",
+                "label": "Region"
+              },
+              {
+                "key": "total",
+                "label": "Total",
+                "align": "end"
+              }
+            ],
+            "rows": [
+              {
+                "region": "Europe",
+                "total": "$7,100"
+              },
+              {
+                "region": "Americas",
+                "total": "$5,300"
+              }
+            ]
+          }
+        }
+      },
+      "state": {}
+    }
+  },
+  "DetailPage": {
+    "group": "Layout",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "DetailPage",
+          "props": {
+            "title": "Ada Lovelace",
+            "description": "Customer since 2021",
+            "headingLevel": 2
+          },
+          "children": ["body"],
+          "slots": {
+            "breadcrumb": ["crumbs"],
+            "actions": ["edit"],
+            "aside": ["badge"]
+          }
+        },
+        "crumbs": {
+          "type": "Breadcrumb",
+          "props": {
+            "items": [
+              {
+                "label": "Customers",
+                "href": "#customers"
+              },
+              {
+                "label": "Ada Lovelace"
+              }
+            ]
+          }
+        },
+        "edit": {
+          "type": "Button",
+          "props": {
+            "label": "Edit"
+          }
+        },
+        "badge": {
+          "type": "Badge",
+          "props": {
+            "text": "Active"
+          }
+        },
+        "body": {
+          "type": "Text",
+          "props": {
+            "text": "Two open orders."
+          }
+        }
+      },
+      "state": {}
+    }
+  },
+  "WizardPage": {
+    "group": "Layout",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "WizardPage",
+          "props": {
+            "title": "Set up the project",
+            "headingLevel": 2,
+            "step": {
+              "$bind": "/step"
+            }
+          },
+          "children": ["s1", "s2"]
+        },
+        "s1": {
+          "type": "WizardStep",
+          "props": {
+            "label": "Name"
+          },
+          "children": ["name"]
+        },
+        "s2": {
+          "type": "WizardStep",
+          "props": {
+            "label": "Plan"
+          },
+          "children": ["plan"]
+        },
+        "name": {
+          "type": "Input",
+          "props": {
+            "label": "Name",
+            "value": {
+              "$bind": "/name"
+            }
+          }
+        },
+        "plan": {
+          "type": "RadioGroup",
+          "props": {
+            "label": "Plan",
+            "value": {
+              "$bind": "/plan"
+            },
+            "options": [
+              {
+                "value": "free",
+                "label": "Free"
+              },
+              {
+                "value": "pro",
+                "label": "Pro"
+              }
+            ]
+          }
+        }
+      },
+      "state": {
+        "step": 0,
+        "name": "",
+        "plan": "free"
+      }
+    }
+  },
+  "WizardStep": {
+    "group": "Layout",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "WizardPage",
+          "props": {
+            "title": "Two steps",
+            "headingLevel": 2
+          },
+          "children": ["a", "b"]
+        },
+        "a": {
+          "type": "WizardStep",
+          "props": {
+            "label": "First"
+          },
+          "children": ["at"]
+        },
+        "b": {
+          "type": "WizardStep",
+          "props": {
+            "label": "Second"
+          },
+          "children": ["bt"]
+        },
+        "at": {
+          "type": "Text",
+          "props": {
+            "text": "The first step shows first."
+          }
+        },
+        "bt": {
+          "type": "Text",
+          "props": {
+            "text": "Next shows the second step."
+          }
+        }
+      },
+      "state": {}
+    }
+  },
+  "Card": {
+    "group": "Display",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "Card",
+          "props": {
+            "title": "Upgrade",
+            "description": "Get more seats and reports."
+          },
+          "children": ["t"],
+          "slots": {
+            "footer": ["go"]
+          }
+        },
+        "t": {
+          "type": "Text",
+          "props": {
+            "text": "The Team plan has ten seats."
+          }
+        },
+        "go": {
+          "type": "Button",
+          "props": {
+            "label": "Upgrade"
+          }
+        }
+      },
+      "state": {}
+    }
+  },
+  "Table": {
+    "group": "Display",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "Table",
+          "props": {
+            "caption": "The orders of this week",
+            "columns": [
+              {
+                "key": "id",
+                "label": "Order"
+              },
+              {
+                "key": "customer",
+                "label": "Customer"
+              },
+              {
+                "key": "total",
+                "label": "Total",
+                "align": "end"
+              }
+            ],
+            "rows": {
+              "$state": "/orders"
+            }
+          }
+        }
+      },
+      "state": {
+        "orders": [
+          {
+            "id": "1001",
+            "customer": "Ada",
+            "total": "$120"
+          },
+          {
+            "id": "1002",
+            "customer": "Grace",
+            "total": "$75"
+          }
+        ]
+      }
+    }
+  },
+  "Alert": {
+    "group": "Display",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "Alert",
+          "props": {
+            "title": "The payment failed",
+            "description": "Update the card, then try again.",
+            "variant": "destructive",
+            "icon": "circle-alert"
+          }
+        }
+      },
+      "state": {}
+    }
+  },
+  "Badge": {
+    "group": "Display",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "Stack",
+          "props": {
+            "direction": "row",
+            "gap": 2
+          },
+          "children": ["a", "b", "c"]
+        },
+        "a": {
+          "type": "Badge",
+          "props": {
+            "text": "New"
+          }
+        },
+        "b": {
+          "type": "Badge",
+          "props": {
+            "text": "Draft",
+            "variant": "secondary"
+          }
+        },
+        "c": {
+          "type": "Badge",
+          "props": {
+            "text": "Paid",
+            "variant": "outline",
+            "icon": "check"
+          }
+        }
+      },
+      "state": {}
+    }
+  },
+  "Avatar": {
+    "group": "Display",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "Avatar",
+          "props": {
+            "alt": "Ada Lovelace",
+            "fallback": "AL",
+            "size": "lg"
+          }
+        }
+      },
+      "state": {}
+    }
+  },
+  "Separator": {
+    "group": "Display",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "Stack",
+          "props": {
+            "gap": 2
+          },
+          "children": ["a", "line", "b"]
+        },
+        "a": {
+          "type": "Text",
+          "props": {
+            "text": "Above the line"
+          }
+        },
+        "line": {
+          "type": "Separator",
+          "props": {}
+        },
+        "b": {
+          "type": "Text",
+          "props": {
+            "text": "Below the line"
+          }
+        }
+      },
+      "state": {}
+    }
+  },
+  "Progress": {
+    "group": "Display",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "Progress",
+          "props": {
+            "label": "Upload",
+            "value": {
+              "$state": "/done"
+            }
+          }
+        }
+      },
+      "state": {
+        "done": 45
+      }
+    }
+  },
+  "Skeleton": {
+    "group": "Display",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "Stack",
+          "props": {
+            "direction": "row",
+            "gap": 3,
+            "align": "center"
+          },
+          "children": ["c", "r"]
+        },
+        "c": {
+          "type": "Skeleton",
+          "props": {
+            "width": 40,
+            "height": 40,
+            "shape": "circle"
+          }
+        },
+        "r": {
+          "type": "Skeleton",
+          "props": {
+            "width": 200,
+            "height": 16
+          }
+        }
+      },
+      "state": {}
+    }
+  },
+  "Empty": {
+    "group": "Display",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "Empty",
+          "props": {
+            "title": "No projects",
+            "description": "Make a project to start.",
+            "icon": "folder"
+          },
+          "children": ["make"]
+        },
+        "make": {
+          "type": "Button",
+          "props": {
+            "label": "Make a project"
+          }
+        }
+      },
+      "state": {}
+    }
+  },
+  "Item": {
+    "group": "Display",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "Item",
+          "props": {
+            "title": "Two-factor login",
+            "description": "Ask for a code at each login.",
+            "icon": "lock",
+            "variant": "outline"
+          },
+          "slots": {
+            "actions": ["on"]
+          }
+        },
+        "on": {
+          "type": "Button",
+          "props": {
+            "label": "Turn on",
+            "size": "sm"
+          }
+        }
+      },
+      "state": {}
+    }
+  },
+  "Kbd": {
+    "group": "Display",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "Kbd",
+          "props": {
+            "keys": ["Ctrl", "K"]
+          }
+        }
+      },
+      "state": {}
+    }
+  },
+  "Spinner": {
+    "group": "Display",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "Spinner",
+          "props": {
+            "label": "Loading the orders"
+          }
+        }
+      },
+      "state": {}
+    }
+  },
+  "AspectRatio": {
+    "group": "Display",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "AspectRatio",
+          "props": {
+            "ratio": 1.7778
+          },
+          "children": ["img"]
+        },
+        "img": {
+          "type": "Image",
+          "props": {
+            "src": "../logo.svg",
+            "alt": "The Marquetry logo",
+            "fit": "contain"
+          }
+        }
+      },
+      "state": {}
+    }
+  },
+  "ScrollArea": {
+    "group": "Display",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "ScrollArea",
+          "props": {
+            "height": 120
+          },
+          "children": ["list"]
+        },
+        "list": {
+          "type": "Stack",
+          "props": {
+            "gap": 2
+          },
+          "children": ["a", "b", "c", "d", "e", "f"]
+        },
+        "a": {
+          "type": "Text",
+          "props": {
+            "text": "Line 1 of a long list"
+          }
+        },
+        "b": {
+          "type": "Text",
+          "props": {
+            "text": "Line 2 of a long list"
+          }
+        },
+        "c": {
+          "type": "Text",
+          "props": {
+            "text": "Line 3 of a long list"
+          }
+        },
+        "d": {
+          "type": "Text",
+          "props": {
+            "text": "Line 4 of a long list"
+          }
+        },
+        "e": {
+          "type": "Text",
+          "props": {
+            "text": "Line 5 of a long list"
+          }
+        },
+        "f": {
+          "type": "Text",
+          "props": {
+            "text": "Line 6 of a long list"
+          }
+        }
+      },
+      "state": {}
+    }
+  },
+  "Breadcrumb": {
+    "group": "Display",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "Breadcrumb",
+          "props": {
+            "items": [
+              {
+                "label": "Home",
+                "href": "#home"
+              },
+              {
+                "label": "Projects",
+                "href": "#projects"
+              },
+              {
+                "label": "Apollo"
+              }
+            ]
+          }
+        }
+      },
+      "state": {}
+    }
+  },
+  "Pagination": {
+    "group": "Display",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "Pagination",
+          "props": {
+            "page": {
+              "$bind": "/page"
+            },
+            "pageCount": 5
+          }
+        }
+      },
+      "state": {
+        "page": 2
+      }
+    }
+  },
+  "Rating": {
+    "group": "Display",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "Rating",
+          "props": {
+            "label": "Your rating",
+            "value": {
+              "$bind": "/stars"
+            }
+          }
+        }
+      },
+      "state": {
+        "stars": 3
+      }
+    }
+  },
+  "Button": {
+    "group": "Inputs",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "Stack",
+          "props": {
+            "direction": "row",
+            "gap": 2
+          },
+          "children": ["save", "del"]
+        },
+        "save": {
+          "type": "Button",
+          "props": {
+            "label": "Save",
+            "icon": "save"
+          },
+          "on": {
+            "press": {
+              "action": "state.set",
+              "params": {
+                "path": "/saved",
+                "value": true
+              }
+            }
+          }
+        },
+        "del": {
+          "type": "Button",
+          "props": {
+            "label": "Delete",
+            "variant": "destructive"
+          }
+        }
+      },
+      "state": {
+        "saved": false
+      }
+    }
+  },
+  "Input": {
+    "group": "Inputs",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "Input",
+          "props": {
+            "label": "Email",
+            "type": "email",
+            "placeholder": "ada@example.com",
+            "value": {
+              "$bind": "/email"
+            },
+            "description": "We never share it."
+          }
+        }
+      },
+      "state": {
+        "email": ""
+      }
+    }
+  },
+  "Select": {
+    "group": "Inputs",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "Select",
+          "props": {
+            "label": "Plan",
+            "value": {
+              "$bind": "/plan"
+            },
+            "options": [
+              {
+                "value": "free",
+                "label": "Free"
+              },
+              {
+                "value": "pro",
+                "label": "Pro"
+              },
+              {
+                "value": "team",
+                "label": "Team"
+              }
+            ]
+          }
+        }
+      },
+      "state": {
+        "plan": "pro"
+      }
+    }
+  },
+  "ButtonGroup": {
+    "group": "Inputs",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "ButtonGroup",
+          "props": {
+            "label": "Text alignment"
+          },
+          "children": ["l", "c", "r"]
+        },
+        "l": {
+          "type": "Button",
+          "props": {
+            "label": "Left",
+            "variant": "outline"
+          }
+        },
+        "c": {
+          "type": "Button",
+          "props": {
+            "label": "Center",
+            "variant": "outline"
+          }
+        },
+        "r": {
+          "type": "Button",
+          "props": {
+            "label": "Right",
+            "variant": "outline"
+          }
+        }
+      },
+      "state": {}
+    }
+  },
+  "Textarea": {
+    "group": "Inputs",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "Textarea",
+          "props": {
+            "label": "Message",
+            "rows": 4,
+            "value": {
+              "$bind": "/message"
+            }
+          }
+        }
+      },
+      "state": {
+        "message": ""
+      }
+    }
+  },
+  "Checkbox": {
+    "group": "Inputs",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "Checkbox",
+          "props": {
+            "label": "I accept the terms",
+            "checked": {
+              "$bind": "/terms"
+            }
+          }
+        }
+      },
+      "state": {
+        "terms": false
+      }
+    }
+  },
+  "Switch": {
+    "group": "Inputs",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "Switch",
+          "props": {
+            "label": "Email me the reports",
+            "checked": {
+              "$bind": "/reports"
+            }
+          }
+        }
+      },
+      "state": {
+        "reports": true
+      }
+    }
+  },
+  "RadioGroup": {
+    "group": "Inputs",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "RadioGroup",
+          "props": {
+            "label": "Plan",
+            "value": {
+              "$bind": "/plan"
+            },
+            "options": [
+              {
+                "value": "free",
+                "label": "Free"
+              },
+              {
+                "value": "pro",
+                "label": "Pro"
+              },
+              {
+                "value": "team",
+                "label": "Team"
+              }
+            ]
+          }
+        }
+      },
+      "state": {
+        "plan": "free"
+      }
+    }
+  },
+  "NativeSelect": {
+    "group": "Inputs",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "NativeSelect",
+          "props": {
+            "label": "Country",
+            "value": {
+              "$bind": "/country"
+            },
+            "options": [
+              {
+                "value": "ca",
+                "label": "Canada"
+              },
+              {
+                "value": "fr",
+                "label": "France"
+              },
+              {
+                "value": "jp",
+                "label": "Japan"
+              }
+            ]
+          }
+        }
+      },
+      "state": {
+        "country": "ca"
+      }
+    }
+  },
+  "Combobox": {
+    "group": "Inputs",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "Combobox",
+          "props": {
+            "label": "Framework",
+            "placeholder": "Find a framework",
+            "value": {
+              "$bind": "/framework"
+            },
+            "options": [
+              {
+                "value": "ember",
+                "label": "Ember"
+              },
+              {
+                "value": "glimmer",
+                "label": "Glimmer"
+              },
+              {
+                "value": "vite",
+                "label": "Vite"
+              }
+            ]
+          }
+        }
+      },
+      "state": {
+        "framework": "ember"
+      }
+    }
+  },
+  "Slider": {
+    "group": "Inputs",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "Slider",
+          "props": {
+            "label": "Volume",
+            "min": 0,
+            "max": 100,
+            "step": 5,
+            "value": {
+              "$bind": "/volume"
+            }
+          }
+        }
+      },
+      "state": {
+        "volume": 40
+      }
+    }
+  },
+  "Toggle": {
+    "group": "Inputs",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "Toggle",
+          "props": {
+            "label": "Bold",
+            "icon": "star",
+            "pressed": {
+              "$bind": "/bold"
+            },
+            "variant": "outline"
+          }
+        }
+      },
+      "state": {
+        "bold": false
+      }
+    }
+  },
+  "ToggleGroup": {
+    "group": "Inputs",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "ToggleGroup",
+          "props": {
+            "label": "View",
+            "type": "single",
+            "value": {
+              "$bind": "/view"
+            },
+            "options": [
+              {
+                "value": "list",
+                "label": "List"
+              },
+              {
+                "value": "grid",
+                "label": "Grid"
+              }
+            ],
+            "variant": "outline"
+          }
+        }
+      },
+      "state": {
+        "view": "list"
+      }
+    }
+  },
+  "InputOTP": {
+    "group": "Inputs",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "InputOTP",
+          "props": {
+            "label": "Code",
+            "maxLength": 6,
+            "pattern": "digits",
+            "value": {
+              "$bind": "/code"
+            }
+          }
+        }
+      },
+      "state": {
+        "code": ""
+      }
+    }
+  },
+  "Calendar": {
+    "group": "Inputs",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "Calendar",
+          "props": {
+            "label": "Delivery day",
+            "value": {
+              "$bind": "/day"
+            },
+            "month": "2026-12-01"
+          }
+        }
+      },
+      "state": {
+        "day": "2026-12-08"
+      }
+    }
+  },
+  "Tabs": {
+    "group": "Overlays",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "Tabs",
+          "props": {
+            "label": "Account",
+            "value": {
+              "$bind": "/tab"
+            }
+          },
+          "children": ["a", "b"]
+        },
+        "a": {
+          "type": "Tab",
+          "props": {
+            "label": "Profile",
+            "value": "profile"
+          },
+          "children": ["at"]
+        },
+        "b": {
+          "type": "Tab",
+          "props": {
+            "label": "Billing",
+            "value": "billing"
+          },
+          "children": ["bt"]
+        },
+        "at": {
+          "type": "Text",
+          "props": {
+            "text": "Your name and your photo."
+          }
+        },
+        "bt": {
+          "type": "Text",
+          "props": {
+            "text": "Your plan and your cards."
+          }
+        }
+      },
+      "state": {
+        "tab": "profile"
+      }
+    }
+  },
+  "Tab": {
+    "group": "Overlays",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "Tabs",
+          "props": {
+            "label": "Reports"
+          },
+          "children": ["w", "m"]
+        },
+        "w": {
+          "type": "Tab",
+          "props": {
+            "label": "Week"
+          },
+          "children": ["wt"]
+        },
+        "m": {
+          "type": "Tab",
+          "props": {
+            "label": "Month",
+            "disabled": true
+          },
+          "children": ["mt"]
+        },
+        "wt": {
+          "type": "Text",
+          "props": {
+            "text": "The report of this week."
+          }
+        },
+        "mt": {
+          "type": "Text",
+          "props": {
+            "text": "The report of this month."
+          }
+        }
+      },
+      "state": {}
+    }
+  },
+  "Dialog": {
+    "group": "Overlays",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "Dialog",
+          "props": {
+            "title": "Share the project",
+            "description": "People with the link can see it."
+          },
+          "children": ["link"],
+          "slots": {
+            "trigger": ["open"],
+            "footer": ["done"]
+          }
+        },
+        "open": {
+          "type": "Button",
+          "props": {
+            "label": "Share",
+            "variant": "outline"
+          }
+        },
+        "link": {
+          "type": "Input",
+          "props": {
+            "label": "Link",
+            "value": "https://example.com/p/42",
+            "readOnly": true
+          }
+        },
+        "done": {
+          "type": "Button",
+          "props": {
+            "label": "Done"
+          }
+        }
+      },
+      "state": {}
+    }
+  },
+  "Collapsible": {
+    "group": "Overlays",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "Collapsible",
+          "props": {
+            "open": {
+              "$bind": "/open"
+            }
+          },
+          "children": ["more"],
+          "slots": {
+            "trigger": ["toggle"]
+          }
+        },
+        "toggle": {
+          "type": "Button",
+          "props": {
+            "label": "Show the details",
+            "variant": "ghost"
+          }
+        },
+        "more": {
+          "type": "Text",
+          "props": {
+            "text": "Three more items."
+          }
+        }
+      },
+      "state": {
+        "open": false
+      }
+    }
+  },
+  "Accordion": {
+    "group": "Overlays",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "Accordion",
+          "props": {
+            "type": "single"
+          },
+          "children": ["a", "b"]
+        },
+        "a": {
+          "type": "AccordionItem",
+          "props": {
+            "title": "Is it free?"
+          },
+          "children": ["at"]
+        },
+        "b": {
+          "type": "AccordionItem",
+          "props": {
+            "title": "Can I cancel?"
+          },
+          "children": ["bt"]
+        },
+        "at": {
+          "type": "Text",
+          "props": {
+            "text": "Yes, for one person."
+          }
+        },
+        "bt": {
+          "type": "Text",
+          "props": {
+            "text": "Yes, at any time."
+          }
+        }
+      },
+      "state": {}
+    }
+  },
+  "AccordionItem": {
+    "group": "Overlays",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "Accordion",
+          "props": {
+            "type": "multiple"
+          },
+          "children": ["a"]
+        },
+        "a": {
+          "type": "AccordionItem",
+          "props": {
+            "title": "Shipping",
+            "value": "shipping"
+          },
+          "children": ["t"]
+        },
+        "t": {
+          "type": "Text",
+          "props": {
+            "text": "Orders ship in two days."
+          }
+        }
+      },
+      "state": {}
+    }
+  },
+  "AlertDialog": {
+    "group": "Overlays",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "AlertDialog",
+          "props": {
+            "title": "Delete the project?",
+            "description": "You cannot undo this.",
+            "confirmLabel": "Delete",
+            "variant": "destructive"
+          },
+          "slots": {
+            "trigger": ["open"]
+          }
+        },
+        "open": {
+          "type": "Button",
+          "props": {
+            "label": "Delete the project",
+            "variant": "destructive"
+          }
+        }
+      },
+      "state": {}
+    }
+  },
+  "Sheet": {
+    "group": "Overlays",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "Sheet",
+          "props": {
+            "title": "Filters",
+            "side": "right"
+          },
+          "children": ["f"],
+          "slots": {
+            "trigger": ["open"]
+          }
+        },
+        "open": {
+          "type": "Button",
+          "props": {
+            "label": "Filters",
+            "variant": "outline"
+          }
+        },
+        "f": {
+          "type": "Checkbox",
+          "props": {
+            "label": "Only open orders"
+          }
+        }
+      },
+      "state": {}
+    }
+  },
+  "Drawer": {
+    "group": "Overlays",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "Drawer",
+          "props": {
+            "title": "Move goal",
+            "description": "Set your daily goal."
+          },
+          "children": ["s"],
+          "slots": {
+            "trigger": ["open"]
+          }
+        },
+        "open": {
+          "type": "Button",
+          "props": {
+            "label": "Open the drawer",
+            "variant": "outline"
+          }
+        },
+        "s": {
+          "type": "Slider",
+          "props": {
+            "label": "Goal",
+            "min": 0,
+            "max": 500,
+            "value": 350
+          }
+        }
+      },
+      "state": {}
+    }
+  },
+  "Popover": {
+    "group": "Overlays",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "Popover",
+          "props": {
+            "title": "Dimensions",
+            "description": "Set the size of the layer."
+          },
+          "children": ["w"],
+          "slots": {
+            "trigger": ["open"]
+          }
+        },
+        "open": {
+          "type": "Button",
+          "props": {
+            "label": "Open the popover",
+            "variant": "outline"
+          }
+        },
+        "w": {
+          "type": "Input",
+          "props": {
+            "label": "Width",
+            "value": "100%"
+          }
+        }
+      },
+      "state": {}
+    }
+  },
+  "Tooltip": {
+    "group": "Overlays",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "Tooltip",
+          "props": {
+            "text": "Add to the library"
+          },
+          "slots": {
+            "trigger": ["add"]
+          }
+        },
+        "add": {
+          "type": "Button",
+          "props": {
+            "label": "Add",
+            "variant": "outline",
+            "icon": "plus"
+          }
+        }
+      },
+      "state": {}
+    }
+  },
+  "HoverCard": {
+    "group": "Overlays",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "HoverCard",
+          "props": {},
+          "children": ["card"],
+          "slots": {
+            "trigger": ["who"]
+          }
+        },
+        "who": {
+          "type": "Button",
+          "props": {
+            "label": "@ember",
+            "variant": "link"
+          }
+        },
+        "card": {
+          "type": "Text",
+          "props": {
+            "text": "Ember: a framework for ambitious web apps."
+          }
+        }
+      },
+      "state": {}
+    }
+  },
+  "DropdownMenu": {
+    "group": "Menus",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "DropdownMenu",
+          "props": {
+            "groups": [
+              {
+                "label": "Account",
+                "items": [
+                  {
+                    "label": "Profile",
+                    "value": "profile",
+                    "icon": "user"
+                  },
+                  {
+                    "label": "Settings",
+                    "value": "settings",
+                    "icon": "settings",
+                    "shortcut": "⌘,"
+                  }
+                ]
+              },
+              {
+                "items": [
+                  {
+                    "label": "Log out",
+                    "value": "logout",
+                    "icon": "log-out",
+                    "variant": "destructive"
+                  }
+                ]
+              }
+            ],
+            "selected": {
+              "$bind": "/choice"
+            }
+          },
+          "slots": {
+            "trigger": ["open"]
+          }
+        },
+        "open": {
+          "type": "Button",
+          "props": {
+            "label": "Open the menu",
+            "variant": "outline"
+          }
+        }
+      },
+      "state": {
+        "choice": ""
+      }
+    }
+  },
+  "ContextMenu": {
+    "group": "Menus",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "ContextMenu",
+          "props": {
+            "groups": [
+              {
+                "label": "Account",
+                "items": [
+                  {
+                    "label": "Profile",
+                    "value": "profile",
+                    "icon": "user"
+                  },
+                  {
+                    "label": "Settings",
+                    "value": "settings",
+                    "icon": "settings",
+                    "shortcut": "⌘,"
+                  }
+                ]
+              },
+              {
+                "items": [
+                  {
+                    "label": "Log out",
+                    "value": "logout",
+                    "icon": "log-out",
+                    "variant": "destructive"
+                  }
+                ]
+              }
+            ]
+          },
+          "children": ["area"]
+        },
+        "area": {
+          "type": "Card",
+          "props": {
+            "title": "Right-click here",
+            "description": "Or press and hold."
+          },
+          "children": []
+        }
+      },
+      "state": {}
+    }
+  },
+  "Menubar": {
+    "group": "Menus",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "Menubar",
+          "props": {
+            "menus": [
+              {
+                "label": "File",
+                "groups": [
+                  {
+                    "items": [
+                      {
+                        "label": "New",
+                        "value": "new"
+                      },
+                      {
+                        "label": "Open",
+                        "value": "open"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "label": "Edit",
+                "groups": [
+                  {
+                    "items": [
+                      {
+                        "label": "Undo",
+                        "value": "undo"
+                      },
+                      {
+                        "label": "Redo",
+                        "value": "redo"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "state": {}
+    }
+  },
+  "NavigationMenu": {
+    "group": "Menus",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "NavigationMenu",
+          "props": {
+            "label": "Product",
+            "items": [
+              {
+                "label": "Guide",
+                "links": [
+                  {
+                    "label": "Getting started",
+                    "href": "#start",
+                    "description": "Install Marquetry."
+                  },
+                  {
+                    "label": "Components",
+                    "href": "#components",
+                    "description": "The catalog."
+                  }
+                ]
+              },
+              {
+                "label": "Blog",
+                "href": "#blog"
+              }
+            ]
+          }
+        }
+      },
+      "state": {}
+    }
+  },
+  "Command": {
+    "group": "Menus",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "Command",
+          "props": {
+            "label": "Search commands",
+            "placeholder": "Type a command",
+            "groups": [
+              {
+                "label": "Suggestions",
+                "items": [
+                  {
+                    "label": "Calendar",
+                    "value": "calendar",
+                    "icon": "calendar"
+                  },
+                  {
+                    "label": "Search",
+                    "value": "search",
+                    "icon": "search"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "state": {}
+    }
+  },
+  "Message": {
+    "group": "Chat",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "Message",
+          "props": {
+            "author": "Ada",
+            "footer": "10:24"
+          },
+          "children": ["b"],
+          "slots": {
+            "avatar": ["av"]
+          }
+        },
+        "av": {
+          "type": "Avatar",
+          "props": {
+            "alt": "Ada",
+            "fallback": "A",
+            "size": "sm"
+          }
+        },
+        "b": {
+          "type": "Bubble",
+          "props": {
+            "text": "Can you show the sales of this week?"
+          }
+        }
+      },
+      "state": {}
+    }
+  },
+  "Bubble": {
+    "group": "Chat",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "Stack",
+          "props": {
+            "gap": 2
+          },
+          "children": ["a", "b"]
+        },
+        "a": {
+          "type": "Bubble",
+          "props": {
+            "text": "Hello! How can I help?"
+          }
+        },
+        "b": {
+          "type": "Bubble",
+          "props": {
+            "text": "Show my orders.",
+            "align": "end",
+            "variant": "secondary"
+          }
+        }
+      },
+      "state": {}
+    }
+  },
+  "Marker": {
+    "group": "Chat",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "Stack",
+          "props": {
+            "gap": 2
+          },
+          "children": ["a", "b"]
+        },
+        "a": {
+          "type": "Marker",
+          "props": {
+            "text": "Ada joined",
+            "variant": "separator"
+          }
+        },
+        "b": {
+          "type": "Marker",
+          "props": {
+            "text": "Thinking",
+            "status": true
+          }
+        }
+      },
+      "state": {}
+    }
+  },
+  "Trace": {
+    "group": "Chat",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "Trace",
+          "props": {
+            "lines": [
+              {
+                "title": "Read the orders",
+                "description": "318 rows"
+              },
+              {
+                "title": "Made the chart",
+                "status": "running"
+              }
+            ]
+          }
+        }
+      },
+      "state": {}
+    }
+  },
+  "Attachment": {
+    "group": "Chat",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "Attachment",
+          "props": {
+            "title": "report.pdf",
+            "description": "PDF, 2.4 MB",
+            "icon": "file-text",
+            "state": "done"
+          }
+        }
+      },
+      "state": {}
+    }
+  },
+  "AreaChart": {
+    "group": "Charts",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "AreaChart",
+          "props": {
+            "title": "Visits by month",
+            "data": {
+              "$state": "/visits"
+            },
+            "xKey": "month",
+            "series": [
+              {
+                "key": "desktop",
+                "label": "Desktop",
+                "color": "chart-1"
+              },
+              {
+                "key": "mobile",
+                "label": "Mobile",
+                "color": "chart-2"
+              }
+            ],
+            "legend": true
+          }
+        }
+      },
+      "state": {
+        "visits": [
+          {
+            "month": "January",
+            "desktop": 186,
+            "mobile": 80
+          },
+          {
+            "month": "February",
+            "desktop": 305,
+            "mobile": 200
+          },
+          {
+            "month": "March",
+            "desktop": 237,
+            "mobile": 120
+          },
+          {
+            "month": "April",
+            "desktop": 73,
+            "mobile": 190
+          }
+        ]
+      }
+    }
+  },
+  "BarChart": {
+    "group": "Charts",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "BarChart",
+          "props": {
+            "title": "Visits by month",
+            "data": {
+              "$state": "/visits"
+            },
+            "xKey": "month",
+            "series": [
+              {
+                "key": "desktop",
+                "label": "Desktop",
+                "color": "chart-1"
+              },
+              {
+                "key": "mobile",
+                "label": "Mobile",
+                "color": "chart-2"
+              }
+            ],
+            "legend": true
+          }
+        }
+      },
+      "state": {
+        "visits": [
+          {
+            "month": "January",
+            "desktop": 186,
+            "mobile": 80
+          },
+          {
+            "month": "February",
+            "desktop": 305,
+            "mobile": 200
+          },
+          {
+            "month": "March",
+            "desktop": 237,
+            "mobile": 120
+          },
+          {
+            "month": "April",
+            "desktop": 73,
+            "mobile": 190
+          }
+        ]
+      }
+    }
+  },
+  "LineChart": {
+    "group": "Charts",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "LineChart",
+          "props": {
+            "title": "Visits by month",
+            "data": {
+              "$state": "/visits"
+            },
+            "xKey": "month",
+            "series": [
+              {
+                "key": "desktop",
+                "label": "Desktop",
+                "color": "chart-1"
+              },
+              {
+                "key": "mobile",
+                "label": "Mobile",
+                "color": "chart-2"
+              }
+            ],
+            "legend": true
+          }
+        }
+      },
+      "state": {
+        "visits": [
+          {
+            "month": "January",
+            "desktop": 186,
+            "mobile": 80
+          },
+          {
+            "month": "February",
+            "desktop": 305,
+            "mobile": 200
+          },
+          {
+            "month": "March",
+            "desktop": 237,
+            "mobile": 120
+          },
+          {
+            "month": "April",
+            "desktop": 73,
+            "mobile": 190
+          }
+        ]
+      }
+    }
+  },
+  "RadarChart": {
+    "group": "Charts",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "RadarChart",
+          "props": {
+            "title": "Visits by month",
+            "data": {
+              "$state": "/visits"
+            },
+            "angleKey": "month",
+            "series": [
+              {
+                "key": "desktop",
+                "label": "Desktop",
+                "color": "chart-1"
+              },
+              {
+                "key": "mobile",
+                "label": "Mobile",
+                "color": "chart-2"
+              }
+            ]
+          }
+        }
+      },
+      "state": {
+        "visits": [
+          {
+            "month": "January",
+            "desktop": 186,
+            "mobile": 80
+          },
+          {
+            "month": "February",
+            "desktop": 305,
+            "mobile": 200
+          },
+          {
+            "month": "March",
+            "desktop": 237,
+            "mobile": 120
+          },
+          {
+            "month": "April",
+            "desktop": 73,
+            "mobile": 190
+          }
+        ]
+      }
+    }
+  },
+  "PieChart": {
+    "group": "Charts",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "PieChart",
+          "props": {
+            "title": "Visits by browser",
+            "data": {
+              "$state": "/share"
+            },
+            "nameKey": "browser",
+            "valueKey": "visits",
+            "categories": [
+              {
+                "key": "chrome",
+                "label": "Chrome",
+                "color": "chart-1"
+              },
+              {
+                "key": "safari",
+                "label": "Safari",
+                "color": "chart-2"
+              },
+              {
+                "key": "firefox",
+                "label": "Firefox",
+                "color": "chart-3"
+              }
+            ],
+            "legend": true
+          }
+        }
+      },
+      "state": {
+        "share": [
+          {
+            "browser": "chrome",
+            "visits": 275
+          },
+          {
+            "browser": "safari",
+            "visits": 200
+          },
+          {
+            "browser": "firefox",
+            "visits": 187
+          }
+        ]
+      }
+    }
+  },
+  "RadialChart": {
+    "group": "Charts",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "RadialChart",
+          "props": {
+            "title": "Visits by browser",
+            "data": {
+              "$state": "/share"
+            },
+            "nameKey": "browser",
+            "valueKey": "visits",
+            "categories": [
+              {
+                "key": "chrome",
+                "label": "Chrome",
+                "color": "chart-1"
+              },
+              {
+                "key": "safari",
+                "label": "Safari",
+                "color": "chart-2"
+              },
+              {
+                "key": "firefox",
+                "label": "Firefox",
+                "color": "chart-3"
+              }
+            ],
+            "legend": true
+          }
+        }
+      },
+      "state": {
+        "share": [
+          {
+            "browser": "chrome",
+            "visits": 275
+          },
+          {
+            "browser": "safari",
+            "visits": 200
+          },
+          {
+            "browser": "firefox",
+            "visits": 187
+          }
+        ]
+      }
+    }
+  },
+  "DataTable": {
+    "group": "Data table",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "DataTable",
+          "props": {
+            "caption": "Payments",
+            "rowKey": "id",
+            "filter": true,
+            "pageSize": 3,
+            "selectable": true,
+            "selection": {
+              "$bind": "/selected"
+            },
+            "currency": "USD",
+            "columns": [
+              {
+                "key": "email",
+                "label": "Email",
+                "sortable": true
+              },
+              {
+                "key": "status",
+                "label": "Status",
+                "format": "badge"
+              },
+              {
+                "key": "amount",
+                "label": "Amount",
+                "format": "currency",
+                "align": "end",
+                "sortable": true
+              }
+            ],
+            "rows": {
+              "$state": "/payments"
+            }
+          }
+        }
+      },
+      "state": {
+        "selected": [],
+        "payments": [
+          {
+            "id": "p1",
+            "email": "ada@example.com",
+            "status": "paid",
+            "amount": 316
+          },
+          {
+            "id": "p2",
+            "email": "grace@example.com",
+            "status": "pending",
+            "amount": 242
+          },
+          {
+            "id": "p3",
+            "email": "alan@example.com",
+            "status": "failed",
+            "amount": 837
+          },
+          {
+            "id": "p4",
+            "email": "edsger@example.com",
+            "status": "paid",
+            "amount": 874
+          }
+        ]
+      }
+    }
+  },
+  "CodeBlock": {
+    "group": "Code block",
+    "spec": {
+      "root": "root",
+      "elements": {
+        "root": {
+          "type": "CodeBlock",
+          "props": {
+            "filename": "app/app.ts",
+            "language": "typescript",
+            "lineNumbers": true,
+            "code": "import { setupMarquetryForms } from '@ember-marquetry/formwright'\n\nsetupMarquetryForms()\n"
+          }
+        }
+      },
+      "state": {}
+    }
+  }
+}

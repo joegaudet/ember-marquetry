@@ -1,0 +1,115 @@
+import type { MessagePart, Thread } from '@ember-marquetry/core'
+
+export type AgUiMessage =
+  | { id: string; role: 'user'; content: string }
+  | {
+      id: string
+      role: 'assistant'
+      content?: string
+      toolCalls?: {
+        id: string
+        type: 'function'
+        function: { name: string; arguments: string }
+      }[]
+    }
+  | { id: string; role: 'tool'; toolCallId: string; content: string; error?: string }
+
+export interface AgUiInputOptions {
+  threadId: string
+  runId: string
+  parentRunId?: string
+  /** The frontend tools that the agent can call. */
+  tools?: { name: string; description: string; parameters?: unknown }[]
+  context?: { description: string; value: string }[]
+  forwardedProps?: unknown
+  /**
+   * Sends the state of each surface as a context entry, so the agent sees what the user changed.
+   * Default: true.
+   */
+  surfaceState?: boolean
+  /** The answers to the interrupts of the run that this run continues. */
+  resume?: { interruptId: string; status: 'resolved' | 'cancelled'; payload?: unknown }[]
+}
+
+type ToolPart = Extract<MessagePart, { type: 'tool' }>
+
+const textOf = (parts: MessagePart[]) =>
+  parts.map(part => (part.type === 'text' ? part.text : '')).join('')
+
+/**
+ * Makes the RunAgentInput of AG-UI 1.0 for the next run. A tool call goes on the assistant
+ * message, and its output or error goes in a tool message after it. Reasoning, surfaces and
+ * data stay out: AG-UI says that a client does not send its activities back.
+ */
+export function toAgUiInput(thread: Thread, options: AgUiInputOptions) {
+  const messages: AgUiMessage[] = []
+  for (const message of thread.messages) {
+    if (message.role === 'user') {
+      messages.push({ id: message.id, role: 'user', content: textOf(message.parts) })
+      continue
+    }
+    const calls = message.parts.filter(
+      (part): part is ToolPart => part.type === 'tool' && part.status !== 'input-streaming',
+    )
+    const assistant: Extract<AgUiMessage, { role: 'assistant' }> = {
+      id: message.id,
+      role: 'assistant',
+    }
+    const content = textOf(message.parts)
+    if (content !== '') assistant.content = content
+    if (calls.length > 0) {
+      assistant.toolCalls = calls.map(call => ({
+        id: call.toolCallId,
+        type: 'function',
+        function: { name: call.toolName, arguments: JSON.stringify(call.input ?? {}) },
+      }))
+    }
+    messages.push(assistant)
+    for (const call of calls) {
+      const id = `${call.toolCallId}-result`
+      if (call.status === 'output-available') {
+        const output = call.output
+        const content = typeof output === 'string' ? output : JSON.stringify(output ?? null)
+        messages.push({ id, role: 'tool', toolCallId: call.toolCallId, content })
+      } else if (call.status === 'output-error' || call.status === 'output-denied') {
+        const error = call.error ?? call.reason ?? 'The user denied the tool call'
+        messages.push({ id, role: 'tool', toolCallId: call.toolCallId, content: '', error })
+      }
+    }
+  }
+
+  const input: Record<string, unknown> = {
+    threadId: options.threadId,
+    runId: options.runId,
+    protocolVersion: '1.0',
+    messages,
+  }
+  if (options.parentRunId !== undefined) input.parentRunId = options.parentRunId
+  const state = thread.state
+  if (typeof state === 'object' && state !== null) input.state = state
+  if (options.tools) input.tools = options.tools
+  const context = [...(options.context ?? [])]
+  if (options.surfaceState !== false) {
+    for (const message of thread.messages) {
+      for (const part of message.parts) {
+        if (part.type === 'surface' && Object.keys(part.spec.state).length > 0) {
+          context.push({
+            description: `The state of the surface "${part.surfaceId}"`,
+            value: JSON.stringify(part.spec.state),
+          })
+        }
+      }
+    }
+  }
+  if (context.length > 0) input.context = context
+  if (options.forwardedProps !== undefined && options.forwardedProps !== null) {
+    input.forwardedProps = options.forwardedProps
+  }
+  if (options.resume) input.resume = options.resume
+  return input as {
+    threadId: string
+    runId: string
+    protocolVersion: '1.0'
+    messages: AgUiMessage[]
+  } & Record<string, unknown>
+}

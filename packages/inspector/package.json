@@ -1,0 +1,108 @@
+{
+  "name": "@ember-marquetry/inspector",
+  "version": "0.0.0",
+  "description": "A dev panel for Marquetry: the spec, the patches, the state and the errors of a <Render>.",
+  "keywords": [
+    "ember-addon",
+    "ember",
+    "generative-ui",
+    "genui",
+    "devtools",
+    "inspector"
+  ],
+  "license": "MIT",
+  "author": "Joe Gaudet <joe@joegaudet.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/joegaudet/ember-marquetry.git",
+    "directory": "packages/inspector"
+  },
+  "homepage": "https://joegaudet.com/ember-marquetry/",
+  "bugs": "https://github.com/joegaudet/ember-marquetry/issues",
+  "exports": {
+    ".": {
+      "types": "./declarations/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./test-support": {
+      "types": "./declarations/test-support/index.d.ts",
+      "default": "./dist/test-support/index.js"
+    },
+    "./addon-main.js": "./addon-main.cjs"
+  },
+  "typesVersions": {
+    "*": {
+      "*": [
+        "declarations/*"
+      ]
+    }
+  },
+  "files": [
+    "addon-main.cjs",
+    "declarations",
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE.md"
+  ],
+  "scripts": {
+    "build": "rm -rf declarations && rollup --config",
+    "start": "rm -rf declarations && rollup --config --watch",
+    "typecheck": "ember-tsc --noEmit",
+    "prepack": "rm -rf declarations && rollup --config"
+  },
+  "dependencies": {
+    "@ember-marquetry/core": "workspace:*",
+    "@ember-marquetry/ember": "workspace:*",
+    "@embroider/addon-shim": "^1.10.3",
+    "decorator-transforms": "^2.4.0"
+  },
+  "peerDependencies": {
+    "@ember-joinery/ember": "^1.0.1",
+    "@ember-marquetry/test-support": "workspace:^",
+    "@ember/test-helpers": ">= 5.0.0",
+    "@glimmer/component": ">= 2.0.0",
+    "ember-source": ">= 6.12.0"
+  },
+  "peerDependenciesMeta": {
+    "@ember-marquetry/test-support": {
+      "optional": true
+    },
+    "@ember/test-helpers": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@babel/core": "^7.29.7",
+    "@babel/plugin-transform-typescript": "^7.29.7",
+    "@babel/runtime": "^7.29.7",
+    "@ember-joinery/ember": "^1.0.1",
+    "@ember-marquetry/test-support": "workspace:*",
+    "@ember/library-tsconfig": "^3.0.0",
+    "@ember/test-helpers": "^5.7.0",
+    "@embroider/addon-dev": "^8.4.2",
+    "@glimmer/component": "^2.2.1",
+    "@glimmer/tracking": "^1.1.2",
+    "@glint/ember-tsc": "^1.14.2",
+    "@glint/template": "^1.9.0",
+    "@rollup/plugin-babel": "^7.1.0",
+    "babel-plugin-ember-template-compilation": "^4.0.1",
+    "ember-source": "~7.3.0",
+    "rollup": "^4.64.6",
+    "typescript": "~6.0.3"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "ember": {
+    "edition": "octane"
+  },
+  "ember-addon": {
+    "version": 2,
+    "type": "addon",
+    "main": "addon-main.cjs"
+  }
+}

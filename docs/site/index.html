@@ -1,0 +1,878 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Marquetry: generative UI for Ember</title>
+    <meta
+      name="description"
+      content="Generative UI for Ember: a model streams a JSON spec, a catalog limits what it can contain, and Ember renders it with Joinery components and Formwright forms while it streams."
+    />
+    <link rel="canonical" href="https://joegaudet.com/ember-marquetry/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Marquetry" />
+    <meta property="og:title" content="Marquetry: generative UI for Ember" />
+    <meta
+      property="og:description"
+      content="A model streams a spec. Ember renders it with Joinery components while it streams."
+    />
+    <meta property="og:url" content="https://joegaudet.com/ember-marquetry/" />
+    <!-- The remembered light or dark choice, else the system setting, before the page draws. -->
+    <script>
+      try {
+        const saved = localStorage.getItem('marquetry-site-scheme')
+        const dark = saved
+          ? saved === 'dark'
+          : window.matchMedia('(prefers-color-scheme: dark)').matches
+        document.documentElement.classList.toggle('dark', dark)
+      } catch {
+        // Storage is off: follow the system setting.
+        if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.classList.add('dark')
+        }
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    />
+    <!-- site.css first: it puts its layer below the layer of Joinery. -->
+    <link rel="stylesheet" href="site.css" />
+    <!-- The CSS of Joinery, as an app imports it (`pnpm site:css` copies it in). -->
+    <link rel="stylesheet" href="joinery/tokens.css" />
+    <link rel="stylesheet" href="joinery/joinery.css" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <nav class="site-nav" aria-label="Site">
+      <div class="container">
+        <a href="./" class="brand"
+          ><img src="logo.svg" alt="" width="28" height="28" /><span>Marquetry</span></a
+        >
+        <ul>
+          <li class="wide-only roomy-only"><a href="#why">Why</a></li>
+          <li class="wide-only roomy-only"><a href="#patterns">Patterns</a></li>
+          <li class="wide-only"><a href="#catalog">Catalog</a></li>
+          <li class="wide-only roomy-only"><a href="#adapters">Adapters</a></li>
+          <li class="wide-only roomy-only"><a href="#safety">Safety</a></li>
+          <li class="wide-only"><a href="#install">Install</a></li>
+          <li><a href="demo/">Demo</a></li>
+          <li><a href="guide/">Guide</a></li>
+          <li><a href="https://github.com/joegaudet/ember-marquetry">GitHub</a></li>
+          <li>
+            <button
+              type="button"
+              class="jn-button group/button jn-button-variant-ghost jn-button-size-icon-sm mode-toggle"
+              data-slot="button"
+              data-variant="ghost"
+              data-size="icon-sm"
+              aria-label="Dark mode"
+              aria-pressed="false"
+              data-site-scheme-toggle
+            >
+              <svg
+                class="lucide when-light"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+              </svg>
+              <svg
+                class="lucide when-dark"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2" />
+                <path d="M12 20v2" />
+                <path d="m4.93 4.93 1.41 1.41" />
+                <path d="m17.66 17.66 1.41 1.41" />
+                <path d="M2 12h2" />
+                <path d="M20 12h2" />
+                <path d="m6.34 17.66-1.41 1.41" />
+                <path d="m19.07 4.93-1.41 1.41" />
+              </svg>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <header class="hero-band">
+      <div class="container hero">
+        <div class="hero-copy dark">
+          <p class="eyebrow">Generative UI for Ember 6.12 LTS and 7</p>
+          <h1>
+            A model writes the interface.
+            <span class="accent-text">Ember renders it as it streams.</span>
+          </h1>
+          <p class="hero-sub">
+            The model streams a spec as JSON patches. A catalog of Joinery components and Formwright
+            forms limits what the spec can contain. <code>&lt;Render&gt;</code> shows each patch
+            when it arrives. The model sends data, never code or HTML.
+          </p>
+          <div class="hero-actions">
+            <a
+              href="demo/"
+              class="jn-button group/button jn-button-variant-default jn-button-size-lg"
+              data-slot="button"
+              data-variant="default"
+              data-size="lg"
+              >Open the playground</a
+            >
+            <a
+              href="guide/"
+              class="jn-button group/button jn-button-variant-outline jn-button-size-lg"
+              data-slot="button"
+              data-variant="outline"
+              data-size="lg"
+              >Read the guide</a
+            >
+          </div>
+          <div class="install">
+            <span class="prompt" aria-hidden="true">$</span>
+            <code>pnpm add @ember-marquetry/joinery @ember-marquetry/ember</code>
+          </div>
+        </div>
+
+        <section id="hero-demo" class="hero-demo" data-state="idle" aria-labelledby="hero-title">
+          <div class="chrome">
+            <i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
+            <h2 id="hero-title">A recorded stream</h2>
+            <button
+              type="button"
+              class="jn-button group/button jn-button-variant-ghost jn-button-size-xs"
+              data-slot="button"
+              data-variant="ghost"
+              data-size="xs"
+              data-hero-replay
+            >
+              Play again
+            </button>
+          </div>
+          <p class="hero-prompt">
+            <span class="sr-only"
+              >Prompt: Show the visits of the last six months by device, and the share of each
+              browser.</span
+            ><span id="hero-typed" aria-hidden="true"></span
+            ><span class="caret" aria-hidden="true"></span>
+          </p>
+          <pre class="hero-stream" aria-hidden="true"><code id="hero-stream"></code></pre>
+          <div id="hero-preview" class="hero-preview"></div>
+        </section>
+      </div>
+    </header>
+
+    <main id="main" class="container">
+      <section id="why">
+        <p class="eyebrow">Why</p>
+        <h2>
+          Data from the model, components from your app<a
+            class="section-link"
+            href="#why"
+            aria-label="Link to “Data from the model, components from your app”"
+            >#</a
+          >
+        </h2>
+        <p>
+          A model that writes HTML can write anything. A model that writes a Marquetry spec can only
+          select components and actions from your catalog. Each prop has a schema, so the renderer
+          validates and repairs each element before it shows it.
+        </p>
+        <div class="features">
+          <article class="jn-card group/card" data-slot="card" data-size="default">
+            <div class="jn-card-header group/card-header" data-slot="card-header">
+              <h3 class="jn-card-title jn-font-heading" data-slot="card-title">It streams</h3>
+              <p class="jn-card-description" data-slot="card-description">
+                Each line of the answer is one RFC 6902 patch. The page changes with each line, and
+                an element that is not complete shows a skeleton.
+              </p>
+            </div>
+          </article>
+          <article class="jn-card group/card" data-slot="card" data-size="default">
+            <div class="jn-card-header group/card-header" data-slot="card-header">
+              <h3 class="jn-card-title jn-font-heading" data-slot="card-title">
+                It is Ember all through
+              </h3>
+              <p class="jn-card-description" data-slot="card-description">
+                <code>.gts</code> components, Glint types, a tracked state store, and a
+                <code>Generation</code> state machine on Switchyard. No template compiles at
+                runtime.
+              </p>
+            </div>
+          </article>
+          <article class="jn-card group/card" data-slot="card" data-size="default">
+            <div class="jn-card-header group/card-header" data-slot="card-header">
+              <h3 class="jn-card-title jn-font-heading" data-slot="card-title">It is tested</h3>
+              <p class="jn-card-description" data-slot="card-description">
+                Each component has a harness, and each render test ends with an axe audit. No test
+                calls a model: the tests play recorded streams.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="patterns">
+        <p class="eyebrow">Patterns</p>
+        <h2>
+          Three ways to use it<a
+            class="section-link"
+            href="#patterns"
+            aria-label="Link to “Three ways to use it”"
+            >#</a
+          >
+        </h2>
+        <p>Use one pattern, or all three in one app.</p>
+        <div class="features">
+          <article class="jn-card group/card" data-slot="card" data-size="default">
+            <div class="jn-card-header group/card-header" data-slot="card-header">
+              <h3 class="jn-card-title jn-font-heading" data-slot="card-title">A spec</h3>
+              <p class="jn-card-description" data-slot="card-description">
+                The model writes a whole page or a panel. <code>&lt;Render&gt;</code> shows it, and
+                its controls bind to the state of the spec.
+              </p>
+            </div>
+          </article>
+          <article class="jn-card group/card" data-slot="card" data-size="default">
+            <div class="jn-card-header group/card-header" data-slot="card-header">
+              <h3 class="jn-card-title jn-font-heading" data-slot="card-title">A chat</h3>
+              <p class="jn-card-description" data-slot="card-description">
+                A thread of messages with streamed markdown, specs, and tool calls that your
+                components show. A tool can wait for the approval of the user.
+              </p>
+            </div>
+          </article>
+          <article class="jn-card group/card" data-slot="card" data-size="default">
+            <div class="jn-card-header group/card-header" data-slot="card-header">
+              <h3 class="jn-card-title jn-font-heading" data-slot="card-title">An MCP App</h3>
+              <p class="jn-card-description" data-slot="card-description">
+                A tool of an MCP server can send its own interface. Marquetry runs it in a sandboxed
+                frame, with a strict CSP and a typed message channel.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="catalog">
+        <p class="eyebrow">Catalog</p>
+        <h2>
+          The catalog is the contract<a
+            class="section-link"
+            href="#catalog"
+            aria-label="Link to “The catalog is the contract”"
+            >#</a
+          >
+        </h2>
+        <p>
+          A catalog lists the components and the actions that a model can use. The same catalog
+          writes the system prompt, validates the spec, and renders it. The Joinery catalog has
+          every Joinery component that fits a spec, and add-ons for charts, the data table and the
+          code block.
+        </p>
+        <div class="pair">
+          <div>
+            <p class="label-above">Add your own action to the Joinery catalog</p>
+            <pre><code>import { z } from 'zod'
+import { defineCatalog, mergeCatalogs } from '@ember-marquetry/core'
+import { catalog as joinery } from '@ember-marquetry/joinery'
+
+export const catalog = mergeCatalogs(
+  joinery,
+  defineCatalog({
+    components: {},
+    actions: {
+      refresh: {
+        description: 'Loads the orders of a region again.',
+        params: z.strictObject({ region: z.string() }),
+      },
+    },
+  }),
+)
+
+// On the server: the system prompt for the model.
+const system = catalog.prompt()</code></pre>
+          </div>
+          <div>
+            <p class="label-above">What the model streams</p>
+            <pre><code>{"op":"add","path":"/root","value":"page"}
+{"op":"add","path":"/state/region","value":"west"}
+{"op":"add","path":"/elements/page","value":{
+  "type":"Card","props":{"title":"Orders"},"children":["region"]}}
+{"op":"add","path":"/elements/region","value":{
+  "type":"Select","props":{"label":"Region",
+  "value":{"$bind":"/region"},"options":[…]}}}</code></pre>
+          </div>
+        </div>
+        <p>
+          See <a href="guide/concepts/catalog.md">the catalog</a>,
+          <a href="guide/concepts/spec.md">the spec</a>,
+          <a href="guide/concepts/expressions.md">expressions</a> and
+          <a href="guide/components/index.md">each component</a> in the guide.
+        </p>
+      </section>
+
+      <section id="layout">
+        <p class="eyebrow">Layout</p>
+        <h2>
+          Three levels of layout<a
+            class="section-link"
+            href="#layout"
+            aria-label="Link to “Three levels of layout”"
+            >#</a
+          >
+        </h2>
+        <p>
+          A model can lay out a page with parts, fill a named page template, or declare its own CSS
+          grid areas. The validator accepts only area names and track sizes from a fixed grammar.
+        </p>
+        <div class="features">
+          <article class="jn-card group/card" data-slot="card" data-size="default">
+            <div class="jn-card-header group/card-header" data-slot="card-header">
+              <h3 class="jn-card-title jn-font-heading" data-slot="card-title">Parts</h3>
+              <p class="jn-card-description" data-slot="card-description">
+                <code>Stack</code>, <code>Grid</code>, <code>Split</code>, <code>Tabs</code>,
+                <code>Card</code> and more, with gap, columns and breakpoint props.
+              </p>
+            </div>
+          </article>
+          <article class="jn-card group/card" data-slot="card" data-size="default">
+            <div class="jn-card-header group/card-header" data-slot="card-header">
+              <h3 class="jn-card-title jn-font-heading" data-slot="card-title">Templates</h3>
+              <p class="jn-card-description" data-slot="card-description">
+                <code>DashboardPage</code>, <code>DetailPage</code> and <code>WizardPage</code>,
+                each with named slots that the model fills.
+              </p>
+            </div>
+          </article>
+          <article class="jn-card group/card" data-slot="card" data-size="default">
+            <div class="jn-card-header group/card-header" data-slot="card-header">
+              <h3 class="jn-card-title jn-font-heading" data-slot="card-title">Grid areas</h3>
+              <p class="jn-card-description" data-slot="card-description">
+                <code>GridAreas</code> takes named areas and tracks for each breakpoint. Each child
+                names an area that the grid declares.
+              </p>
+            </div>
+          </article>
+        </div>
+        <p>See <a href="guide/interfaces/layout.md">layout</a> in the guide.</p>
+      </section>
+
+      <section id="forms">
+        <p class="eyebrow">Forms</p>
+        <h2>
+          Forms on Formwright<a
+            class="section-link"
+            href="#forms"
+            aria-label="Link to “Forms on Formwright”"
+            >#</a
+          >
+        </h2>
+        <p>
+          A <code>Form</code> element renders a Formwright form, and a <code>Field</code> element
+          renders one of its fields. The validation comes from three sources, in this order: an app
+          validator that the spec names, a JSON Schema in the spec, and the rules on each field.
+        </p>
+        <pre><code>{"op":"add","path":"/elements/form","value":{"type":"Form","props":{
+  "title":"Create an account","model":{"$bind":"/signup"},
+  "schema":{"type":"object","required":["terms"],
+    "properties":{"age":{"type":"integer","minimum":18},"terms":{"const":true}}}},
+  "children":["email","age","terms"],
+  "on":{"submit":{"action":"createAccount","params":{"email":{"$state":"/signup/email"}}}}}}
+{"op":"add","path":"/elements/email","value":{"type":"Field","props":{
+  "for":"email","label":"Email","required":true,"format":"email"}}}</code></pre>
+        <p>
+          Submit is a catalog action. The model gets a value only when the action sends it. See
+          <a href="guide/interfaces/forms.md">forms</a> in the guide.
+        </p>
+      </section>
+
+      <section id="chat">
+        <p class="eyebrow">Chat</p>
+        <h2>
+          A chat thread with interfaces in it<a
+            class="section-link"
+            href="#chat"
+            aria-label="Link to “A chat thread with interfaces in it”"
+            >#</a
+          >
+        </h2>
+        <p>
+          <code>&lt;Chat&gt;</code> shows a thread on the Joinery message components. A part of a
+          message is streamed markdown, a spec, a tool call or an MCP App. The markdown renderer
+          makes Joinery components from the text, and never inserts HTML.
+        </p>
+        <pre><code>import { Chat } from '@ember-marquetry/chat'
+import { catalog, registry } from '@ember-marquetry/joinery'
+import { jsonlTransport } from '@ember-marquetry/sse'
+
+const transport = jsonlTransport('/api/generate')
+
+&lt;template&gt;
+  &lt;Chat @transport={{transport}} @catalog={{catalog}} @registry={{registry}} /&gt;
+&lt;/template&gt;</code></pre>
+        <p>
+          See <a href="guide/interfaces/chat.md">chat</a> and
+          <a href="guide/interfaces/markdown.md">markdown</a> in the guide.
+        </p>
+      </section>
+
+      <section id="adapters">
+        <p class="eyebrow">Adapters</p>
+        <h2>
+          Use the stack that you have<a
+            class="section-link"
+            href="#adapters"
+            aria-label="Link to “Use the stack that you have”"
+            >#</a
+          >
+        </h2>
+        <p>
+          Each adapter reads one wire format and gives specs, text and tool calls. An adapter
+          reports each value that it cannot convert. It never drops a value silently.
+        </p>
+        <div class="jn-table-container" data-slot="table-container">
+          <table class="jn-table site-table" data-slot="table">
+            <thead class="jn-table-header" data-slot="table-header">
+              <tr class="jn-table-row" data-slot="table-row">
+                <th class="jn-table-head" data-slot="table-head" scope="col">Package</th>
+                <th class="jn-table-head" data-slot="table-head" scope="col">It reads</th>
+              </tr>
+            </thead>
+            <tbody class="jn-table-body" data-slot="table-body">
+              <tr class="jn-table-row" data-slot="table-row">
+                <th class="jn-table-cell" data-slot="table-cell" scope="row">
+                  <a href="guide/adapters/sse.md"><code>@ember-marquetry/sse</code></a>
+                </th>
+                <td class="jn-table-cell" data-slot="table-cell">
+                  JSON Lines or Server-Sent Events from your own endpoint, with fetch
+                </td>
+              </tr>
+              <tr class="jn-table-row" data-slot="table-row">
+                <th class="jn-table-cell" data-slot="table-cell" scope="row">
+                  <a href="guide/adapters/ai-sdk.md"><code>@ember-marquetry/ai-sdk</code></a>
+                </th>
+                <td class="jn-table-cell" data-slot="table-cell">
+                  The UI message stream of the Vercel AI SDK
+                </td>
+              </tr>
+              <tr class="jn-table-row" data-slot="table-row">
+                <th class="jn-table-cell" data-slot="table-cell" scope="row">
+                  <a href="guide/adapters/ag-ui.md"><code>@ember-marquetry/ag-ui</code></a>
+                </th>
+                <td class="jn-table-cell" data-slot="table-cell">AG-UI 1.0 events</td>
+              </tr>
+              <tr class="jn-table-row" data-slot="table-row">
+                <th class="jn-table-cell" data-slot="table-cell" scope="row">
+                  <a href="guide/adapters/a2ui.md"><code>@ember-marquetry/a2ui</code></a>
+                </th>
+                <td class="jn-table-cell" data-slot="table-cell">
+                  A2UI v0.9.1 messages, converted to Marquetry patches
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          The repository has two server examples:
+          <a href="guide/tools/server-node.md">Node</a> and
+          <a href="guide/tools/server-rails.md">Rails</a>.
+        </p>
+      </section>
+
+      <section id="safety">
+        <p class="eyebrow">Safety</p>
+        <h2>
+          The model sends data, not code<a
+            class="section-link"
+            href="#safety"
+            aria-label="Link to “The model sends data, not code”"
+            >#</a
+          >
+        </h2>
+        <p>
+          A spec cannot run a script, and the renderer never inserts HTML from it. These rules apply
+          to each spec.
+        </p>
+        <ul class="checklist">
+          <li>The renderer shows only catalog components, with props that pass their schema.</li>
+          <li>Expressions are data. The renderer never evaluates code from the model.</li>
+          <li>An event starts only a catalog action. An action can require a confirm dialog.</li>
+          <li>A URL in a prop must pass an allow-list of schemes and hosts.</li>
+          <li>An MCP App runs in a sandboxed frame on another origin, with a strict CSP.</li>
+          <li>
+            The playground can call a model with your own key, or with a key from a sign-in with
+            OpenRouter, from the browser. That is for a demo only. In production, call the model
+            from your server.
+          </li>
+        </ul>
+        <p>See <a href="guide/production/safety.md">safety</a> in the guide.</p>
+      </section>
+
+      <section id="tests">
+        <p class="eyebrow">Tests</p>
+        <h2>
+          Test it with no model<a
+            class="section-link"
+            href="#tests"
+            aria-label="Link to “Test it with no model”"
+            >#</a
+          >
+        </h2>
+        <p>
+          <code>scriptedStream()</code> gives a stream that your test controls, one patch at a time.
+          <code>RenderHarness</code> finds each element of the spec, and the Joinery harnesses read
+          the components.
+        </p>
+        <pre><code>import { RenderHarness, scriptedStream } from '@ember-marquetry/test-support'
+
+const generation = new Generation({ owner: this.owner, catalog })
+const stream = scriptedStream()
+generation.run(stream)
+stream.push({ op: 'add', path: '/root', value: 'title' })
+stream.push({ op: 'add', path: '/elements/title',
+  value: { type: 'Heading', props: { text: 'Orders', level: 1 } } })
+await settled()
+
+assert.dom(new RenderHarness().find('title')).hasText('Orders')
+await a11yAudit()</code></pre>
+        <p>See <a href="guide/production/testing.md">tests</a> in the guide.</p>
+      </section>
+
+      <section id="install">
+        <p class="eyebrow">Install</p>
+        <h2>Install<a class="section-link" href="#install" aria-label="Link to “Install”">#</a></h2>
+        <p>
+          Marquetry works with Ember 6.12 LTS and 7, in Vite and classic ember-cli apps. Add the
+          packages that you need. The
+          <a href="guide/getting-started/installation.md">installation page</a> has each step.
+        </p>
+        <pre><code>pnpm add @ember-marquetry/core @ember-marquetry/ember @ember-marquetry/joinery \
+  @ember-joinery/ember @ember-joinery/primitives @ember-marquetry/sse
+pnpm add --save-dev @ember-marquetry/test-support</code></pre>
+        <div class="jn-table-container" data-slot="table-container">
+          <table class="jn-table site-table" data-slot="table">
+            <thead class="jn-table-header" data-slot="table-header">
+              <tr class="jn-table-row" data-slot="table-row">
+                <th class="jn-table-head" data-slot="table-head" scope="col">Package</th>
+                <th class="jn-table-head" data-slot="table-head" scope="col">What it does</th>
+              </tr>
+            </thead>
+            <tbody class="jn-table-body" data-slot="table-body">
+              <tr class="jn-table-row" data-slot="table-row">
+                <th class="jn-table-cell" data-slot="table-cell" scope="row">
+                  <code>@ember-marquetry/core</code>
+                </th>
+                <td class="jn-table-cell" data-slot="table-cell">
+                  The spec, the stream compiler, expressions, the catalog and the prompt. No
+                  framework: it runs on Node too.
+                </td>
+              </tr>
+              <tr class="jn-table-row" data-slot="table-row">
+                <th class="jn-table-cell" data-slot="table-cell" scope="row">
+                  <code>@ember-marquetry/ember</code>
+                </th>
+                <td class="jn-table-cell" data-slot="table-cell">
+                  <code>&lt;Render&gt;</code>, the registry, the state and <code>Generation</code>
+                </td>
+              </tr>
+              <tr class="jn-table-row" data-slot="table-row">
+                <th class="jn-table-cell" data-slot="table-cell" scope="row">
+                  <code>@ember-marquetry/joinery</code>
+                </th>
+                <td class="jn-table-cell" data-slot="table-cell">
+                  The catalog and the registry of Joinery components, layout parts and templates
+                </td>
+              </tr>
+              <tr class="jn-table-row" data-slot="table-row">
+                <th class="jn-table-cell" data-slot="table-cell" scope="row">
+                  <code>@ember-marquetry/formwright</code>
+                </th>
+                <td class="jn-table-cell" data-slot="table-cell">
+                  <code>Form</code>, <code>Field</code> and <code>Fieldset</code> on Formwright
+                </td>
+              </tr>
+              <tr class="jn-table-row" data-slot="table-row">
+                <th class="jn-table-cell" data-slot="table-cell" scope="row">
+                  <code>@ember-marquetry/chat</code>
+                </th>
+                <td class="jn-table-cell" data-slot="table-cell">
+                  A chat thread with specs, tool calls, approvals and MCP Apps
+                </td>
+              </tr>
+              <tr class="jn-table-row" data-slot="table-row">
+                <th class="jn-table-cell" data-slot="table-cell" scope="row">
+                  <code>@ember-marquetry/markdown</code>
+                </th>
+                <td class="jn-table-cell" data-slot="table-cell">
+                  A parser for streamed markdown, with no HTML
+                </td>
+              </tr>
+              <tr class="jn-table-row" data-slot="table-row">
+                <th class="jn-table-cell" data-slot="table-cell" scope="row">
+                  <code>@ember-marquetry/sse</code>
+                </th>
+                <td class="jn-table-cell" data-slot="table-cell">
+                  A fetch client for JSON Lines and Server-Sent Events
+                </td>
+              </tr>
+              <tr class="jn-table-row" data-slot="table-row">
+                <th class="jn-table-cell" data-slot="table-cell" scope="row">
+                  <code>@ember-marquetry/ai-sdk</code>
+                </th>
+                <td class="jn-table-cell" data-slot="table-cell">
+                  The adapter for the Vercel AI SDK UI message stream
+                </td>
+              </tr>
+              <tr class="jn-table-row" data-slot="table-row">
+                <th class="jn-table-cell" data-slot="table-cell" scope="row">
+                  <code>@ember-marquetry/ag-ui</code>
+                </th>
+                <td class="jn-table-cell" data-slot="table-cell">The adapter for AG-UI events</td>
+              </tr>
+              <tr class="jn-table-row" data-slot="table-row">
+                <th class="jn-table-cell" data-slot="table-cell" scope="row">
+                  <code>@ember-marquetry/a2ui</code>
+                </th>
+                <td class="jn-table-cell" data-slot="table-cell">
+                  The converter from A2UI v0.9.1 messages
+                </td>
+              </tr>
+              <tr class="jn-table-row" data-slot="table-row">
+                <th class="jn-table-cell" data-slot="table-cell" scope="row">
+                  <code>@ember-marquetry/mcp-apps</code>
+                </th>
+                <td class="jn-table-cell" data-slot="table-cell">A sandboxed host for MCP Apps</td>
+              </tr>
+              <tr class="jn-table-row" data-slot="table-row">
+                <th class="jn-table-cell" data-slot="table-cell" scope="row">
+                  <code>@ember-marquetry/inspector</code>
+                </th>
+                <td class="jn-table-cell" data-slot="table-cell">
+                  A dev panel: the spec, the patches, the state and the problems
+                </td>
+              </tr>
+              <tr class="jn-table-row" data-slot="table-row">
+                <th class="jn-table-cell" data-slot="table-cell" scope="row">
+                  <code>@ember-marquetry/test-support</code>
+                </th>
+                <td class="jn-table-cell" data-slot="table-cell">
+                  The harnesses and the scripted stream
+                </td>
+              </tr>
+              <tr class="jn-table-row" data-slot="table-row">
+                <th class="jn-table-cell" data-slot="table-cell" scope="row">
+                  <code>@ember-marquetry/eslint-plugin</code>
+                </th>
+                <td class="jn-table-cell" data-slot="table-cell">
+                  Lint rules for catalogs: descriptions, strict schemas and safe names
+                </td>
+              </tr>
+              <tr class="jn-table-row" data-slot="table-row">
+                <th class="jn-table-cell" data-slot="table-cell" scope="row">
+                  <code>@ember-marquetry/skills</code>
+                </th>
+                <td class="jn-table-cell" data-slot="table-cell">
+                  A skill that teaches code agents the Marquetry API
+                </td>
+              </tr>
+              <tr class="jn-table-row" data-slot="table-row">
+                <th class="jn-table-cell" data-slot="table-cell" scope="row">
+                  <code>ember-marquetry</code>
+                </th>
+                <td class="jn-table-cell" data-slot="table-cell">
+                  The copy CLI: <code>npx ember-marquetry add input</code> copies the source of a
+                  component into your app
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="siblings">
+        <p class="eyebrow">Siblings</p>
+        <h2>
+          More for Ember<a
+            class="section-link"
+            href="#siblings"
+            aria-label="Link to “More for Ember”"
+            >#</a
+          >
+        </h2>
+        <p>Marquetry follows the methods of its siblings, and it is built on them.</p>
+        <div class="features siblings">
+          <article class="jn-card group/card" data-slot="card" data-size="default">
+            <div class="jn-card-header group/card-header" data-slot="card-header">
+              <h3 class="jn-card-title jn-font-heading" data-slot="card-title">
+                <a href="https://joegaudet.com/ember-joinery/">Joinery</a>
+              </h3>
+              <p class="jn-card-description" data-slot="card-description">
+                Each shadcn/ui component for Ember, accessible to WCAG 2.2 AA. The catalog of
+                Marquetry is its components.
+              </p>
+            </div>
+          </article>
+          <article class="jn-card group/card" data-slot="card" data-size="default">
+            <div class="jn-card-header group/card-header" data-slot="card-header">
+              <h3 class="jn-card-title jn-font-heading" data-slot="card-title">
+                <a href="https://joegaudet.com/ember-formwright/">Formwright</a>
+              </h3>
+              <p class="jn-card-description" data-slot="card-description">
+                Declarative, accessible forms for Ember. The forms of a spec are Formwright forms.
+              </p>
+            </div>
+          </article>
+          <article class="jn-card group/card" data-slot="card" data-size="default">
+            <div class="jn-card-header group/card-header" data-slot="card-header">
+              <h3 class="jn-card-title jn-font-heading" data-slot="card-title">
+                <a href="https://joegaudet.com/switchyard/">Switchyard</a>
+              </h3>
+              <p class="jn-card-description" data-slot="card-description">
+                Typed state machines for TypeScript and Ember. <code>Generation</code> is a
+                Switchyard machine.
+              </p>
+            </div>
+          </article>
+          <article class="jn-card group/card" data-slot="card" data-size="default">
+            <div class="jn-card-header group/card-header" data-slot="card-header">
+              <h3 class="jn-card-title jn-font-heading" data-slot="card-title">
+                <a href="https://joegaudet.com/real-enums/">real-enums</a>
+              </h3>
+              <p class="jn-card-description" data-slot="card-description">
+                Enums as classes for TypeScript, with members, labels and options.
+              </p>
+            </div>
+          </article>
+          <article class="jn-card group/card" data-slot="card" data-size="default">
+            <div class="jn-card-header group/card-header" data-slot="card-header">
+              <h3 class="jn-card-title jn-font-heading" data-slot="card-title">
+                <a href="https://joegaudet.com/harnessed/">harnessed</a>
+              </h3>
+              <p class="jn-card-description" data-slot="card-description">
+                Test harnesses for components and pages: one class drives them in jsdom, Playwright,
+                Cypress, Ember and more.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>
+          Marquetry has its own API. The ideas and the formats come from
+          <a href="https://github.com/vercel-labs/json-render">json-render</a> and
+          <a href="https://a2ui.org/">A2UI</a>. The full notices are in
+          <a href="https://github.com/joegaudet/ember-marquetry/blob/main/NOTICE">NOTICE</a>.
+        </p>
+        <p>
+          MIT © Joe Gaudet ·
+          <a href="https://github.com/joegaudet/ember-marquetry#readme">README</a> ·
+          <a href="https://github.com/joegaudet/ember-marquetry/blob/main/MARQUETRY_PLAN.md"
+            >Plan</a
+          >
+        </p>
+        <p>
+          More open source from <a href="https://joegaudet.com/">Joe Gaudet</a>:
+          <a href="https://joegaudet.com/harnessed/">harnessed</a> ·
+          <a href="https://joegaudet.com/real-enums/">real-enums</a> ·
+          <a href="https://joegaudet.com/ember-formwright/">Formwright</a> ·
+          <a href="https://joegaudet.com/ember-joinery/">Joinery</a> ·
+          <a href="https://joegaudet.com/switchyard/">switchyard</a> ·
+          <a href="./" aria-current="page">Marquetry</a>
+        </p>
+      </div>
+    </footer>
+
+    <!-- The stream that the hero plays: recordings/charts.json (scripts/site.test.mjs checks it). -->
+    <script type="application/json" id="hero-recording">
+      {
+        "prompt": "Show the visits of the last six months by device, and the share of each browser.",
+        "chunks": [
+          { "at": 350, "text": "{\"op\":\"add\",\"path\":\"/root\",\"va" },
+          { "at": 368, "text": "lue\":\"page\"}\n{\"op\":\"add\",\"path" },
+          { "at": 386, "text": "\":\"/elements/page\",\"value\":{\"t" },
+          { "at": 404, "text": "ype\":\"Stack\",\"props\":{\"gap\":4}" },
+          { "at": 422, "text": ",\"children\":[\"visits-card\",\"br" },
+          { "at": 440, "text": "owsers-card\"]}}\n{\"op\":\"add\",\"p" },
+          { "at": 458, "text": "ath\":\"/state/visits\",\"value\":[" },
+          { "at": 476, "text": "{\"month\":\"January\",\"desktop\":1" },
+          { "at": 494, "text": "86,\"mobile\":80},{\"month\":\"Febr" },
+          { "at": 512, "text": "uary\",\"desktop\":305,\"mobile\":2" },
+          { "at": 530, "text": "00},{\"month\":\"March\",\"desktop\"" },
+          { "at": 548, "text": ":237,\"mobile\":120},{\"month\":\"A" },
+          { "at": 566, "text": "pril\",\"desktop\":73,\"mobile\":19" },
+          { "at": 584, "text": "0},{\"month\":\"May\",\"desktop\":20" },
+          { "at": 602, "text": "9,\"mobile\":130},{\"month\":\"June" },
+          { "at": 620, "text": "\",\"desktop\":214,\"mobile\":140}]" },
+          { "at": 638, "text": "}\n{\"op\":\"add\",\"path\":\"/state/b" },
+          { "at": 656, "text": "rowsers\",\"value\":[{\"browser\":\"" },
+          { "at": 674, "text": "chrome\",\"visitors\":275},{\"brow" },
+          { "at": 692, "text": "ser\":\"safari\",\"visitors\":200}," },
+          { "at": 710, "text": "{\"browser\":\"firefox\",\"visitors" },
+          { "at": 728, "text": "\":187},{\"browser\":\"other\",\"vis" },
+          { "at": 746, "text": "itors\":90}]}\n{\"op\":\"add\",\"path" },
+          { "at": 764, "text": "\":\"/elements/visits-card\",\"val" },
+          { "at": 782, "text": "ue\":{\"type\":\"Card\",\"props\":{\"t" },
+          { "at": 800, "text": "itle\":\"Visits\",\"description\":\"" },
+          { "at": 818, "text": "January to June, by device.\"}," },
+          { "at": 836, "text": "\"children\":[\"visits\"]}}\n{\"op\":" },
+          { "at": 854, "text": "\"add\",\"path\":\"/elements/visits" },
+          { "at": 872, "text": "\",\"value\":{\"type\":\"BarChart\",\"" },
+          { "at": 890, "text": "props\":{\"title\":\"Visits by mon" },
+          { "at": 908, "text": "th and device\",\"data\":{\"$state" },
+          { "at": 926, "text": "\":\"/visits\"},\"xKey\":\"month\",\"l" },
+          { "at": 944, "text": "egend\":true,\"series\":[{\"key\":\"" },
+          { "at": 962, "text": "desktop\",\"label\":\"Desktop\",\"co" },
+          { "at": 980, "text": "lor\":\"chart-1\"},{\"key\":\"mobile" },
+          { "at": 998, "text": "\",\"label\":\"Mobile\",\"color\":\"ch" },
+          { "at": 1016, "text": "art-2\"}]}}}\n{\"op\":\"add\",\"path\"" },
+          { "at": 1034, "text": ":\"/elements/browsers-card\",\"va" },
+          { "at": 1052, "text": "lue\":{\"type\":\"Card\",\"props\":{\"" },
+          { "at": 1070, "text": "title\":\"Browsers\",\"description" },
+          { "at": 1088, "text": "\":\"The share of visitors by br" },
+          { "at": 1106, "text": "owser.\"},\"children\":[\"browsers" },
+          { "at": 1124, "text": "\"]}}\n{\"op\":\"add\",\"path\":\"/elem" },
+          { "at": 1142, "text": "ents/browsers\",\"value\":{\"type\"" },
+          { "at": 1160, "text": ":\"PieChart\",\"props\":{\"title\":\"" },
+          { "at": 1178, "text": "Visitors by browser\",\"data\":{\"" },
+          { "at": 1196, "text": "$state\":\"/browsers\"},\"nameKey\"" },
+          { "at": 1214, "text": ":\"browser\",\"valueKey\":\"visitor" },
+          { "at": 1232, "text": "s\",\"donut\":true,\"legend\":true," },
+          { "at": 1250, "text": "\"categories\":[{\"key\":\"chrome\"," },
+          { "at": 1268, "text": "\"label\":\"Chrome\",\"color\":\"char" },
+          { "at": 1286, "text": "t-1\"},{\"key\":\"safari\",\"label\":" },
+          { "at": 1304, "text": "\"Safari\",\"color\":\"chart-2\"},{\"" },
+          { "at": 1322, "text": "key\":\"firefox\",\"label\":\"Firefo" },
+          { "at": 1340, "text": "x\",\"color\":\"chart-3\"},{\"key\":\"" },
+          { "at": 1358, "text": "other\",\"label\":\"Other\",\"color\"" },
+          { "at": 1376, "text": ":\"chart-4\"}]}}}\n" }
+        ]
+      }
+    </script>
+    <script src="site.js"></script>
+  </body>
+</html>

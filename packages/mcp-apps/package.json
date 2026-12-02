@@ -1,0 +1,54 @@
+{
+  "name": "@ember-marquetry/mcp-apps",
+  "version": "0.0.0",
+  "description": "A host for MCP Apps: the sandbox proxy, the CSP, and the JSON-RPC bridge to the app iframe.",
+  "keywords": [
+    "mcp",
+    "mcp-apps",
+    "model-context-protocol",
+    "iframe",
+    "sandbox",
+    "generative-ui"
+  ],
+  "license": "MIT",
+  "author": "Joe Gaudet joe@joegaudet.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/joegaudet/ember-marquetry.git",
+    "directory": "packages/mcp-apps"
+  },
+  "homepage": "https://joegaudet.com/ember-marquetry/",
+  "bugs": "https://github.com/joegaudet/ember-marquetry/issues",
+  "type": "module",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./proxy-page": {
+      "types": "./dist/proxy-page.d.ts",
+      "default": "./dist/proxy-page.js"
+    },
+    "./proxy.js": "./dist/proxy.global.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md",
+    "README.md",
+    "LICENSE.md"
+  ],
+  "sideEffects": [
+    "./dist/proxy.global.js"
+  ],
+  "scripts": {
+    "build": "tsup"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

@@ -1,0 +1,404 @@
+{
+  "format": "marquetry-recording",
+  "version": 1,
+  "source": "scripted",
+  "prompt": "Show the sales of this week as a dashboard, with a filter for the region.",
+  "chunks": [
+    {
+      "at": 350,
+      "text": "{\"op\":\"add\",\"path\":\"/root\",\""
+    },
+    {
+      "at": 368,
+      "text": "value\":\"page\"}\n{\"op\":\"add\",\""
+    },
+    {
+      "at": 386,
+      "text": "path\":\"/elements/page\",\"valu"
+    },
+    {
+      "at": 404,
+      "text": "e\":{\"type\":\"DashboardPage\",\""
+    },
+    {
+      "at": 422,
+      "text": "props\":{\"title\":\"Weekly sale"
+    },
+    {
+      "at": 440,
+      "text": "s\",\"description\":\"The sales "
+    },
+    {
+      "at": 458,
+      "text": "of the last seven days, by r"
+    },
+    {
+      "at": 476,
+      "text": "egion.\"},\"children\":[\"main\"]"
+    },
+    {
+      "at": 494,
+      "text": ",\"slots\":{\"metrics\":[\"metric"
+    },
+    {
+      "at": 512,
+      "text": "s\"],\"aside\":[\"filters\"]}}}\n{"
+    },
+    {
+      "at": 530,
+      "text": "\"op\":\"add\",\"path\":\"/state/to"
+    },
+    {
+      "at": 548,
+      "text": "tals\",\"value\":{\"revenue\":\"$4"
+    },
+    {
+      "at": 566,
+      "text": "8,210\",\"orders\":312,\"refunds"
+    },
+    {
+      "at": 584,
+      "text": "\":4}}\n{\"op\":\"add\",\"path\":\"/s"
+    },
+    {
+      "at": 602,
+      "text": "tate/region\",\"value\":\"all\"}\n"
+    },
+    {
+      "at": 620,
+      "text": "{\"op\":\"add\",\"path\":\"/state/s"
+    },
+    {
+      "at": 638,
+      "text": "ales\",\"value\":[{\"day\":\"Monda"
+    },
+    {
+      "at": 656,
+      "text": "y\",\"orders\":41,\"revenue\":\"$6"
+    },
+    {
+      "at": 674,
+      "text": ",120\"},{\"day\":\"Tuesday\",\"ord"
+    },
+    {
+      "at": 692,
+      "text": "ers\":38,\"revenue\":\"$5,870\"},"
+    },
+    {
+      "at": 710,
+      "text": "{\"day\":\"Wednesday\",\"orders\":"
+    },
+    {
+      "at": 728,
+      "text": "52,\"revenue\":\"$7,940\"},{\"day"
+    },
+    {
+      "at": 746,
+      "text": "\":\"Thursday\",\"orders\":47,\"re"
+    },
+    {
+      "at": 764,
+      "text": "venue\":\"$7,010\"},{\"day\":\"Fri"
+    },
+    {
+      "at": 782,
+      "text": "day\",\"orders\":63,\"revenue\":\""
+    },
+    {
+      "at": 800,
+      "text": "$9,480\"},{\"day\":\"Saturday\",\""
+    },
+    {
+      "at": 818,
+      "text": "orders\":44,\"revenue\":\"$6,550"
+    },
+    {
+      "at": 836,
+      "text": "\"},{\"day\":\"Sunday\",\"orders\":"
+    },
+    {
+      "at": 854,
+      "text": "27,\"revenue\":\"$5,240\"}]}\n{\"o"
+    },
+    {
+      "at": 872,
+      "text": "p\":\"add\",\"path\":\"/elements/m"
+    },
+    {
+      "at": 890,
+      "text": "etrics\",\"value\":{\"type\":\"Gri"
+    },
+    {
+      "at": 908,
+      "text": "d\",\"props\":{\"columns\":{\"base"
+    },
+    {
+      "at": 926,
+      "text": "\":1,\"md\":3},\"gap\":4},\"childr"
+    },
+    {
+      "at": 944,
+      "text": "en\":[\"m-revenue\",\"m-orders\","
+    },
+    {
+      "at": 962,
+      "text": "\"m-refunds\"]}}\n{\"op\":\"add\",\""
+    },
+    {
+      "at": 980,
+      "text": "path\":\"/elements/m-revenue\","
+    },
+    {
+      "at": 998,
+      "text": "\"value\":{\"type\":\"Card\",\"prop"
+    },
+    {
+      "at": 1016,
+      "text": "s\":{\"title\":\"Revenue\",\"descr"
+    },
+    {
+      "at": 1034,
+      "text": "iption\":\"This week\"},\"childr"
+    },
+    {
+      "at": 1052,
+      "text": "en\":[\"m-revenue-v\"]}}\n{\"op\":"
+    },
+    {
+      "at": 1070,
+      "text": "\"add\",\"path\":\"/elements/m-re"
+    },
+    {
+      "at": 1088,
+      "text": "venue-v\",\"value\":{\"type\":\"He"
+    },
+    {
+      "at": 1106,
+      "text": "ading\",\"props\":{\"text\":{\"$st"
+    },
+    {
+      "at": 1124,
+      "text": "ate\":\"/totals/revenue\"},\"lev"
+    },
+    {
+      "at": 1142,
+      "text": "el\":2}}}\n{\"op\":\"add\",\"path\":"
+    },
+    {
+      "at": 1160,
+      "text": "\"/elements/m-orders\",\"value\""
+    },
+    {
+      "at": 1178,
+      "text": ":{\"type\":\"Card\",\"props\":{\"ti"
+    },
+    {
+      "at": 1196,
+      "text": "tle\":\"Orders\",\"description\":"
+    },
+    {
+      "at": 1214,
+      "text": "\"This week\"},\"children\":[\"m-"
+    },
+    {
+      "at": 1232,
+      "text": "orders-v\"]}}\n{\"op\":\"add\",\"pa"
+    },
+    {
+      "at": 1250,
+      "text": "th\":\"/elements/m-orders-v\",\""
+    },
+    {
+      "at": 1268,
+      "text": "value\":{\"type\":\"Heading\",\"pr"
+    },
+    {
+      "at": 1286,
+      "text": "ops\":{\"text\":{\"$template\":\"$"
+    },
+    {
+      "at": 1304,
+      "text": "{/totals/orders}\"},\"level\":2"
+    },
+    {
+      "at": 1322,
+      "text": "}}}\n{\"op\":\"add\",\"path\":\"/ele"
+    },
+    {
+      "at": 1340,
+      "text": "ments/m-refunds\",\"value\":{\"t"
+    },
+    {
+      "at": 1358,
+      "text": "ype\":\"Card\",\"props\":{\"title\""
+    },
+    {
+      "at": 1376,
+      "text": ":\"Refunds\",\"description\":\"Th"
+    },
+    {
+      "at": 1394,
+      "text": "is week\"},\"children\":[\"m-ref"
+    },
+    {
+      "at": 1412,
+      "text": "unds-v\"]}}\n{\"op\":\"add\",\"path"
+    },
+    {
+      "at": 1430,
+      "text": "\":\"/elements/m-refunds-v\",\"v"
+    },
+    {
+      "at": 1448,
+      "text": "alue\":{\"type\":\"Badge\",\"props"
+    },
+    {
+      "at": 1466,
+      "text": "\":{\"text\":{\"$template\":\"${/t"
+    },
+    {
+      "at": 1484,
+      "text": "otals/refunds} open\"},\"varia"
+    },
+    {
+      "at": 1502,
+      "text": "nt\":\"secondary\"}}}\n{\"op\":\"ad"
+    },
+    {
+      "at": 1520,
+      "text": "d\",\"path\":\"/elements/main\",\""
+    },
+    {
+      "at": 1538,
+      "text": "value\":{\"type\":\"Card\",\"props"
+    },
+    {
+      "at": 1556,
+      "text": "\":{\"title\":\"Sales by day\"},\""
+    },
+    {
+      "at": 1574,
+      "text": "children\":[\"table\"]}}\n{\"op\":"
+    },
+    {
+      "at": 1592,
+      "text": "\"add\",\"path\":\"/elements/tabl"
+    },
+    {
+      "at": 1610,
+      "text": "e\",\"value\":{\"type\":\"Table\",\""
+    },
+    {
+      "at": 1628,
+      "text": "props\":{\"caption\":\"Orders an"
+    },
+    {
+      "at": 1646,
+      "text": "d revenue for each day.\",\"co"
+    },
+    {
+      "at": 1664,
+      "text": "lumns\":[{\"key\":\"day\",\"label\""
+    },
+    {
+      "at": 1682,
+      "text": ":\"Day\"},{\"key\":\"orders\",\"lab"
+    },
+    {
+      "at": 1700,
+      "text": "el\":\"Orders\",\"align\":\"end\"},"
+    },
+    {
+      "at": 1718,
+      "text": "{\"key\":\"revenue\",\"label\":\"Re"
+    },
+    {
+      "at": 1736,
+      "text": "venue\",\"align\":\"end\"}],\"rows"
+    },
+    {
+      "at": 1754,
+      "text": "\":{\"$state\":\"/sales\"}}}}\n{\"o"
+    },
+    {
+      "at": 1772,
+      "text": "p\":\"add\",\"path\":\"/elements/f"
+    },
+    {
+      "at": 1790,
+      "text": "ilters\",\"value\":{\"type\":\"Car"
+    },
+    {
+      "at": 1808,
+      "text": "d\",\"props\":{\"title\":\"Filters"
+    },
+    {
+      "at": 1826,
+      "text": "\"},\"children\":[\"region\",\"res"
+    },
+    {
+      "at": 1844,
+      "text": "et\"]}}\n{\"op\":\"add\",\"path\":\"/"
+    },
+    {
+      "at": 1862,
+      "text": "elements/region\",\"value\":{\"t"
+    },
+    {
+      "at": 1880,
+      "text": "ype\":\"Select\",\"props\":{\"labe"
+    },
+    {
+      "at": 1898,
+      "text": "l\":\"Region\",\"value\":{\"$bind\""
+    },
+    {
+      "at": 1916,
+      "text": ":\"/region\"},\"options\":[{\"val"
+    },
+    {
+      "at": 1934,
+      "text": "ue\":\"all\",\"label\":\"All regio"
+    },
+    {
+      "at": 1952,
+      "text": "ns\"},{\"value\":\"west\",\"label\""
+    },
+    {
+      "at": 1970,
+      "text": ":\"West\"},{\"value\":\"east\",\"la"
+    },
+    {
+      "at": 1988,
+      "text": "bel\":\"East\"}]}}}\n{\"op\":\"add\""
+    },
+    {
+      "at": 2006,
+      "text": ",\"path\":\"/elements/reset\",\"v"
+    },
+    {
+      "at": 2024,
+      "text": "alue\":{\"type\":\"Button\",\"prop"
+    },
+    {
+      "at": 2042,
+      "text": "s\":{\"label\":\"Reset filters\","
+    },
+    {
+      "at": 2060,
+      "text": "\"variant\":\"outline\"},\"on\":{\""
+    },
+    {
+      "at": 2078,
+      "text": "press\":{\"action\":\"state.set\""
+    },
+    {
+      "at": 2096,
+      "text": ",\"params\":{\"path\":\"/region\","
+    },
+    {
+      "at": 2114,
+      "text": "\"value\":\"all\"}}}}}\n"
+    }
+  ]
+}

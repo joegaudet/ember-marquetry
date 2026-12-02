@@ -1,0 +1,208 @@
+{
+  "format": "marquetry-recording",
+  "version": 1,
+  "source": "scripted",
+  "prompt": "Lay out a project page: a header, the progress, and a note at the side.",
+  "chunks": [
+    {
+      "at": 350,
+      "text": "{\"op\":\"add\",\"path\":\"/root\",\""
+    },
+    {
+      "at": 368,
+      "text": "value\":\"layout\"}\n{\"op\":\"add\""
+    },
+    {
+      "at": 386,
+      "text": ",\"path\":\"/elements/layout\",\""
+    },
+    {
+      "at": 404,
+      "text": "value\":{\"type\":\"GridAreas\",\""
+    },
+    {
+      "at": 422,
+      "text": "props\":{\"areas\":{\"base\":[[\"h"
+    },
+    {
+      "at": 440,
+      "text": "eader\"],[\"main\"],[\"side\"]],\""
+    },
+    {
+      "at": 458,
+      "text": "md\":[[\"header\",\"header\"],[\"m"
+    },
+    {
+      "at": 476,
+      "text": "ain\",\"side\"]]},\"columns\":{\"b"
+    },
+    {
+      "at": 494,
+      "text": "ase\":[\"1fr\"],\"md\":[\"2fr\",\"1f"
+    },
+    {
+      "at": 512,
+      "text": "r\"]},\"gap\":4},\"children\":[\"a"
+    },
+    {
+      "at": 530,
+      "text": "-header\",\"a-main\",\"a-side\"]}"
+    },
+    {
+      "at": 548,
+      "text": "}\n{\"op\":\"add\",\"path\":\"/eleme"
+    },
+    {
+      "at": 566,
+      "text": "nts/a-header\",\"value\":{\"type"
+    },
+    {
+      "at": 584,
+      "text": "\":\"GridArea\",\"props\":{\"area\""
+    },
+    {
+      "at": 602,
+      "text": ":\"header\"},\"children\":[\"titl"
+    },
+    {
+      "at": 620,
+      "text": "e\"]}}\n{\"op\":\"add\",\"path\":\"/e"
+    },
+    {
+      "at": 638,
+      "text": "lements/title\",\"value\":{\"typ"
+    },
+    {
+      "at": 656,
+      "text": "e\":\"Heading\",\"props\":{\"text\""
+    },
+    {
+      "at": 674,
+      "text": ":\"Project Atlas\",\"level\":1}}"
+    },
+    {
+      "at": 692,
+      "text": "}\n{\"op\":\"add\",\"path\":\"/eleme"
+    },
+    {
+      "at": 710,
+      "text": "nts/a-main\",\"value\":{\"type\":"
+    },
+    {
+      "at": 728,
+      "text": "\"GridArea\",\"props\":{\"area\":\""
+    },
+    {
+      "at": 746,
+      "text": "main\"},\"children\":[\"progress"
+    },
+    {
+      "at": 764,
+      "text": "-card\"]}}\n{\"op\":\"add\",\"path\""
+    },
+    {
+      "at": 782,
+      "text": ":\"/elements/progress-card\",\""
+    },
+    {
+      "at": 800,
+      "text": "value\":{\"type\":\"Card\",\"props"
+    },
+    {
+      "at": 818,
+      "text": "\":{\"title\":\"Progress\"},\"chil"
+    },
+    {
+      "at": 836,
+      "text": "dren\":[\"progress\",\"note\"]}}\n"
+    },
+    {
+      "at": 854,
+      "text": "{\"op\":\"add\",\"path\":\"/state/d"
+    },
+    {
+      "at": 872,
+      "text": "one\",\"value\":64}\n{\"op\":\"add\""
+    },
+    {
+      "at": 890,
+      "text": ",\"path\":\"/elements/progress\""
+    },
+    {
+      "at": 908,
+      "text": ",\"value\":{\"type\":\"Progress\","
+    },
+    {
+      "at": 926,
+      "text": "\"props\":{\"label\":\"Work that "
+    },
+    {
+      "at": 944,
+      "text": "is complete\",\"value\":{\"$stat"
+    },
+    {
+      "at": 962,
+      "text": "e\":\"/done\"}}}}\n{\"op\":\"add\",\""
+    },
+    {
+      "at": 980,
+      "text": "path\":\"/elements/note\",\"valu"
+    },
+    {
+      "at": 998,
+      "text": "e\":{\"type\":\"Text\",\"props\":{\""
+    },
+    {
+      "at": 1016,
+      "text": "text\":{\"$template\":\"${/done}"
+    },
+    {
+      "at": 1034,
+      "text": " percent of the tasks are co"
+    },
+    {
+      "at": 1052,
+      "text": "mplete.\"},\"variant\":\"muted\"}"
+    },
+    {
+      "at": 1070,
+      "text": "}}\n{\"op\":\"add\",\"path\":\"/elem"
+    },
+    {
+      "at": 1088,
+      "text": "ents/a-side\",\"value\":{\"type\""
+    },
+    {
+      "at": 1106,
+      "text": ":\"GridArea\",\"props\":{\"area\":"
+    },
+    {
+      "at": 1124,
+      "text": "\"side\"},\"children\":[\"alert\"]"
+    },
+    {
+      "at": 1142,
+      "text": "}}\n{\"op\":\"add\",\"path\":\"/elem"
+    },
+    {
+      "at": 1160,
+      "text": "ents/alert\",\"value\":{\"type\":"
+    },
+    {
+      "at": 1178,
+      "text": "\"Alert\",\"props\":{\"title\":\"Re"
+    },
+    {
+      "at": 1196,
+      "text": "view on Friday\",\"description"
+    },
+    {
+      "at": 1214,
+      "text": "\":\"The team reviews the plan"
+    },
+    {
+      "at": 1232,
+      "text": " at 10:00.\"}}}\n"
+    }
+  ]
+}

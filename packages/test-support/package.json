@@ -1,0 +1,65 @@
+{
+  "name": "@ember-marquetry/test-support",
+  "version": "0.0.0",
+  "description": "Test harnesses for Marquetry, and a scripted stream that a test controls.",
+  "keywords": [
+    "ember-addon",
+    "ember",
+    "testing",
+    "harness",
+    "marquetry"
+  ],
+  "license": "MIT",
+  "author": "Joe Gaudet <joe@joegaudet.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/joegaudet/ember-marquetry.git",
+    "directory": "packages/test-support"
+  },
+  "homepage": "https://joegaudet.com/ember-marquetry/",
+  "bugs": "https://github.com/joegaudet/ember-marquetry/issues",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./addon-main.js": "./addon-main.cjs"
+  },
+  "files": [
+    "addon-main.cjs",
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepack": "rm -rf dist && tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@embroider/addon-shim": "^1.10.3"
+  },
+  "peerDependencies": {
+    "@ember/test-helpers": ">= 5.0.0"
+  },
+  "devDependencies": {
+    "@ember/library-tsconfig": "^3.0.0",
+    "@ember/test-helpers": "^5.7.0",
+    "ember-source": "~7.3.0",
+    "typescript": "~6.0.3"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "ember-addon": {
+    "version": 2,
+    "type": "addon",
+    "main": "addon-main.cjs"
+  }
+}

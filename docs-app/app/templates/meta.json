@@ -1,0 +1,12 @@
+{
+  "order": [
+    "getting-started",
+    "concepts",
+    "interfaces",
+    "adapters",
+    "tools",
+    "production",
+    "components",
+    "reference"
+  ]
+}

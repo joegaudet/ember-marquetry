@@ -1,0 +1,15 @@
+[
+  "@ember-marquetry/core",
+  "@ember-marquetry/ember",
+  "@ember-marquetry/joinery",
+  "@ember-marquetry/formwright",
+  "@ember-marquetry/chat",
+  "@ember-marquetry/markdown",
+  "@ember-marquetry/sse",
+  "@ember-marquetry/ai-sdk",
+  "@ember-marquetry/ag-ui",
+  "@ember-marquetry/a2ui",
+  "@ember-marquetry/mcp-apps",
+  "@ember-marquetry/inspector",
+  "@ember-marquetry/test-support"
+]
