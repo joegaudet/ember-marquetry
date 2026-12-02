@@ -31,11 +31,12 @@
     "registry",
     "README.md",
     "CHANGELOG.md",
-    "LICENSE.md"
+    "LICENSE.md",
+    "NOTICE"
   ],
   "scripts": {
     "build": "node lib/build-registry.mjs",
-    "prepack": "node lib/build-registry.mjs"
+    "prepack": "node ../../scripts/legal-files.mjs . && node lib/build-registry.mjs"
   },
   "engines": {
     "node": ">=22.12.0"

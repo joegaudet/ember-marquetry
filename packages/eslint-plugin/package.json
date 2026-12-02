@@ -31,11 +31,13 @@
     "dist",
     "CHANGELOG.md",
     "README.md",
-    "LICENSE.md"
+    "LICENSE.md",
+    "NOTICE"
   ],
   "sideEffects": false,
   "scripts": {
-    "build": "tsup"
+    "build": "tsup",
+    "prepack": "node ../../scripts/legal-files.mjs ."
   },
   "publishConfig": {
     "access": "public"
