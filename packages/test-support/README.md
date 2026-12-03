@@ -25,7 +25,7 @@ Import `@harnessed-ts/should/register` one time in `tests/test-helper.ts`, and a
 `read(key, ...args)` gives one to each getter: `await spec.read('fallbacks').should.eql([])`.
 
 - `RenderHarness`: `find(id)`, `findAll(id)`, `has(id)`, `text(id)`, `texts(id)`,
-  `isDisabled(id)`, `fallbacks`, `fallback(id)`, `skeletons`, `skeleton(id)`, `isConfirmOpen`,
+  `isDisabled(id)`, `press(id)`, `fallbacks`, `fallback(id)`, `skeletons`, `skeleton(id)`, `isConfirmOpen`,
   `confirmDialog`, `confirm()`, `cancel()`.
 - `ConfirmHarness`: `isOpen`, `element`, `title`, `description`, `confirmButton`,
   `cancelButton`, `confirm()`, `cancel()`, `pressEscape()`.

@@ -8,6 +8,8 @@ declarations/
 tmp/
 docs/site/guide/
 docs/site/demo/
+docs/site/stories/
+dist-jig/
 # Copied in by `pnpm site:css`.
 docs/site/joinery/
 _site/

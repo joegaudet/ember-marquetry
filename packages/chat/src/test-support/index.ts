@@ -1,6 +1,5 @@
-import { click, fillIn } from '@ember/test-helpers'
 import type { AgentEvent, ChatTransport, Thread } from '@ember-marquetry/core'
-import { Harness, selector, type HarnessOptions } from '@ember-marquetry/test-support'
+import { Harness, selector, type HarnessInit } from '@ember-marquetry/test-support'
 
 /**
  * The `data-test-mq-*` attributes of the chat components. They are public API: the harnesses
@@ -77,9 +76,10 @@ export class ChatHarness extends Harness {
   get messages(): MessageHarness[] {
     return this.queryAll(selector(chatAttributes.message)).map(
       element =>
-        new MessageHarness(element.getAttribute(chatAttributes.message) ?? '', {
-          within: this.element,
-        }),
+        new MessageHarness(
+          element.getAttribute(chatAttributes.message) ?? '',
+          this.within(this.element),
+        ),
     )
   }
 
@@ -90,18 +90,18 @@ export class ChatHarness extends Harness {
 
   /** The tool call with this id. */
   tool(toolCallId: string): ToolPartHarness {
-    return new ToolPartHarness(toolCallId, { within: this.element })
+    return new ToolPartHarness(toolCallId, this.within(this.element))
   }
 
   /** Types `message` and clicks the send button. */
   async send(message: string): Promise<void> {
-    await fillIn(this.input, message)
-    await click(this.sendButton)
+    await this.fillInto(this.input, message)
+    await this.clickOn(this.sendButton)
   }
 
   /** Clicks the stop button. */
   async stop(): Promise<void> {
-    await click(this.query(selector(chatAttributes.stop), 'stop button'))
+    await this.clickOn(this.query(selector(chatAttributes.stop), 'stop button'))
   }
 }
 
@@ -109,7 +109,7 @@ export class ChatHarness extends Harness {
 export class MessageHarness extends Harness {
   readonly id: string
 
-  constructor(id: string, options: HarnessOptions = {}) {
+  constructor(id: string, options: HarnessInit = {}) {
     super(options)
     this.id = id
   }
@@ -144,7 +144,7 @@ export class MessageHarness extends Harness {
 export class ToolPartHarness extends Harness {
   readonly toolCallId: string
 
-  constructor(toolCallId: string, options: HarnessOptions = {}) {
+  constructor(toolCallId: string, options: HarnessInit = {}) {
     super(options)
     this.toolCallId = toolCallId
   }
@@ -168,11 +168,13 @@ export class ToolPartHarness extends Harness {
   }
 
   async approve(): Promise<void> {
-    await click(this.query(`${this.#scope} ${selector(chatAttributes.approve)}`, 'approve button'))
+    await this.clickOn(
+      this.query(`${this.#scope} ${selector(chatAttributes.approve)}`, 'approve button'),
+    )
   }
 
   async deny(): Promise<void> {
-    await click(this.query(`${this.#scope} ${selector(chatAttributes.deny)}`, 'deny button'))
+    await this.clickOn(this.query(`${this.#scope} ${selector(chatAttributes.deny)}`, 'deny button'))
   }
 
   get #scope(): string {
@@ -184,7 +186,7 @@ export class ToolPartHarness extends Harness {
 export class McpAppHarness extends Harness {
   readonly toolCallId: string
 
-  constructor(toolCallId: string, options: HarnessOptions = {}) {
+  constructor(toolCallId: string, options: HarnessInit = {}) {
     super(options)
     this.toolCallId = toolCallId
   }

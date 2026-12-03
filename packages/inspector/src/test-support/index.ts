@@ -1,5 +1,4 @@
-import { click } from '@ember/test-helpers'
-import { Harness, type HarnessOptions } from '@ember-marquetry/test-support'
+import { Harness } from '@ember-marquetry/test-support'
 
 /** The tabs of the inspector. */
 export type InspectorTab = 'spec' | 'patches' | 'state' | 'problems'
@@ -16,10 +15,6 @@ const text = (element: Element | null | undefined): string =>
  *   await inspector.read('patches').should.deep.include({ line: 1, op: 'add', path: '/root' })
  */
 export class InspectorHarness extends Harness {
-  constructor(options: HarnessOptions = {}) {
-    super(options)
-  }
-
   /** The panel. Throws when no inspector shows. */
   get element(): HTMLElement {
     return this.query('[data-test-mq-inspector]', 'inspector')
@@ -44,7 +39,7 @@ export class InspectorHarness extends Harness {
   }
 
   async select(tab: InspectorTab): Promise<void> {
-    await click(this.trigger(tab))
+    await this.clickOn(this.trigger(tab))
   }
 
   /** The Spec tab: each element of the tree, in document order, with its depth from 0. */

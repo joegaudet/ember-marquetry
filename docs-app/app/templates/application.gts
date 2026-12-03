@@ -18,6 +18,7 @@ const WIDE = typeof matchMedia === 'function' && matchMedia('(min-width: 861px)'
     <nav aria-label="Site">
       <a href={{SITE}}>Home</a>
       <a href="{{SITE}}demo/">Demo</a>
+      <a href="{{SITE}}stories/">Stories</a>
       <a href="https://github.com/joegaudet/ember-marquetry">GitHub</a>
     </nav>
   </header>

@@ -1,4 +1,4 @@
-import { attributes, Harness, selector, type HarnessOptions } from '@ember-marquetry/test-support'
+import { attributes, Harness, selector, type HarnessInit } from '@ember-marquetry/test-support'
 
 /**
  * A `Fieldset` element, by its spec id. Use Formwright's `FormHarness` and `FieldHarness`, and
@@ -10,7 +10,7 @@ import { attributes, Harness, selector, type HarnessOptions } from '@ember-marqu
 export class FieldsetHarness extends Harness {
   readonly id: string
 
-  constructor(id: string, options: HarnessOptions = {}) {
+  constructor(id: string, options: HarnessInit = {}) {
     super(options)
     this.id = id
   }

@@ -1,6 +1,6 @@
 import { module, test } from 'qunit'
 import { setupRenderingTest } from 'test-app/tests/helpers'
-import { click, getRootElement, render } from '@ember/test-helpers'
+import { getRootElement, render, settled } from '@ember/test-helpers'
 import { ComponentHarness } from '@harnessed-ts/core'
 import { dom } from '@harnessed-ts/dom'
 import { userEvent } from '@testing-library/user-event'
@@ -66,7 +66,7 @@ module('Integration | test-support on Harnessed', function (hooks) {
   test('the confirm dialog asserts absent through its host', async function () {
     const harness = new RenderHarness()
     await harness.confirmDialog.should.be.absent()
-    await click(harness.find('remove'))
+    await harness.press('remove')
     await harness.confirmDialog.should.not.be.absent()
     await harness.confirmDialog.read('title').should.equal('Delete the item?')
     await harness.cancel()
@@ -86,8 +86,15 @@ module('Integration | test-support on Harnessed', function (hooks) {
 
   test('an env from Jig scopes the harness to its container', async function () {
     const container = getRootElement() as HTMLElement
-    const harness = new RenderHarness(dom({ user: userEvent.setup(), container }))
+    const harness = new RenderHarness(
+      dom({ user: userEvent.setup(), container, afterAction: () => settled() }),
+    )
     await harness.text('hello').should.equal('Hello')
+    // The actions click as a user does, through the env.
+    await harness.press('remove')
+    await harness.confirmDialog.read('title').should.equal('Delete the item?')
+    await harness.cancel()
+    await harness.confirmDialog.should.be.absent()
     await new RenderHarness({ within: container }).text('hello').should.equal('Hello')
   })
 })

@@ -1,4 +1,4 @@
-import { click, triggerEvent, triggerKeyEvent } from '@ember/test-helpers'
+import { triggerEvent, triggerKeyEvent } from '@ember/test-helpers'
 import { Harness as HarnessedHost, role } from '@harnessed-ts/core'
 import { attributes, Harness, selector } from './harness.ts'
 
@@ -44,12 +44,12 @@ export class ConfirmHarness extends Harness {
 
   /** Clicks the confirm button. */
   async confirm(): Promise<void> {
-    await click(this.confirmButton)
+    await this.clickOn(this.confirmButton)
   }
 
   /** Clicks the cancel button. */
   async cancel(): Promise<void> {
-    await click(this.cancelButton)
+    await this.clickOn(this.cancelButton)
   }
 
   /**

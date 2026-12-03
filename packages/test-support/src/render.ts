@@ -42,6 +42,11 @@ export class RenderHarness extends Harness {
     return control?.matches(':disabled') ?? false
   }
 
+  /** Clicks the root element of the spec element `id`, as a user does. */
+  async press(id: string): Promise<void> {
+    await this.clickOn(this.find(id))
+  }
+
   /** True when the spec element `id` shows. */
   has(id: string): boolean {
     return this.findAll(id).length > 0
@@ -69,7 +74,7 @@ export class RenderHarness extends Harness {
 
   /** The harness of the confirm dialog. */
   get confirmDialog(): ConfirmHarness {
-    return new ConfirmHarness({ within: this.scope })
+    return new ConfirmHarness(this.within(this.scope))
   }
 
   /** True while a confirm dialog shows. */

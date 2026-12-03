@@ -1,4 +1,4 @@
-import { getRootElement } from '@ember/test-helpers'
+import { click, fillIn, getRootElement } from '@ember/test-helpers'
 import { ComponentHarness, Harness as HarnessedHost, role } from '@harnessed-ts/core'
 import type { EnvConfig, Selector } from '@harnessed-ts/core'
 import { ember } from '@harnessed-ts/ember'
@@ -48,6 +48,19 @@ type Read<H, K extends keyof H> = H[K] extends (...args: never[]) => infer R ? A
 /** The arguments of `key` when it is a method, and none for a getter. */
 type ReadArgs<H, K extends keyof H> = H[K] extends (...args: infer A) => unknown ? A : []
 
+/** The parts of the DOM env of Harnessed (a Jig story) that the actions use. */
+interface DomEnvLike {
+  user?: {
+    click(element: Element): Promise<void>
+    clear(element: Element): Promise<void>
+    type(element: Element, text: string): Promise<void>
+  }
+  afterAction?: () => Promise<void>
+}
+
+/** What a harness takes: `{ within }`, or the env of Harnessed. */
+export type HarnessInit = HarnessOptions | EnvConfig
+
 const isEnv = (value: HarnessOptions | EnvConfig): value is EnvConfig => 'driver' in value
 
 /**
@@ -73,7 +86,7 @@ const isEnv = (value: HarnessOptions | EnvConfig): value is EnvConfig => 'driver
 export class Harness extends ComponentHarness {
   readonly #within: Element | undefined
 
-  constructor(options: HarnessOptions | EnvConfig = {}, parentScope: readonly Selector[] = []) {
+  constructor(options: HarnessInit = {}, parentScope: readonly Selector[] = []) {
     const env = isEnv(options) ? options : ember({ root: options.within })
     super(env, parentScope)
     const { root, container } = env as { root?: Element; container?: Element }
@@ -99,6 +112,37 @@ export class Harness extends ComponentHarness {
         ? await (value as (...a: unknown[]) => unknown).apply(this, args)
         : value
     ) as Read<this, K>
+  }
+
+  /**
+   * What a child harness takes to look in `element`, with the env of this harness: so the
+   * child of a harness in a Jig story also clicks as a user.
+   */
+  protected within(element: Element): HarnessInit {
+    const env = this._env as DomEnvLike & EnvConfig
+    return env.user ? ({ ...env, container: element } as EnvConfig) : { within: element }
+  }
+
+  /**
+   * Clicks `element`, and waits for Ember to settle. With the env of a Jig story it clicks as a
+   * user (`user-event`), because the test helpers wait for the story runner itself.
+   */
+  protected async clickOn(element: Element): Promise<void> {
+    const env = this._env as DomEnvLike
+    if (env.user) {
+      await env.user.click(element)
+      await env.afterAction?.()
+    } else await click(element)
+  }
+
+  /** Types `text` into `element` in place of its value, as `clickOn` clicks. */
+  protected async fillInto(element: Element, text: string): Promise<void> {
+    const env = this._env as DomEnvLike
+    if (env.user) {
+      await env.user.clear(element)
+      if (text) await env.user.type(element, text)
+      await env.afterAction?.()
+    } else await fillIn(element, text)
   }
 
   protected queryAll(css: string): HTMLElement[] {

@@ -38,9 +38,9 @@ await spec.read('fallbacks').should.eql([])
 await new ConfirmHarness().should.be.absent()
 ```
 
-Await each `should`. A failed `should` throws, and QUnit does not count it as an assertion. So
-a test that asserts only with `should` calls `assert.expect(0)`, or the test helper does it for
-each test, as the test helper of this guide does.
+Await each `should`. A failed `should` throws, and the test fails. QUnit does not count a
+`should` as an assertion yet, so the test helper of this guide accepts a test with no QUnit
+assertion. Harnessed will report each `should` to QUnit in a later release.
 
 ## A scripted stream
 
