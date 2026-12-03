@@ -21,3 +21,8 @@ docs-app/dist/
 docs-app/app/templates/components/meta.json
 test-app/dist-jig/
 docs/site/stories/
+# Written by scripts/workbench-footer/footer.mjs from workbench-footer.json. Do not format.
+scripts/workbench-footer/
+docs/site/workbench-footer.css
+docs-app/app/styles/workbench-footer.css
+docs-app/app/components/workbench-footer.gts

@@ -277,6 +277,8 @@ const axeSource = readFileSync(
 )
 
 const FONT_HOSTS = new Set(['fonts.googleapis.com', 'fonts.gstatic.com'])
+// The Ember Workbench footer loads its gems and the photo of the holder from joegaudet.com.
+const FOOTER_HOSTS = new Set(['joegaudet.com'])
 
 describe('docs/site in a browser', () => {
   let browser
@@ -341,9 +343,9 @@ describe('docs/site in a browser', () => {
       assert.deepEqual(await audit(page), [])
       assert.deepEqual(errors, [])
       assert.deepEqual(
-        external.filter(host => !FONT_HOSTS.has(host)),
+        external.filter(host => !FONT_HOSTS.has(host) && !FOOTER_HOSTS.has(host)),
         [],
-        'no request leaves the page, except the fonts',
+        'no request leaves the page, except the fonts and the images of the footer',
       )
       await context.close()
     })
