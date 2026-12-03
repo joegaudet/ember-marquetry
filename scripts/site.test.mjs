@@ -128,9 +128,12 @@ describe('docs/site links and files', () => {
     url => !/^(https?:|#|mailto:)/.test(url) && url !== './',
   )
 
-  it('links the guide and the demo, which pages.yml builds into docs/site', () => {
+  it('links the guide, the demo and the stories, which pages.yml builds into docs/site', () => {
     assert.ok(local.includes('guide/'))
     assert.ok(local.includes('demo/'))
+    assert.ok(local.includes('stories/'))
+    const pages = readFileSync(join(root, '.github', 'workflows', 'pages.yml'), 'utf8')
+    assert.match(pages, /run: pnpm stories:build/)
   })
 
   it('links only guide pages that exist, and are not generated', () => {
@@ -143,7 +146,7 @@ describe('docs/site links and files', () => {
   })
 
   it('loads files that are in docs/site, or that the Pages build puts there', () => {
-    const built = url => /^(guide|demo|joinery)\//.test(url)
+    const built = url => /^(guide|demo|stories|joinery)\//.test(url)
     for (const url of local.filter(url => !built(url))) {
       assert.ok(existsSync(join(site, url)), `docs/site/${url} is missing`)
     }
