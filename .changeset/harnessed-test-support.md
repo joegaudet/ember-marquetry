@@ -1,10 +1,14 @@
 ---
-'@ember-marquetry/test-support': minor
+'@ember-marquetry/test-support': major
 ---
 
 The harnesses are now Harnessed harnesses: `Harness` extends `ComponentHarness` of
-`@harnessed-ts/core`. The API stays the same. Add `@testing-library/dom` to your dev
-dependencies.
+`@harnessed-ts/core`. The API stays the same.
+
+**Breaking change.** `@testing-library/dom` is now a required peer dependency. Add it to your
+dev dependencies. Your own harness subclasses now inherit the members of `ComponentHarness`
+(such as `count()`, `map()` and `read()`). If a subclass has a member with one of these names,
+rename it.
 
 - With `@harnessed-ts/should/register` in the test setup, each harness method has a `should`.
 - `read(key, ...args)` gives a getter or a method a `should`:
