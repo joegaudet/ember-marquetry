@@ -1,5 +1,6 @@
 import { PageNav } from 'kolay/components'
 import { title } from '../titles.ts'
+import WorkbenchFooter from '../components/workbench-footer.gts'
 
 const LOGO = `${import.meta.env.BASE_URL}logo.svg`
 const SITE = 'https://joegaudet.com/ember-marquetry/'
@@ -45,30 +46,5 @@ const WIDE = typeof matchMedia === 'function' && matchMedia('(min-width: 861px)'
     </main>
   </div>
 
-  <footer class="guide-footer">
-    <p>
-      Marquetry renders
-      <a href="https://joegaudet.com/ember-joinery/">Joinery</a>
-      components and
-      <a href="https://joegaudet.com/ember-formwright/">Formwright</a>
-      forms. The spec format follows
-      <a href="https://www.rfc-editor.org/rfc/rfc6902">RFC 6902</a>
-      JSON Patch.
-    </p>
-    <p>
-      More open source from
-      <a href="https://joegaudet.com/">Joe Gaudet</a>:
-      <a href="https://joegaudet.com/harnessed/">harnessed</a>
-      ·
-      <a href="https://joegaudet.com/ember-formwright/">Formwright</a>
-      ·
-      <a href="https://joegaudet.com/real-enums/">real-enums</a>
-      ·
-      <a href="https://joegaudet.com/ember-joinery/">Joinery</a>
-      ·
-      <a href={{SITE}} aria-current="page">Marquetry</a>
-      ·
-      <a href="https://joegaudet.com/switchyard/">switchyard</a>
-    </p>
-  </footer>
+  <WorkbenchFooter />
 </template>

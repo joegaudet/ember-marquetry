@@ -14,6 +14,8 @@ import 'virtual:joinery-styles.css'
 import '@ember-marquetry/joinery/marquetry.css'
 // The examples' own layout.
 import './styles/examples.css'
+// The Ember Workbench footer: a copy of the kit CSS (workbench-footer.json).
+import './styles/workbench-footer.css'
 
 export default class App extends Application {
   modulePrefix = config.modulePrefix
