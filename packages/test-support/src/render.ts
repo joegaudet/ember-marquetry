@@ -1,12 +1,16 @@
 import { ConfirmHarness } from './confirm.ts'
 import { attributes, Harness, selector } from './harness.ts'
 
+const CONTROL = 'button, input, select, textarea, fieldset'
+
+const collapse = (text: string | null): string => (text ?? '').replace(/\s+/g, ' ').trim()
+
 /**
  * Reads what a `<Render>` shows.
  *
- *   const harness = new RenderHarness()
- *   assert.dom(harness.find('title')).hasText('Orders')
- *   assert.deepEqual(harness.fallbacks, [])
+ *   const spec = new RenderHarness()
+ *   await spec.text('title').should.equal('Orders')
+ *   await spec.read('fallbacks').should.eql([])
  *
  * `find` needs the registered component to put `...attributes` on its root element.
  */
@@ -19,6 +23,23 @@ export class RenderHarness extends Harness {
   /** Each root element for the spec element `id`. A `repeat` renders an element many times. */
   findAll(id: string): HTMLElement[] {
     return this.queryAll(selector(attributes.element, id))
+  }
+
+  /** The text of the spec element `id`, with the whitespace collapsed. */
+  async text(id: string): Promise<string> {
+    return collapse(this.find(id).textContent)
+  }
+
+  /** The text of each root element for the spec element `id`, in document order. */
+  async texts(id: string): Promise<string[]> {
+    return this.findAll(id).map(element => collapse(element.textContent))
+  }
+
+  /** True when the spec element `id`, or the first form control in it, is disabled. */
+  async isDisabled(id: string): Promise<boolean> {
+    const element = this.find(id)
+    const control = element.matches(CONTROL) ? element : element.querySelector(CONTROL)
+    return control?.matches(':disabled') ?? false
   }
 
   /** True when the spec element `id` shows. */

@@ -1,4 +1,7 @@
 import { getRootElement } from '@ember/test-helpers'
+import { ComponentHarness, Harness as HarnessedHost, role } from '@harnessed-ts/core'
+import type { EnvConfig, Selector } from '@harnessed-ts/core'
+import { ember } from '@harnessed-ts/ember'
 
 /**
  * The `data-test-mq-*` attributes that Marquetry renders. They are public API: the harnesses
@@ -39,20 +42,61 @@ export class NotFoundError extends Error {
   }
 }
 
+/** The value of `key` on `harness`: a getter's value, or what a method resolves to. */
+type Read<H, K extends keyof H> = H[K] extends (...args: never[]) => infer R ? Awaited<R> : H[K]
+
+/** The arguments of `key` when it is a method, and none for a getter. */
+type ReadArgs<H, K extends keyof H> = H[K] extends (...args: infer A) => unknown ? A : []
+
+const isEnv = (value: HarnessOptions | EnvConfig): value is EnvConfig => 'driver' in value
+
 /**
- * The base of each Marquetry harness. A harness does a new lookup on each read, so one harness
- * stays valid after a render.
+ * The base of each Marquetry harness: a `ComponentHarness` of Harnessed. A harness does a new
+ * lookup on each read, so one harness stays valid after a render.
+ *
+ * Make one with no argument, with `{ within }`, or with the env of Harnessed, as Jig does:
+ *
+ *   new RenderHarness()
+ *   new RenderHarness({ within: card })
+ *   new RenderHarness(env)
+ *
+ * With `@harnessed-ts/should/register` in the test setup, each method has a `should`, and
+ * `read` gives one to each getter:
+ *
+ *   await spec.text('title').should.equal('Orders')
+ *   await spec.read('fallbacks').should.eql([])
+ *
+ * The base has no host of its own: `self`, `count()` and `should.be.absent()` look for any
+ * element. A subclass sets its host with `@Harness({ host })` of `@harnessed-ts/core`.
  */
-export class Harness {
+@HarnessedHost({ host: role('generic') })
+export class Harness extends ComponentHarness {
   readonly #within: Element | undefined
 
-  constructor(options: HarnessOptions = {}) {
-    this.#within = options.within
+  constructor(options: HarnessOptions | EnvConfig = {}, parentScope: readonly Selector[] = []) {
+    const env = isEnv(options) ? options : ember({ root: options.within })
+    super(env, parentScope)
+    const { root, container } = env as { root?: Element; container?: Element }
+    this.#within = isEnv(options) ? (root ?? container) : options.within
   }
 
   /** The element that the harness looks in. */
   get scope(): Element {
     return this.#within ?? (getRootElement() as Element)
+  }
+
+  /**
+   * Reads a getter, or calls a method with `args`, and resolves to its value. The result has a
+   * `should`: `await spec.read('has', 'card').should.be.true()`.
+   */
+  async read<K extends keyof this & string>(
+    key: K,
+    ...args: ReadArgs<this, K>
+  ): Promise<Read<this, K>> {
+    const value: unknown = this[key]
+    return (typeof value === 'function'
+      ? await (value as (...a: unknown[]) => unknown).apply(this, args)
+      : value) as Read<this, K>
   }
 
   protected queryAll(css: string): HTMLElement[] {

@@ -8,6 +8,8 @@
     "noEmit": false,
     "emitDeclarationOnly": false,
     "rewriteRelativeImportExtensions": true,
+    // The `@Harness` decorator of Harnessed is a standard decorator.
+    "experimentalDecorators": false,
     "types": ["ember-source/types"]
   }
 }
