@@ -1,16 +1,16 @@
-import { attributes, Harness, selector, type HarnessOptions } from '@ember-marquetry/test-support'
+import { attributes, Harness, selector, type HarnessInit } from '@ember-marquetry/test-support'
 
 /**
  * A `Fieldset` element, by its spec id. Use Formwright's `FormHarness` and `FieldHarness`, and
  * the field harnesses of `@ember-joinery/formwright/test-support`, for the form and its fields.
  *
  *   const address = new FieldsetHarness('address')
- *   assert.strictEqual(address.legend, 'Address')
+ *   await address.read('legend').should.equal('Address')
  */
 export class FieldsetHarness extends Harness {
   readonly id: string
 
-  constructor(id: string, options: HarnessOptions = {}) {
+  constructor(id: string, options: HarnessInit = {}) {
     super(options)
     this.id = id
   }

@@ -229,12 +229,14 @@ stream.push({ op: 'add', path: '/elements/main', value: { type: 'Button', props:
 stream.end()
 await settled()
 
-const harness = new RenderHarness()
-assert.dom(harness.find('main')).hasText('Save')
-assert.deepEqual(harness.fallbacks, [])
+const spec = new RenderHarness()
+await spec.text('main').should.equal('Save')
+await spec.read('fallbacks').should.eql([])
 ```
 
 - Write the test first, and see it fail.
+- Assert with `should` (`@harnessed-ts/should/register` in `tests/test-helper.ts`), not with
+  `assert`.
 - End each render test with an axe audit (`a11yAudit` from ember-a11y-testing).
 - Test the fallback: a spec with an unknown type, and props that the schema refuses.
 - Test a confirm action with `harness.confirm()` and `harness.cancel()`.

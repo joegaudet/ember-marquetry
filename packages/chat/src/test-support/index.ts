@@ -1,6 +1,5 @@
-import { click, fillIn } from '@ember/test-helpers'
 import type { AgentEvent, ChatTransport, Thread } from '@ember-marquetry/core'
-import { Harness, selector, type HarnessOptions } from '@ember-marquetry/test-support'
+import { Harness, selector, type HarnessInit } from '@ember-marquetry/test-support'
 
 /**
  * The `data-test-mq-*` attributes of the chat components. They are public API: the harnesses
@@ -39,7 +38,7 @@ const text = (element: Element | null | undefined) =>
  *
  *   const chat = new ChatHarness()
  *   await chat.send('Show my orders')
- *   assert.strictEqual(chat.messages[1]!.text, 'Here are your orders.')
+ *   await chat.messages[1]!.read('text').should.equal('Here are your orders.')
  *
  * `send` waits for the end of the run. While a stream stays open, do not wait for it: use
  * `waitUntil(() => chat.isStreaming)`, then `chat.stop()`.
@@ -77,9 +76,10 @@ export class ChatHarness extends Harness {
   get messages(): MessageHarness[] {
     return this.queryAll(selector(chatAttributes.message)).map(
       element =>
-        new MessageHarness(element.getAttribute(chatAttributes.message) ?? '', {
-          within: this.element,
-        }),
+        new MessageHarness(
+          element.getAttribute(chatAttributes.message) ?? '',
+          this.within(this.element),
+        ),
     )
   }
 
@@ -90,18 +90,18 @@ export class ChatHarness extends Harness {
 
   /** The tool call with this id. */
   tool(toolCallId: string): ToolPartHarness {
-    return new ToolPartHarness(toolCallId, { within: this.element })
+    return new ToolPartHarness(toolCallId, this.within(this.element))
   }
 
   /** Types `message` and clicks the send button. */
   async send(message: string): Promise<void> {
-    await fillIn(this.input, message)
-    await click(this.sendButton)
+    await this.fillInto(this.input, message)
+    await this.clickOn(this.sendButton)
   }
 
   /** Clicks the stop button. */
   async stop(): Promise<void> {
-    await click(this.query(selector(chatAttributes.stop), 'stop button'))
+    await this.clickOn(this.query(selector(chatAttributes.stop), 'stop button'))
   }
 }
 
@@ -109,7 +109,7 @@ export class ChatHarness extends Harness {
 export class MessageHarness extends Harness {
   readonly id: string
 
-  constructor(id: string, options: HarnessOptions = {}) {
+  constructor(id: string, options: HarnessInit = {}) {
     super(options)
     this.id = id
   }
@@ -144,7 +144,7 @@ export class MessageHarness extends Harness {
 export class ToolPartHarness extends Harness {
   readonly toolCallId: string
 
-  constructor(toolCallId: string, options: HarnessOptions = {}) {
+  constructor(toolCallId: string, options: HarnessInit = {}) {
     super(options)
     this.toolCallId = toolCallId
   }
@@ -168,11 +168,13 @@ export class ToolPartHarness extends Harness {
   }
 
   async approve(): Promise<void> {
-    await click(this.query(`${this.#scope} ${selector(chatAttributes.approve)}`, 'approve button'))
+    await this.clickOn(
+      this.query(`${this.#scope} ${selector(chatAttributes.approve)}`, 'approve button'),
+    )
   }
 
   async deny(): Promise<void> {
-    await click(this.query(`${this.#scope} ${selector(chatAttributes.deny)}`, 'deny button'))
+    await this.clickOn(this.query(`${this.#scope} ${selector(chatAttributes.deny)}`, 'deny button'))
   }
 
   get #scope(): string {
@@ -184,7 +186,7 @@ export class ToolPartHarness extends Harness {
 export class McpAppHarness extends Harness {
   readonly toolCallId: string
 
-  constructor(toolCallId: string, options: HarnessOptions = {}) {
+  constructor(toolCallId: string, options: HarnessInit = {}) {
     super(options)
     this.toolCallId = toolCallId
   }
@@ -204,6 +206,53 @@ export class McpAppHarness extends Harness {
   /** The error that stops the app, or `''`. */
   get error(): string {
     return text(this.element.querySelector(selector(chatAttributes.mcpAppError)))
+  }
+}
+
+/**
+ * Reads a `<Markdown>`: the first one in the scope, or the one in `{ within }`.
+ *
+ *   const markdown = new MarkdownHarness()
+ *   await markdown.headings().should.eql(['Release notes'])
+ *   await markdown.scripts().should.equal(0)
+ */
+export class MarkdownHarness extends Harness {
+  get element(): HTMLElement {
+    return this.query(selector(chatAttributes.markdown), 'markdown')
+  }
+
+  /** All the text, with the whitespace collapsed. HTML in the markdown stays text. */
+  async text(): Promise<string> {
+    return text(this.element)
+  }
+
+  /** The text of each heading, in order. */
+  async headings(): Promise<string[]> {
+    return this.#texts('h1, h2, h3, h4, h5, h6')
+  }
+
+  /** The text of each bold (`**`) span, in order. */
+  async bold(): Promise<string[]> {
+    return this.#texts('strong')
+  }
+
+  /** The number of tables. */
+  async tables(): Promise<number> {
+    return this.element.querySelectorAll('table').length
+  }
+
+  /** The number of `<script>` elements. It is always 0: markdown never renders HTML. */
+  async scripts(): Promise<number> {
+    return this.element.querySelectorAll('script').length
+  }
+
+  /** The `href` of each link that renders. A link with an unsafe URL shows as its text. */
+  async links(): Promise<string[]> {
+    return [...this.element.querySelectorAll('a[href]')].map(link => link.getAttribute('href')!)
+  }
+
+  #texts(css: string): string[] {
+    return [...this.element.querySelectorAll(css)].map(text)
   }
 }
 

@@ -104,7 +104,7 @@ import { InspectorHarness } from '@ember-marquetry/inspector/test-support'
 
 const inspector = new InspectorHarness()
 await inspector.select('patches')
-assert.deepEqual(inspector.patches[0], { line: 1, op: 'add', path: '/root' })
+await inspector.read('patches').should.deep.include({ line: 1, op: 'add', path: '/root' })
 ```
 
 | Member                   | What it does                                                    |

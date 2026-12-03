@@ -1,6 +1,6 @@
 import { module, test } from 'qunit'
-import { setupRenderingTest } from 'docs-app/tests/helpers'
-import { click, render } from '@ember/test-helpers'
+import { ExampleHarness, setupRenderingTest } from 'docs-app/tests/helpers'
+import { render } from '@ember/test-helpers'
 import { a11yAudit } from 'ember-a11y-testing/test-support'
 import { FormHarness } from '@ember-formwright/test-support'
 import {
@@ -15,23 +15,26 @@ import FormsSignup from 'docs-app/examples/forms-signup'
 module('Example | forms-signup', function (hooks) {
   setupRenderingTest(hooks)
 
-  test('a recorded form checks the data, then its submit runs the action', async function (assert) {
+  test('a recorded form checks the data, then its submit runs the action', async function () {
     await render(<template><FormsSignup /></template>)
-    await click('[data-test-play]')
-    assert.deepEqual(new RenderHarness().fallbacks, [])
-    assert.strictEqual(new FieldsetHarness('account').legend, 'Account')
+    const example = new ExampleHarness()
+    const spec = new RenderHarness()
+    await example.play()
+    await spec.read('fallbacks').should.eql([])
+    await new FieldsetHarness('account').read('legend').should.equal('Account')
 
+    // A submit with errors does not run the action.
     const form = new FormHarness('signup')
     await form.submit()
-    assert.deepEqual(form.field('email', InputFieldHarness).errors, ['This is required'])
-    assert.dom('[data-test-log]').hasNoText('a submit with errors does not run the action')
+    await spec.text('email').should.include('This is required')
+    await example.output('log').should.equal('')
 
     await form.field('name', InputFieldHarness).fillIn('Ada')
     await form.field('email', InputFieldHarness).fillIn('ada@example.com')
     await form.field('age', NumberFieldHarness).fillIn(36)
     await form.field('terms', CheckboxFieldHarness).check()
     await form.submit()
-    assert.dom('[data-test-log]').hasText('Made the account of ada@example.com')
+    await example.output('log').should.equal('Made the account of ada@example.com')
     await a11yAudit()
   })
 })

@@ -1,17 +1,20 @@
-import { click, triggerEvent, triggerKeyEvent } from '@ember/test-helpers'
+import { triggerEvent, triggerKeyEvent } from '@ember/test-helpers'
+import { Harness as HarnessedHost, role } from '@harnessed-ts/core'
 import { attributes, Harness, selector } from './harness.ts'
 
 /**
  * Controls the confirm dialog that `<Render>` shows before an action with `confirm`.
  *
  *   const confirm = new ConfirmHarness()
- *   assert.strictEqual(confirm.title, 'Delete the item?')
+ *   await confirm.read('title').should.equal('Delete the item?')
  *   await confirm.confirm()
+ *   await confirm.should.be.absent()
  *
  * A component that you pass as `@Confirm` gets `data-test-mq-confirm` through `...attributes`.
  * Its buttons need `data-test-mq-confirm-accept` and `data-test-mq-confirm-cancel` for
- * `confirm()` and `cancel()`.
+ * `confirm()` and `cancel()`. The host is an `alertdialog`: `should.be.absent()` needs that role.
  */
+@HarnessedHost({ host: role('alertdialog') })
 export class ConfirmHarness extends Harness {
   /** True while the dialog shows. */
   get isOpen(): boolean {
@@ -41,12 +44,12 @@ export class ConfirmHarness extends Harness {
 
   /** Clicks the confirm button. */
   async confirm(): Promise<void> {
-    await click(this.confirmButton)
+    await this.clickOn(this.confirmButton)
   }
 
   /** Clicks the cancel button. */
   async cancel(): Promise<void> {
-    await click(this.cancelButton)
+    await this.clickOn(this.cancelButton)
   }
 
   /**

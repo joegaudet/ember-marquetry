@@ -19,6 +19,7 @@ export default tseslint.config(
   {
     ignores: [
       '**/dist/**',
+      '**/dist-jig/**',
       '**/declarations/**',
       '**/*.d.ts',
       'docs/**',

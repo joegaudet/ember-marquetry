@@ -16,12 +16,11 @@ module('Acceptance | smoke', function (hooks) {
     await visit('/')
 
     assert.dom('h1').hasText('Marquetry in a Vite app')
-    const harness = new RenderHarness()
-    assert.deepEqual(harness.skeletons, [], 'every element arrived')
-    assert.deepEqual(harness.fallbacks, [], 'every element is in the catalog')
-
-    const page = new DashboardPageHarness('page')
-    assert.strictEqual(page.title, 'Weekly sales')
+    // Every element arrived, and every element is in the catalog.
+    const spec = new RenderHarness()
+    await spec.read('skeletons').should.eql([])
+    await spec.read('fallbacks').should.eql([])
+    await new DashboardPageHarness('page').read('title').should.equal('Weekly sales')
     assert.strictEqual(new TableHarness('table').rows.length, 7, 'one row for each day')
 
     const form = new FormHarness('signup')

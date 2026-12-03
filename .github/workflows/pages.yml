@@ -3,7 +3,8 @@ name: pages
 # Publishes docs/site to GitHub Pages at joegaudet.com/ember-marquetry/: the marketing page, styled
 # with Joinery's CSS (copied into docs/site/joinery by `pnpm site:css`), plus the demo (built
 # from test-app into docs/site/demo) and the guide (built from docs-app into docs/site/guide,
-# with docs/site/404.html so the deep links of the guide load).
+# with docs/site/404.html so the deep links of the guide load), and the Jig stories (built from
+# test-app into docs/site/stories).
 #
 # It deploys only once the repository's Pages source is set to "GitHub Actions" (Settings,
 # Pages). That's a repository setting, so the maintainer sets it.
@@ -15,6 +16,8 @@ on:
       - 'test-app/app/**'
       - 'test-app/index.html'
       - 'test-app/public/**'
+      - 'test-app/jig/**'
+      - 'test-app/tests/stories/**'
       - 'docs-app/**'
       - 'recordings/**'
       - 'packages/*/src/**'
@@ -51,6 +54,7 @@ jobs:
       - run: pnpm site:css
       - run: pnpm demo:build
       - run: pnpm guide:build
+      - run: pnpm stories:build
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
         with:

@@ -1,4 +1,7 @@
-import { getRootElement } from '@ember/test-helpers'
+import { click, fillIn, getRootElement } from '@ember/test-helpers'
+import { ComponentHarness, Harness as HarnessedHost, role } from '@harnessed-ts/core'
+import type { EnvConfig, Selector } from '@harnessed-ts/core'
+import { ember } from '@harnessed-ts/ember'
 
 /**
  * The `data-test-mq-*` attributes that Marquetry renders. They are public API: the harnesses
@@ -39,20 +42,107 @@ export class NotFoundError extends Error {
   }
 }
 
+/** The value of `key` on `harness`: a getter's value, or what a method resolves to. */
+type Read<H, K extends keyof H> = H[K] extends (...args: never[]) => infer R ? Awaited<R> : H[K]
+
+/** The arguments of `key` when it is a method, and none for a getter. */
+type ReadArgs<H, K extends keyof H> = H[K] extends (...args: infer A) => unknown ? A : []
+
+/** The parts of the DOM env of Harnessed (a Jig story) that the actions use. */
+interface DomEnvLike {
+  user?: {
+    click(element: Element): Promise<void>
+    clear(element: Element): Promise<void>
+    type(element: Element, text: string): Promise<void>
+  }
+  afterAction?: () => Promise<void>
+}
+
+/** What a harness takes: `{ within }`, or the env of Harnessed. */
+export type HarnessInit = HarnessOptions | EnvConfig
+
+const isEnv = (value: HarnessOptions | EnvConfig): value is EnvConfig => 'driver' in value
+
 /**
- * The base of each Marquetry harness. A harness does a new lookup on each read, so one harness
- * stays valid after a render.
+ * The base of each Marquetry harness: a `ComponentHarness` of Harnessed. A harness does a new
+ * lookup on each read, so one harness stays valid after a render.
+ *
+ * Make one with no argument, with `{ within }`, or with the env of Harnessed, as Jig does:
+ *
+ *   new RenderHarness()
+ *   new RenderHarness({ within: card })
+ *   new RenderHarness(env)
+ *
+ * With `@harnessed-ts/should/register` in the test setup, each method has a `should`, and
+ * `read` gives one to each getter:
+ *
+ *   await spec.text('title').should.equal('Orders')
+ *   await spec.read('fallbacks').should.eql([])
+ *
+ * The base has no host of its own: `self`, `count()` and `should.be.absent()` look for any
+ * element. A subclass sets its host with `@Harness({ host })` of `@harnessed-ts/core`.
  */
-export class Harness {
+@HarnessedHost({ host: role('generic') })
+export class Harness extends ComponentHarness {
   readonly #within: Element | undefined
 
-  constructor(options: HarnessOptions = {}) {
-    this.#within = options.within
+  constructor(options: HarnessInit = {}, parentScope: readonly Selector[] = []) {
+    const env = isEnv(options) ? options : ember({ root: options.within })
+    super(env, parentScope)
+    const { root, container } = env as { root?: Element; container?: Element }
+    this.#within = isEnv(options) ? (root ?? container) : options.within
   }
 
   /** The element that the harness looks in. */
   get scope(): Element {
     return this.#within ?? (getRootElement() as Element)
+  }
+
+  /**
+   * Reads a getter, or calls a method with `args`, and resolves to its value. The result has a
+   * `should`: `await spec.read('has', 'card').should.be.true()`.
+   */
+  async read<K extends keyof this & string>(
+    key: K,
+    ...args: ReadArgs<this, K>
+  ): Promise<Read<this, K>> {
+    const value: unknown = this[key]
+    return (
+      typeof value === 'function'
+        ? await (value as (...a: unknown[]) => unknown).apply(this, args)
+        : value
+    ) as Read<this, K>
+  }
+
+  /**
+   * What a child harness takes to look in `element`, with the env of this harness: so the
+   * child of a harness in a Jig story also clicks as a user.
+   */
+  protected within(element: Element): HarnessInit {
+    const env = this._env as DomEnvLike & EnvConfig
+    return env.user ? ({ ...env, container: element } as EnvConfig) : { within: element }
+  }
+
+  /**
+   * Clicks `element`, and waits for Ember to settle. With the env of a Jig story it clicks as a
+   * user (`user-event`), because the test helpers wait for the story runner itself.
+   */
+  protected async clickOn(element: Element): Promise<void> {
+    const env = this._env as DomEnvLike
+    if (env.user) {
+      await env.user.click(element)
+      await env.afterAction?.()
+    } else await click(element)
+  }
+
+  /** Types `text` into `element` in place of its value, as `clickOn` clicks. */
+  protected async fillInto(element: Element, text: string): Promise<void> {
+    const env = this._env as DomEnvLike
+    if (env.user) {
+      await env.user.clear(element)
+      if (text) await env.user.type(element, text)
+      await env.afterAction?.()
+    } else await fillIn(element, text)
   }
 
   protected queryAll(css: string): HTMLElement[] {

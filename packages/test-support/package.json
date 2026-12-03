@@ -41,14 +41,18 @@
     "prepack": "node ../../scripts/legal-files.mjs . && rm -rf dist && tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@embroider/addon-shim": "^1.10.3"
+    "@embroider/addon-shim": "^1.10.3",
+    "@harnessed-ts/core": "^0.10.0",
+    "@harnessed-ts/ember": "^0.10.0"
   },
   "peerDependencies": {
-    "@ember/test-helpers": ">= 5.0.0"
+    "@ember/test-helpers": ">= 5.0.0",
+    "@testing-library/dom": ">= 10.0.0"
   },
   "devDependencies": {
     "@ember/library-tsconfig": "^3.0.0",
     "@ember/test-helpers": "^5.7.0",
+    "@testing-library/dom": "^10.4.2",
     "ember-source": "~7.3.0",
     "typescript": "~6.0.3"
   },

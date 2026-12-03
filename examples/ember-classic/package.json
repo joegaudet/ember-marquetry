@@ -35,6 +35,8 @@
     "@embroider/macros": "^1.21.1",
     "@glimmer/component": "^2.2.1",
     "@glimmer/tracking": "^1.1.2",
+    "@harnessed-ts/should": "^0.10.0",
+    "@testing-library/dom": "^10.4.2",
     "axe-core": "^4.14.0",
     "broccoli-asset-rev": "^3.0.0",
     "ember-a11y-testing": "^8.0.1",

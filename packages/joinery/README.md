@@ -395,7 +395,7 @@ templates. A harness finds the element of a spec element by its id, with the
 import { GridAreasHarness } from '@ember-marquetry/joinery/test-support'
 
 const grid = new GridAreasHarness('layout')
-assert.deepEqual(grid.shownAreas, ['header', 'main', 'side'])
+await grid.read('shownAreas').should.eql(['header', 'main', 'side'])
 ```
 
 The other components render Joinery components, and each one gets the spec id as its `@name`.

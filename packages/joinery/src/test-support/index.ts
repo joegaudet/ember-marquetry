@@ -1,10 +1,9 @@
-import { click } from '@ember/test-helpers'
 import {
   attributes,
   Harness,
   NotFoundError,
   selector,
-  type HarnessOptions,
+  type HarnessInit,
 } from '@ember-marquetry/test-support'
 
 /**
@@ -12,12 +11,12 @@ import {
  * element of one spec element by its id.
  *
  *   const stack = new StackHarness('main')
- *   assert.strictEqual(stack.direction, 'row')
+ *   await stack.read('direction').should.equal('row')
  */
 export class PartHarness extends Harness {
   readonly id: string
 
-  constructor(id: string, options: HarnessOptions = {}) {
+  constructor(id: string, options: HarnessInit = {}) {
     super(options)
     this.id = id
   }
@@ -213,15 +212,15 @@ export class WizardPageHarness extends PageHarness {
   }
 
   async back(): Promise<void> {
-    await click(this.backButton)
+    await this.clickOn(this.backButton)
   }
 
   async next(): Promise<void> {
-    await click(this.nextButton)
+    await this.clickOn(this.nextButton)
   }
 
   async finish(): Promise<void> {
-    await click(this.finishButton)
+    await this.clickOn(this.finishButton)
   }
 
   get #stepElements(): HTMLElement[] {

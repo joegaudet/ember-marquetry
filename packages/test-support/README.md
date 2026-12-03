@@ -12,19 +12,26 @@ stream.push({ op: 'add', path: '/root', value: 'main' })
 stream.end()
 await settled()
 
-const harness = new RenderHarness()
-assert.dom(harness.find('main')).exists()
-assert.deepEqual(harness.fallbacks, [])
+const spec = new RenderHarness()
+await spec.read('has', 'main').should.be.true()
+await spec.read('fallbacks').should.eql([])
 ```
 
 ## Harnesses
 
-- `RenderHarness`: `find(id)`, `findAll(id)`, `has(id)`, `fallbacks`, `fallback(id)`,
-  `skeletons`, `skeleton(id)`, `isConfirmOpen`, `confirmDialog`, `confirm()`, `cancel()`.
+Each harness is a Harnessed harness: it extends `ComponentHarness` of `@harnessed-ts/core`.
+Import `@harnessed-ts/should/register` one time in `tests/test-helper.ts`, and add
+`@testing-library/dom` to your dev dependencies. Then each method has a `should`, and
+`read(key, ...args)` gives one to each getter: `await spec.read('fallbacks').should.eql([])`.
+
+- `RenderHarness`: `find(id)`, `findAll(id)`, `has(id)`, `text(id)`, `texts(id)`,
+  `isDisabled(id)`, `press(id)`, `fallbacks`, `fallback(id)`, `skeletons`, `skeleton(id)`, `isConfirmOpen`,
+  `confirmDialog`, `confirm()`, `cancel()`.
 - `ConfirmHarness`: `isOpen`, `element`, `title`, `description`, `confirmButton`,
   `cancelButton`, `confirm()`, `cancel()`, `pressEscape()`.
 
-Each harness takes `{ within }` to look in one element. The default is the root of the test.
+Each harness takes `{ within }` to look in one element, or the env of Harnessed (a Jig story
+gives one). The default is the root of the test.
 The harnesses use the `data-test-mq-*` attributes, which `attributes` lists.
 
 ## Streams

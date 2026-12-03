@@ -104,7 +104,7 @@ approval step.
 ```ts
 const chat = new ChatHarness()
 await chat.send('Hi')
-assert.strictEqual(chat.messages[1]!.text, 'Hello')
+await chat.messages[1]!.read('text').should.equal('Hello')
 ```
 
 `send` waits for the end of the run. While a stream stays open, do not wait for `send`. Use

@@ -26,6 +26,7 @@
     "docs:build": "pnpm guide:build",
     "test:guide": "pnpm --filter docs-app test",
     "demo:build": "pnpm --filter test-app run build:demo",
+    "stories:build": "pnpm --filter test-app run build:jig && rm -rf docs/site/stories && cp -R test-app/dist-jig docs/site/stories",
     "site:css": "node scripts/site-css.mjs"
   },
   "devDependencies": {

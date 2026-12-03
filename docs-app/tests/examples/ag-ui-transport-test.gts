@@ -9,14 +9,15 @@ import Example from 'docs-app/examples/ag-ui-transport'
 module('Example | ag-ui-transport', function (hooks) {
   setupRenderingTest(hooks)
 
-  test('a recorded stream becomes agent events: text and a surface', async function (assert) {
+  test('a recorded stream becomes agent events: text and a surface', async function () {
     await render(<template><Example /></template>)
     const chat = new ChatHarness()
     await chat.send('How is the build?')
-    const reply = chat.messages[1]!
-    assert.true(reply.text.includes('The build passed.'), reply.text)
-    assert.true(new RenderHarness().has('status'), 'the spec patches made a surface')
-    assert.deepEqual(new RenderHarness().fallbacks, [])
+    await chat.messages[1]!.read('text').should.include('The build passed.')
+    // The spec patches made a surface.
+    const spec = new RenderHarness()
+    await spec.read('has', 'status').should.be.true()
+    await spec.read('fallbacks').should.eql([])
     await a11yAudit()
   })
 })
