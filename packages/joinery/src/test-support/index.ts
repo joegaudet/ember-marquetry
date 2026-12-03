@@ -12,7 +12,7 @@ import {
  * element of one spec element by its id.
  *
  *   const stack = new StackHarness('main')
- *   assert.strictEqual(stack.direction, 'row')
+ *   await stack.read('direction').should.equal('row')
  */
 export class PartHarness extends Harness {
   readonly id: string

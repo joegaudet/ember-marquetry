@@ -47,5 +47,5 @@ content only when it is selected, so select the tab before you read its values.
 ```ts
 const inspector = new InspectorHarness()
 await inspector.select('patches')
-assert.deepEqual(inspector.patches[0], { line: 1, op: 'add', path: '/root' })
+await inspector.read('patches').should.deep.include({ line: 1, op: 'add', path: '/root' })
 ```

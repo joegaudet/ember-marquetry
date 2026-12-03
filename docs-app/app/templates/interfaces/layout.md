@@ -81,5 +81,5 @@ by its spec id.
 import { GridAreasHarness } from '@ember-marquetry/joinery/test-support'
 
 const grid = new GridAreasHarness('layout')
-assert.deepEqual(grid.shownAreas, ['header', 'main', 'side'])
+await grid.read('shownAreas').should.eql(['header', 'main', 'side'])
 ```

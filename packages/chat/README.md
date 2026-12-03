@@ -185,7 +185,7 @@ const transport = scriptedTransport([
 // render <Chat @transport={{transport}} … />
 const chat = new ChatHarness()
 await chat.send('Hi')
-assert.strictEqual(chat.messages[1]!.text, 'Hello')
+await chat.messages[1]!.read('text').should.equal('Hello')
 ```
 
 - `ChatHarness`: the text field, `send`, `stop`, `isStreaming`, `error`, `messages`, `notices`

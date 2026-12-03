@@ -39,7 +39,7 @@ const text = (element: Element | null | undefined) =>
  *
  *   const chat = new ChatHarness()
  *   await chat.send('Show my orders')
- *   assert.strictEqual(chat.messages[1]!.text, 'Here are your orders.')
+ *   await chat.messages[1]!.read('text').should.equal('Here are your orders.')
  *
  * `send` waits for the end of the run. While a stream stays open, do not wait for it: use
  * `waitUntil(() => chat.isStreaming)`, then `chat.stop()`.
@@ -204,6 +204,53 @@ export class McpAppHarness extends Harness {
   /** The error that stops the app, or `''`. */
   get error(): string {
     return text(this.element.querySelector(selector(chatAttributes.mcpAppError)))
+  }
+}
+
+/**
+ * Reads a `<Markdown>`: the first one in the scope, or the one in `{ within }`.
+ *
+ *   const markdown = new MarkdownHarness()
+ *   await markdown.headings().should.eql(['Release notes'])
+ *   await markdown.scripts().should.equal(0)
+ */
+export class MarkdownHarness extends Harness {
+  get element(): HTMLElement {
+    return this.query(selector(chatAttributes.markdown), 'markdown')
+  }
+
+  /** All the text, with the whitespace collapsed. HTML in the markdown stays text. */
+  async text(): Promise<string> {
+    return text(this.element)
+  }
+
+  /** The text of each heading, in order. */
+  async headings(): Promise<string[]> {
+    return this.#texts('h1, h2, h3, h4, h5, h6')
+  }
+
+  /** The text of each bold (`**`) span, in order. */
+  async bold(): Promise<string[]> {
+    return this.#texts('strong')
+  }
+
+  /** The number of tables. */
+  async tables(): Promise<number> {
+    return this.element.querySelectorAll('table').length
+  }
+
+  /** The number of `<script>` elements. It is always 0: markdown never renders HTML. */
+  async scripts(): Promise<number> {
+    return this.element.querySelectorAll('script').length
+  }
+
+  /** The `href` of each link that renders. A link with an unsafe URL shows as its text. */
+  async links(): Promise<string[]> {
+    return [...this.element.querySelectorAll('a[href]')].map(link => link.getAttribute('href')!)
+  }
+
+  #texts(css: string): string[] {
+    return [...this.element.querySelectorAll(css)].map(text)
   }
 }
 

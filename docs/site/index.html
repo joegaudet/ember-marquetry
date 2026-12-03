@@ -555,7 +555,7 @@ stream.push({ op: 'add', path: '/elements/title',
   value: { type: 'Heading', props: { text: 'Orders', level: 1 } } })
 await settled()
 
-assert.dom(new RenderHarness().find('title')).hasText('Orders')
+await new RenderHarness().text('title').should.equal('Orders')
 await a11yAudit()</code></pre>
         <p>See <a href="guide/production/testing.md">tests</a> in the guide.</p>
       </section>

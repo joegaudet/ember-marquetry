@@ -1,6 +1,6 @@
 import { module, test } from 'qunit'
-import { setupRenderingTest } from 'docs-app/tests/helpers'
-import { click, render } from '@ember/test-helpers'
+import { ExampleHarness, setupRenderingTest } from 'docs-app/tests/helpers'
+import { render } from '@ember/test-helpers'
 import { a11yAudit } from 'ember-a11y-testing/test-support'
 import { GridAreasHarness } from '@ember-marquetry/joinery/test-support'
 import { RenderHarness } from '@ember-marquetry/test-support'
@@ -9,16 +9,17 @@ import SpecStream from 'docs-app/examples/spec-stream'
 module('Example | spec-stream', function (hooks) {
   setupRenderingTest(hooks)
 
-  test('each patch line builds the flat spec, and the render follows it', async function (assert) {
+  test('each patch line builds the flat spec, and the render follows it', async function () {
     await render(<template><SpecStream /></template>)
-    assert.dom('[data-test-patch-count]').hasText('0 patches')
+    const example = new ExampleHarness()
+    await example.output('patch-count').should.equal('0 patches')
 
-    await click('[data-test-play]')
-    assert.dom('[data-test-patch-count]').hasText('11 patches')
-    assert.dom('[data-test-spec-json]').includesText('"root": "layout"')
-    assert.dom('[data-test-spec-json]').includesText('"type": "GridAreas"')
-    assert.deepEqual(new GridAreasHarness('layout').shownAreas.sort(), ['header', 'main', 'side'])
-    assert.deepEqual(new RenderHarness().fallbacks, [])
+    await example.play()
+    await example.output('patch-count').should.equal('11 patches')
+    await example.output('spec-json').should.include('"root": "layout"')
+    await example.output('spec-json').should.include('"type": "GridAreas"')
+    await new GridAreasHarness('layout').read('shownAreas').should.eql(['header', 'main', 'side'])
+    await new RenderHarness().read('fallbacks').should.eql([])
     await a11yAudit()
   })
 })

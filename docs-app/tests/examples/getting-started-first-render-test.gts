@@ -1,6 +1,6 @@
 import { module, test } from 'qunit'
-import { setupRenderingTest } from 'docs-app/tests/helpers'
-import { click, render } from '@ember/test-helpers'
+import { ExampleHarness, setupRenderingTest } from 'docs-app/tests/helpers'
+import { render } from '@ember/test-helpers'
 import { a11yAudit } from 'ember-a11y-testing/test-support'
 import { ButtonHarness, CheckboxHarness, InputHarness } from '@ember-joinery/test-support'
 import { RenderHarness } from '@ember-marquetry/test-support'
@@ -9,24 +9,27 @@ import FirstRender from 'docs-app/examples/getting-started-first-render'
 module('Example | getting-started-first-render', function (hooks) {
   setupRenderingTest(hooks)
 
-  test('the recording builds a form, and its button runs the action', async function (assert) {
+  test('the recording builds a form, and its button runs the action', async function () {
     await render(<template><FirstRender /></template>)
+    const example = new ExampleHarness()
     const spec = new RenderHarness()
-    assert.false(spec.has('card'), 'nothing renders before the stream')
+    // Nothing renders before the stream.
+    await spec.read('has', 'card').should.be.false()
 
-    await click('[data-test-play]')
-    assert.true(spec.has('card'), 'the card arrived')
-    assert.deepEqual(spec.fallbacks, [], 'each element is valid')
+    await example.play()
+    await spec.read('has', 'card').should.be.true()
+    await spec.read('fallbacks').should.eql([])
 
-    const create = new ButtonHarness('create')
-    assert.true(create.isDisabled, 'the terms are not accepted yet')
+    // The terms are not accepted yet.
+    await spec.isDisabled('create').should.be.true()
     await new InputHarness('name').fillIn('Ada')
     await new InputHarness('email').fillIn('ada@example.com')
     await new CheckboxHarness('terms').check()
-    assert.false(create.isDisabled, '$cond reads the new state')
+    // $cond reads the new state.
+    await spec.isDisabled('create').should.be.false()
 
-    await create.click()
-    assert.dom('[data-test-result]').hasText('createAccount: Ada, ada@example.com, free')
+    await new ButtonHarness('create').click()
+    await example.output('result').should.equal('createAccount: Ada, ada@example.com, free')
     await a11yAudit()
   })
 })

@@ -157,5 +157,5 @@ import { FieldsetHarness } from '@ember-marquetry/formwright/test-support'
 const form = new FormHarness('signup')
 await form.field('email', InputFieldHarness).fillIn('ada@example.com')
 await form.submit()
-assert.strictEqual(new FieldsetHarness('account').legend, 'Account')
+await new FieldsetHarness('account').read('legend').should.equal('Account')
 ```

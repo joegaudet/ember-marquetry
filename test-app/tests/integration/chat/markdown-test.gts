@@ -5,6 +5,7 @@ import { tracked } from '@glimmer/tracking'
 import { a11yAudit } from 'ember-a11y-testing/test-support'
 import { CodeBlockHarness } from '@ember-joinery/code-block/test-support'
 import { Markdown } from '@ember-marquetry/chat'
+import { MarkdownHarness } from '@ember-marquetry/chat/test-support'
 
 const document = [
   '## Orders',
@@ -120,6 +121,32 @@ module('Integration | chat | Markdown', function (hooks) {
     stream.text = 'A new text'
     await settled()
     assert.dom('p').hasText('A new text', 'a text that does not continue the old text starts again')
+    await a11yAudit()
+  })
+})
+
+module('Integration | chat | MarkdownHarness', function (hooks) {
+  setupRenderingTest(hooks)
+
+  test('reads the headings, the bold text, the tables, the scripts and the links', async function () {
+    const text = [
+      '## Notes',
+      '',
+      'It is **fast** and <script>x()</script> stays text.',
+      '[Docs](https://example.com/docs) and [bad](javascript:alert(1)).',
+      '',
+      '| a | b |',
+      '| - | - |',
+      '| 1 | 2 |',
+    ].join('\n')
+    await render(<template><Markdown @text={{text}} /></template>)
+    const markdown = new MarkdownHarness()
+    await markdown.headings().should.eql(['Notes'])
+    await markdown.bold().should.eql(['fast'])
+    await markdown.tables().should.equal(1)
+    await markdown.scripts().should.equal(0)
+    await markdown.links().should.eql(['https://example.com/docs'])
+    await markdown.text().should.include('<script>x()</script>')
     await a11yAudit()
   })
 })

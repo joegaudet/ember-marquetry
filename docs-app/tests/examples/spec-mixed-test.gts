@@ -1,6 +1,6 @@
 import { module, test } from 'qunit'
-import { setupRenderingTest } from 'docs-app/tests/helpers'
-import { click, render } from '@ember/test-helpers'
+import { ExampleHarness, setupRenderingTest } from 'docs-app/tests/helpers'
+import { render } from '@ember/test-helpers'
 import { a11yAudit } from 'ember-a11y-testing/test-support'
 import { RenderHarness } from '@ember-marquetry/test-support'
 import SpecMixed from 'docs-app/examples/spec-mixed'
@@ -8,12 +8,14 @@ import SpecMixed from 'docs-app/examples/spec-mixed'
 module('Example | spec-mixed', function (hooks) {
   setupRenderingTest(hooks)
 
-  test('in mixed mode, prose and patches arrive in one reply', async function (assert) {
+  test('in mixed mode, prose and patches arrive in one reply', async function () {
     await render(<template><SpecMixed /></template>)
-    await click('[data-test-play]')
-    assert.dom('[data-test-prose]').hasText('Here is the status of the build. It passed.')
-    assert.true(new RenderHarness().has('status'), 'the patch lines made a spec')
-    assert.dom('[data-test-errors]').hasText('0 bad lines')
+    const example = new ExampleHarness()
+    await example.play()
+    await example.output('prose').should.equal('Here is the status of the build. It passed.')
+    // The patch lines made a spec.
+    await new RenderHarness().read('has', 'status').should.be.true()
+    await example.output('errors').should.equal('0 bad lines')
     await a11yAudit()
   })
 })

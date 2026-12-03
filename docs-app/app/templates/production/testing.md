@@ -25,6 +25,23 @@ The other components render Joinery components, and each one gets the spec id as
 The harnesses of `@ember-joinery/test-support` thus find them by the spec id:
 `new ButtonHarness('save')`.
 
+## Should assertions
+
+The harnesses are Harnessed harnesses (`ComponentHarness` of `@harnessed-ts/core`). Import
+`@harnessed-ts/should/register` one time, in `tests/test-helper.ts`. Then each harness method
+has a `should`, and `read(key, ...args)` gives one to a getter:
+
+```ts
+const spec = new RenderHarness()
+await spec.text('title').should.equal('Orders')
+await spec.read('fallbacks').should.eql([])
+await new ConfirmHarness().should.be.absent()
+```
+
+Await each `should`. A failed `should` throws, and QUnit does not count it as an assertion. So
+a test that asserts only with `should` calls `assert.expect(0)`, or the test helper does it for
+each test, as the test helper of this guide does.
+
 ## A scripted stream
 
 `scriptedStream()` is a stream that the test controls: `push(line | object)`, `pushRaw(text)`,
@@ -39,9 +56,9 @@ stream.push({ op: 'add', path: '/root', value: 'main' })
 stream.end()
 await settled()
 
-const harness = new RenderHarness()
-assert.dom(harness.find('main')).exists()
-assert.deepEqual(harness.fallbacks, [])
+const spec = new RenderHarness()
+await spec.read('has', 'main').should.be.true()
+await spec.read('fallbacks').should.eql([])
 ```
 
 Before `end()`, use `waitUntil()` or `rerender()`: `settled()` waits for the end of the

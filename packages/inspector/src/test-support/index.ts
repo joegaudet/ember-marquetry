@@ -13,7 +13,7 @@ const text = (element: Element | null | undefined): string =>
  *
  *   const inspector = new InspectorHarness()
  *   await inspector.select('patches')
- *   assert.deepEqual(inspector.patches[0], { line: 1, op: 'add', path: '/root' })
+ *   await inspector.read('patches').should.deep.include({ line: 1, op: 'add', path: '/root' })
  */
 export class InspectorHarness extends Harness {
   constructor(options: HarnessOptions = {}) {

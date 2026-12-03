@@ -5,7 +5,7 @@ import { attributes, Harness, selector, type HarnessOptions } from '@ember-marqu
  * the field harnesses of `@ember-joinery/formwright/test-support`, for the form and its fields.
  *
  *   const address = new FieldsetHarness('address')
- *   assert.strictEqual(address.legend, 'Address')
+ *   await address.read('legend').should.equal('Address')
  */
 export class FieldsetHarness extends Harness {
   readonly id: string

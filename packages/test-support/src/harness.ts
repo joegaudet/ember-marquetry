@@ -94,9 +94,11 @@ export class Harness extends ComponentHarness {
     ...args: ReadArgs<this, K>
   ): Promise<Read<this, K>> {
     const value: unknown = this[key]
-    return (typeof value === 'function'
-      ? await (value as (...a: unknown[]) => unknown).apply(this, args)
-      : value) as Read<this, K>
+    return (
+      typeof value === 'function'
+        ? await (value as (...a: unknown[]) => unknown).apply(this, args)
+        : value
+    ) as Read<this, K>
   }
 
   protected queryAll(css: string): HTMLElement[] {
