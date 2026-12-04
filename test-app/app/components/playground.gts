@@ -261,7 +261,8 @@ export default class Playground extends Component<PlaygroundSignature> {
       case GenerationState.Streaming:
         return { text: 'Streaming', variant: 'default' as const }
       case GenerationState.Error:
-        // Joinery's destructive badge is under 4.5:1 (MARQUETRY_PLAN.md, Risks).
+        // Joinery's destructive badge is under 4.5:1
+        // (docs/prd/2026-12-01-marquetry-plan/index.html, Risks).
         return { text: 'Error', variant: 'outline' as const }
       case GenerationState.Aborted:
         return { text: 'Stopped', variant: 'outline' as const }

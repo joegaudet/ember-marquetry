@@ -1,0 +1,21 @@
+{
+  "title": "Marquetry knowledge base",
+  "owner": "Joe Gaudet",
+  "groups": [
+    {
+      "id": "plan",
+      "title": "Plan",
+      "summary": "The plan of Marquetry 1.0 and each decision behind it."
+    }
+  ],
+  "place": {
+    "prd/2026-12-01-marquetry-plan": {
+      "group": "plan"
+    }
+  },
+  "published": {},
+  "up": {
+    "title": "Ember Workbench",
+    "url": "https://ember-workbench.dev/knowledge-base/"
+  }
+}

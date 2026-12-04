@@ -1,0 +1,11 @@
+{
+  "livery": {
+    "name": "Marquetry",
+    "logo": "docs/site/logo.svg",
+    "accent": "#0f766e",
+    "accentDark": "#2dd4bf"
+  },
+  "tracker": {
+    "pagesUrl": "https://joegaudet.com/ember-marquetry"
+  }
+}
