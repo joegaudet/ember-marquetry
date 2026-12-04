@@ -18,10 +18,10 @@ In a `$template`, `${/path}` reads the state, `${$item/field}` reads the current
 
 ## Try it
 
-Type a name: `$bind` writes the state, and `$template` reads it. The list is a `repeat`: each
-checkbox reads its label with `$item` and binds to the `done` field of its item with
-`$bindItem`. A template reads the index with `${$index}`. When both tasks are done, the
-`$cond` of the badge selects the other text. The JSON below shows the state.
+Type a name: `$bind` writes the state, and `$template` reads it. The list is a `repeat`. Each
+checkbox reads its label with `$item` and binds to the `done` field of its item with `$bindItem`. A
+template reads the index with `${$index}`. When both tasks are done, the `$cond` of the badge
+selects the other text. The JSON below shows the state.
 
 <Example @name="expressions-demo" @title="Bind, template, condition and repeat" />
 

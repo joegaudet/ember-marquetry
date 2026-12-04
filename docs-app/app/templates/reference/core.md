@@ -6,7 +6,7 @@ The spec, the stream compiler, the expressions, the catalog, the prompt, the age
 pnpm add @ember-marquetry/core
 ```
 
-Generated from the type declarations of the package: each module below is an entry point of
-the package. Each module shows the path that its exports are imported from.
+The build of the guide generates this reference from the type declarations of the package. Each
+module below is an entry point of the package. Each module shows the import path of its exports.
 
 <PackageReference @package="@ember-marquetry/core" />

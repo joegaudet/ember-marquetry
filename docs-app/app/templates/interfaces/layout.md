@@ -66,8 +66,8 @@ A layout prop can have one value, or a value for each breakpoint: `base`, `sm`, 
 
 ## Try it
 
-Push **Play the free grid**: the recording `recordings/grid-areas.json` builds a page with a
-header, the progress and a note at the side. Below it, a `WizardPage` shows one step at a time.
+Push **Play the free grid**. The recording `recordings/grid-areas.json` builds a page with a header,
+the progress and a note at the side. Below it, a `WizardPage` shows one step at a time.
 
 <Example @name="layout-grid-areas" @title="The free grid and a wizard" @fullWidth={{true}} />
 

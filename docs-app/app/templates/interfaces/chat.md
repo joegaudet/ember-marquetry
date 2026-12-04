@@ -1,8 +1,8 @@
 # Chat
 
-`@ember-marquetry/chat` is a chat thread on Joinery components. It shows the reply of an agent
-while it streams: markdown text, reasoning, user interfaces that the agent builds (surfaces),
-tool calls with approvals, and MCP Apps.
+`@ember-marquetry/chat` is a chat thread on Joinery components. It shows the reply of an agent while
+the reply streams. The reply can have markdown text, reasoning and user interfaces that the agent
+builds (surfaces). It can also have tool calls with approvals, and MCP Apps.
 
 ```bash
 pnpm add @ember-marquetry/chat @ember-joinery/ember @ember-joinery/code-block
@@ -57,12 +57,13 @@ Send a second message: the agent calls `sendEmail`, and the call waits for your 
 
 ## Approvals and tool components
 
-`DefaultTool` shows the name and the status of a call. For `approval-requested`, it shows an
-approve button and a deny button. A tool component of your own gets `@part`,
-`@onApprove(reason?)`, `@onDeny(reason?)` and `@onOutput(output)`. An answer or an output starts
-the next run, but only when no other tool of the last message waits for the user. When the
-answer arrives while the reply still streams, the next run starts when the reply ends. A stop
-of the reply cancels that run.
+`DefaultTool` shows the name and the status of a call. For `approval-requested`, it shows an approve
+button and a deny button. A tool component of your own gets `@part`, `@onApprove(reason?)`,
+`@onDeny(reason?)` and `@onOutput(output)`.
+
+An answer or an output starts the next run. The run starts only when no other tool of the last
+message waits for the user. When the answer arrives while the reply still streams, the next run
+starts when the reply ends. A stop of the reply cancels that run.
 
 ## MCP Apps
 
@@ -84,15 +85,14 @@ const mcpApps: McpAppsConfig = {
 ```
 
 You need a second origin. Make the proxy page at build time with `createProxyPage` from
-`@ember-marquetry/mcp-apps/proxy-page`, and serve it on that origin. `<McpApp>` refuses a proxy
-on the origin of the app, and shows an error. This example gives it a proxy on the origin of
-this page:
+`@ember-marquetry/mcp-apps/proxy-page`. Serve it on that origin. `<McpApp>` refuses a proxy on the
+origin of the app, and shows an error. This example gives it a proxy on the origin of this page:
 
 <Example @name="chat-mcp-app-refused" @title="A proxy on the same origin is refused" />
 
-The app gets a domain that it declares in its CSP only when `approveDomain` approves it. A call
-from the app to a tool that needs the approval of the user fails: a call from the app has no
-approval step.
+The app gets a domain that it declares in its CSP only when `approveDomain` approves it. A call from
+the app to a tool that needs the approval of the user fails. A call from the app has no approval
+step.
 
 [Safety](/production/safety.md#mcp-apps-isolation) lists what the isolation proves.
 
@@ -108,7 +108,7 @@ await chat.messages[1]!.read('text').should.equal('Hello')
 ```
 
 `send` waits for the end of the run. While a stream stays open, do not wait for `send`. Use
-`waitUntil(() => chat.isStreaming)`, then `chat.stop()`.
+`waitUntil(() => chat.isStreaming)`. Then call `chat.stop()`.
 
 ## Known limits
 

@@ -12,9 +12,9 @@ pnpm add @ember-marquetry/formwright @ember-marquetry/joinery @ember-formwright/
 pnpm add -D @ember-formwright/test-support@^1.3.0
 ```
 
-Use Formwright 1.3, not 2.0. With two copies of Formwright, the bridge registers its controls in
-one copy, and the form looks for them in the other copy. Call `setupMarquetryForms()` one time,
-at boot: see [Installation](/getting-started/installation.md#forms-setupmarquetryforms).
+Use Formwright 1.3, not 2.0. With two copies of Formwright, the bridge registers its controls in one
+copy. The form looks for them in the other copy. Call `setupMarquetryForms()` one time, at boot: see
+[Installation](/getting-started/installation.md#forms-setupmarquetryforms).
 
 ## Merge the catalogs
 
@@ -43,8 +43,8 @@ export const registry = mergeRegistries(joineryRegistry, formwrightRegistry)
 
 - `Form` takes `submitLabel`, `model` (bind it with `$bind`), and optional `name`, `title`,
   `description`, `resetLabel`, `layout`, `schema`, `validator` and `disabled`.
-- `Field` takes `for` (a dot path), `label`, and optional `hint`, `placeholder`, `control`,
-  `options`, the rule props and `disabled` and `readonly`.
+- `Field` takes `for` (a dot path) and `label`. Its optional props are `hint`, `placeholder`,
+  `control`, `options`, the rule props, `disabled` and `readonly`.
 - `Fieldset` takes `legend`. It is a visual group only.
 - A `Field` that is not in a `Form` renders nothing and reports to `@onError`.
 
@@ -61,9 +61,9 @@ data again.
 
 ## Try it
 
-Push **Play the recording**: `recordings/signup-form.json` builds the form. Push **Sign up**
-with no data, and the form shows the errors. Fill in the fields and accept the terms: the submit
-writes the data to the state, then starts the `createAccount` action.
+Push **Play the recording**: `recordings/signup-form.json` builds the form. Push **Sign up** with no
+data, and the form shows the errors. Fill in the fields. Accept the terms. The submit writes the
+data to the state, then starts the `createAccount` action.
 
 <Example @name="forms-signup" @title="A recorded sign-up form" />
 

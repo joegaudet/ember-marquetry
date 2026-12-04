@@ -40,8 +40,8 @@ then sees a stream error.
 
 - `src/handler.ts`: `createUiHandler({ catalog, client })`. It has no dependency on a framework,
   so it works in Express, Fastify and plain `node:http`.
-- The system prompt is `catalog.prompt()`. It is the same text for each request, and the
-  handler marks it for prompt caching.
+- The system prompt is `catalog.prompt()`. It is the same text for each request. The handler marks
+  it for prompt caching.
 - The handler stops the model request when the browser closes the connection.
 
 ## Safety

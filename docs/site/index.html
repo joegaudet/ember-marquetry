@@ -6,7 +6,7 @@
     <title>Marquetry: generative UI for Ember</title>
     <meta
       name="description"
-      content="Generative UI for Ember: a model streams a JSON spec, a catalog limits what it can contain, and Ember renders it with Joinery components and Formwright forms while it streams."
+      content="Generative UI for Ember. A model streams a JSON spec. A catalog limits what the spec can contain. Ember renders it with Joinery components and Formwright forms while it streams."
     />
     <link rel="canonical" href="https://joegaudet.com/ember-marquetry/" />
     <meta property="og:type" content="website" />
@@ -214,8 +214,8 @@
             <div class="jn-card-header group/card-header" data-slot="card-header">
               <h3 class="jn-card-title jn-font-heading" data-slot="card-title">It streams</h3>
               <p class="jn-card-description" data-slot="card-description">
-                Each line of the answer is one RFC 6902 patch. The page changes with each line, and
-                an element that is not complete shows a skeleton.
+                Each line of the answer is one RFC 6902 patch. The page changes with each line. An
+                element that is not complete shows a skeleton.
               </p>
             </div>
           </article>
@@ -259,8 +259,8 @@
             <div class="jn-card-header group/card-header" data-slot="card-header">
               <h3 class="jn-card-title jn-font-heading" data-slot="card-title">A spec</h3>
               <p class="jn-card-description" data-slot="card-description">
-                The model writes a whole page or a panel. <code>&lt;Render&gt;</code> shows it, and
-                its controls bind to the state of the spec.
+                The model writes a whole page or a panel. <code>&lt;Render&gt;</code> shows it. Each
+                control in it binds to the state of the spec.
               </p>
             </div>
           </article>
@@ -298,8 +298,8 @@
         <p>
           A catalog lists the components and the actions that a model can use. The same catalog
           writes the system prompt, validates the spec, and renders it. The Joinery catalog has
-          every Joinery component that fits a spec, and add-ons for charts, the data table and the
-          code block.
+          every Joinery component that fits a spec. It also has add-ons for charts, the data table
+          and the code block.
         </p>
         <div class="pair">
           <div>
@@ -355,8 +355,9 @@ const system = catalog.prompt()</code></pre>
           >
         </h2>
         <p>
-          A model can lay out a page with parts, fill a named page template, or declare its own CSS
-          grid areas. The validator accepts only area names and track sizes from a fixed grammar.
+          A model can lay out a page with parts, or fill a named page template. It can also declare
+          its own CSS grid areas. The validator accepts only area names and track sizes from a fixed
+          grammar.
         </p>
         <div class="features">
           <article class="jn-card group/card" data-slot="card" data-size="default">
@@ -364,7 +365,7 @@ const system = catalog.prompt()</code></pre>
               <h3 class="jn-card-title jn-font-heading" data-slot="card-title">Parts</h3>
               <p class="jn-card-description" data-slot="card-description">
                 <code>Stack</code>, <code>Grid</code>, <code>Split</code>, <code>Tabs</code>,
-                <code>Card</code> and more, with gap, columns and breakpoint props.
+                <code>Card</code> and other parts, with gap, columns and breakpoint props.
               </p>
             </div>
           </article>
@@ -401,9 +402,10 @@ const system = catalog.prompt()</code></pre>
           >
         </h2>
         <p>
-          A <code>Form</code> element renders a Formwright form, and a <code>Field</code> element
-          renders one of its fields. The validation comes from three sources, in this order: an app
-          validator that the spec names, a JSON Schema in the spec, and the rules on each field.
+          A <code>Form</code> element renders a Formwright form. A <code>Field</code> element
+          renders one of its fields. The validation comes from three sources, in this order. The
+          first is an app validator that the spec names. Next is a JSON Schema in the spec, then the
+          rules on each field.
         </p>
         <pre><code>{"op":"add","path":"/elements/form","value":{"type":"Form","props":{
   "title":"Create an account","model":{"$bind":"/signup"},
@@ -523,8 +525,8 @@ const transport = jsonlTransport('/api/generate')
           >
         </h2>
         <p>
-          A spec cannot run a script, and the renderer never inserts HTML from it. These rules apply
-          to each spec.
+          A spec cannot run a script. The renderer never inserts HTML from it. These rules apply to
+          each spec.
         </p>
         <ul class="checklist">
           <li>The renderer shows only catalog components, with props that pass their schema.</li>
@@ -533,9 +535,9 @@ const transport = jsonlTransport('/api/generate')
           <li>A URL in a prop must pass an allow-list of schemes and hosts.</li>
           <li>An MCP App runs in a sandboxed frame on another origin, with a strict CSP.</li>
           <li>
-            The playground can call a model with your own key, or with a key from a sign-in with
-            OpenRouter, from the browser. That is for a demo only. In production, call the model
-            from your server.
+            The playground can call a model from the browser with your own key. It can also use a
+            key from a sign-in with OpenRouter. A call from the browser is for a demo only. In
+            production, call the model from your server.
           </li>
         </ul>
         <p>See <a href="guide/production/safety.md">safety</a> in the guide.</p>
@@ -732,7 +734,7 @@ pnpm add --save-dev @ember-marquetry/test-support</code></pre>
             >#</a
           >
         </h2>
-        <p>Marquetry follows the methods of its siblings, and it is built on them.</p>
+        <p>Marquetry follows the methods of its siblings, and it depends on them.</p>
         <div class="features siblings">
           <article class="jn-card group/card" data-slot="card" data-size="default">
             <div class="jn-card-header group/card-header" data-slot="card-header">

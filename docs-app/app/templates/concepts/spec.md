@@ -1,6 +1,6 @@
 # The spec
 
-A spec is the user interface as data: a flat map of elements, the id of the root, and the
+A spec is the user interface as data. It has a flat map of elements, the id of the root, and the
 state. The model writes it as a stream of patches.
 
 ## The shape
@@ -18,10 +18,10 @@ const spec: Spec = {
 }
 ```
 
-An element has a `type` from the catalog and its `props`. It can also have `children` (a list
-of element ids), `slots` (a slot name to a list of ids), `on` (an event name to actions),
-`visible` (a condition) and `repeat` (`{ each: "/path" }`). The elements are flat, so a patch
-can add one element and not change the others.
+An element has a `type` from the catalog and its `props`. It can have `children` (a list of element
+ids) and `slots` (a slot name to a list of ids). It can also have `on` (an event name to actions),
+`visible` (a condition) and `repeat` (`{ each: "/path" }`). The elements are flat, so a patch can
+add one element and not change the others.
 
 ## Patches: JSON Lines of RFC 6902
 
@@ -35,8 +35,8 @@ while the model writes.
 {"op":"add","path":"/state/done","value":64}
 ```
 
-Push **Play the recording**. The counter shows each patch, and the JSON below the render shows
-the spec after each patch. The recording is `recordings/grid-areas.json`.
+Push **Play the recording**. The counter shows each patch. The JSON below the render shows the spec
+after each patch. The recording is `recordings/grid-areas.json`.
 
 <Example @name="spec-stream" @title="A spec, patch by patch" />
 
@@ -61,8 +61,8 @@ and its `isStreaming` to `<Render>`:
 - `run(source)` reads an `AsyncIterable` or a `ReadableStream` of strings or bytes, or a
   function `(signal) => source`. A second `run` aborts the first.
 - `abort()` stops the read. `reset()` goes back to `Idle`.
-- `status`, `isStreaming`, `spec`, `text`, `errors`, `patches`, `error` and `issues` are
-  tracked.
+- `status`, `isStreaming`, `spec`, `text`, `errors`, `patches`, `error` and `issues` are tracked
+  properties.
 - The destruction of the owner aborts the run.
 
 ## Prose and patches in one reply
@@ -85,7 +85,7 @@ reply. `generation.text` has the prose.
 
 **No error boundary.** Ember has no error boundary. When a registered component throws while it
 renders, `<Render>` cannot catch the error. The checks of the catalog run before a component
-renders, so a spec that is not valid does not cause this. An error in the code of a component
+renders. So a spec that is not valid does not cause this error. An error in the code of a component
 does.
 
 </div>

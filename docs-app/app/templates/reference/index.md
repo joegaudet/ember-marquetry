@@ -1,9 +1,9 @@
 # API reference
 
-The API of each package, generated from its type declarations when the guide is built: each
-module, what it exports, and for each export its doc comment and its arguments (a component),
-its parameters (a function) or its members (a class or an interface). The other pages show the
-same things in use. Look up a type here.
+The build of the guide generates the API reference of each package from its type declarations. A
+page lists each module and what the module exports. For each export, it shows the doc comment and
+the arguments (a component) or the parameters (a function). For a class or an interface, it shows
+the members. The other pages show the same things in use. Look up a type here.
 
 | Package                                                       | What it holds                                                                                            |
 | ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |

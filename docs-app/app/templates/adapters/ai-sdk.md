@@ -1,8 +1,8 @@
 # AI SDK
 
-`@ember-marquetry/ai-sdk` reads a [Vercel AI SDK](https://ai-sdk.dev) UI message stream and
-gives Marquetry agent events: text, spec patches and tool calls. The browser does not need the
-`ai` package.
+`@ember-marquetry/ai-sdk` reads a [Vercel AI SDK](https://ai-sdk.dev) UI message stream. It gives
+Marquetry agent events: text, spec patches and tool calls. The browser does not need the `ai`
+package.
 
 ```bash
 pnpm add @ember-marquetry/ai-sdk @ember-marquetry/sse
@@ -25,7 +25,7 @@ for await (const event of aiSdkEvents(parseSse(readText(response.body!)))) {
   `writer` of `createUIMessageStream`. `data` is one RFC 6902 operation or a list. The `id` is
   the surface. Set `specPart` to use another part name.
 - **Lines in the text.** With `aiSdkEvents(parts, { mixed: true })`, the reader takes the patch
-  lines from the text of the model, and gives the other lines as text.
+  lines from the text of the model. It gives the other lines as text.
 
 ## Try it
 
@@ -52,9 +52,9 @@ The reader ignores only the parts that mark structure: `text-start`, `reasoning-
 - Each other part (for example `source-url`, `source-document`, `file`, `custom`,
   `tool-approval-response` and `reset-step`) becomes a `data` event named `unconverted`. Its
   `data` is the part.
-- A problem in one part becomes a `data` event named `stream-error`, and the run continues: an
-  item that is not JSON, a `data-spec` part with no patch, and a line of a mixed text that is not
-  a patch. `error` is only for a failed run.
+- A problem in one part becomes a `data` event named `stream-error`, and the run continues. Problems
+  of this kind are an item that is not JSON and a `data-spec` part with no patch. A line of a mixed
+  text that is not a patch is also a problem. `error` is only for a failed run.
 
 ## The next request
 

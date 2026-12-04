@@ -20,15 +20,15 @@ Marquetry spec from Claude. It is not a complete Rails app. Copy the files into 
 4. Add the route: `post "/api/ui", to: "ui#create"`.
 5. Set `ANTHROPIC_API_KEY` on the server.
 
-The request and the response are the same as in the [Node example](/tools/server-node.md):
-`POST { prompt, spec? }`, and a JSONL body with one RFC 6902 patch operation on each line.
+The request and the response are the same as in the [Node example](/tools/server-node.md). The
+request is `POST { prompt, spec? }`. The response is a JSONL body with one RFC 6902 patch operation
+on each line.
 
 ## The catalog prompt
 
-The catalog is JavaScript, because the Ember app validates each element with it. The Rails
-server needs only the prompt text. Run the script again each time the catalog changes. A
-prompt that does not agree with the catalog of the app makes the model write elements that the
-app refuses.
+The catalog is JavaScript, because the Ember app validates each element with it. The Rails server
+needs only the prompt text. Run the script again each time the catalog changes. The prompt must
+agree with the catalog of the app. If it does not, the model writes elements that the app refuses.
 
 ## Tests
 
