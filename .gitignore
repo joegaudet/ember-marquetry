@@ -12,6 +12,8 @@ docs/site/stories/
 dist-jig/
 # Copied in by `pnpm site:css`.
 docs/site/joinery/
+# The copy of the skillsaw pages (docs/prd/, docs/index.html) that pages.yml makes for the site.
+docs/site/docs/
 _site/
 testem.log
 .eslintcache

@@ -45,7 +45,7 @@ interface NodeSignature {
 /**
  * One element of the tree, and its children in a list below it. "missing" and "cycle" use the
  * outline badge: the destructive badge of Joinery is under 4.5:1 in dark mode
- * (MARQUETRY_PLAN.md, Risks).
+ * (docs/prd/2026-12-01-marquetry-plan/index.html, Risks).
  */
 const TreeNode: TOC<NodeSignature> = <template>
     <li data-test-mq-inspector-node={{@node.id}} data-depth={{@depth}}>

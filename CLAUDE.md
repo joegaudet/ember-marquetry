@@ -1,7 +1,9 @@
 # Marquetry
 
-The plan and every decision behind it: [MARQUETRY_PLAN.md](MARQUETRY_PLAN.md). Change a
-decision only with the maintainer's agreement, and record the change at the top of the plan.
+The plan and every decision behind it: the PRD page
+`docs/prd/2026-12-01-marquetry-plan/index.html` (see "Plans and decisions"). Change a decision
+only with the maintainer's agreement, and record the change in "Changes to decisions", the first
+part of the Alternatives section of the plan.
 
 ## The gate
 
@@ -34,3 +36,22 @@ Do not write a wire format from memory. The adapters follow these sources:
 - A2UI v0.9.1: https://a2ui.org/specification/v0.9-a2ui/
 - AG-UI 1.0: https://docs.ag-ui.com/spec/1.0/
 - AI SDK UI message stream: https://ai-sdk.dev/docs/ai-sdk-ui/stream-protocol
+
+## Plans and decisions
+
+The plan is a skillsaw PRD page: `docs/prd/2026-12-01-marquetry-plan/index.html`. The HTML is
+the source. `docs/index.html` is the knowledge base of the skillsaw pages, on the site at
+https://joegaudet.com/ember-marquetry/docs/index.html. Do not write a new plan or ADR in
+Markdown.
+
+- A new plan: `npx @skillsaw/cli prd new <slug> --title "<Title>" --owner "<Owner>"`. A new
+  decision: `npx @skillsaw/cli adr new <slug> --title "<Decision>" --owner "<Deciders>" --prd docs/prd/<dir>`.
+- After you edit a page: `npx @skillsaw/cli prd build <file>` (or `adr build`), then
+  `npx @skillsaw/cli tree build`. Do not edit `docs/prd/index.html`, `docs/index.html` or
+  `docs/*/_assets/`: the CLI writes them.
+- `docs/tree.json` places the pages in the knowledge base. Its `up` link goes to the Ember
+  Workbench knowledge base.
+- `pages.yml` copies the pages into `docs/site/docs/` (gitignored). To see them in the site on
+  your computer, run `mkdir -p docs/site/docs && cp -R docs/prd docs/index.html docs/site/docs/`.
+- The plan came from `MARQUETRY_PLAN.md` and keeps its text. A section that the Markdown file
+  did not have says "Not recorded in the original plan", so `prd check` reports those sections.

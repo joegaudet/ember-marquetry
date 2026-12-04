@@ -8,7 +8,7 @@ const WorkbenchFooter = <template>
 <li><a href="https://joegaudet.com/ember-marquetry/">Home</a></li>
 <li><a href="https://joegaudet.com/ember-marquetry/stories/">Stories</a></li>
 <li><a href="https://github.com/joegaudet/ember-marquetry">GitHub</a></li>
-<li><a href="https://github.com/joegaudet/ember-marquetry/blob/main/MARQUETRY_PLAN.md">Plan</a></li>
+<li><a href="https://joegaudet.com/ember-marquetry/docs/prd/2026-12-01-marquetry-plan/index.html">Plan</a></li>
 </ul>
 </div>
 <p class="wb-notice">Marquetry has its own API. The ideas and the formats come from <a href="https://github.com/vercel-labs/json-render">json-render</a> and <a href="https://a2ui.org/">A2UI</a>. The full notices are in <a href="https://github.com/joegaudet/ember-marquetry/blob/main/NOTICE">NOTICE</a>.<br>Marquetry renders <a href="https://joegaudet.com/ember-joinery/">Joinery</a> components and <a href="https://joegaudet.com/ember-formwright/">Formwright</a> forms. The spec format follows <a href="https://www.rfc-editor.org/rfc/rfc6902">RFC 6902</a> JSON Patch.</p>
