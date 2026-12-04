@@ -48,9 +48,11 @@ ember-marquetry list
 | `--dry-run`     |       | Show what would change, and write nothing                                       |
 | `--diff [path]` |       | Show the diffs: the first five changed files, or the one named                  |
 | `--view [path]` |       | Show the files of this version: the first five, or the one named                |
+| `--json`        |       | With `--dry-run`: show the result as one JSON object, for a script              |
 
-The first `add` writes `marquetry.json`: the path of the copies, and a hash of each file that it
-wrote. Later runs read it. Commit it with the copies.
+The first `add` writes `marquetry.json`: the path of the copies, the version that wrote them,
+the components that you asked for, and a hash of each file that it wrote. Later runs read it.
+Commit it with the copies.
 
 ## Update
 

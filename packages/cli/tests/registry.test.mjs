@@ -4,7 +4,7 @@ import { mkdtempSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from
 import { tmpdir } from 'node:os'
 import { dirname, join, posix, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { buildRegistry, imports, itemName } from '../lib/build-registry.mjs'
+import { buildRegistry, checkRegistry, imports, itemName, sources } from '../lib/build-registry.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../../..')
 const joineryDir = join(root, 'packages/joinery')
@@ -95,7 +95,7 @@ test('two component files with the same name are an error', () => {
   writeFileSync(join(dir, 'package.json'), JSON.stringify({ version: '1.0.0', dependencies: {} }))
   writeFileSync(join(dir, 'src/components/a/card.gts'), '')
   writeFileSync(join(dir, 'src/components/b/card.gts'), '')
-  assert.throws(() => build('1.0.0', dir), /Two components have the name "card"/)
+  assert.throws(() => build('1.0.0', dir), /Two items have the name "card"/)
 })
 
 test('the import scanner reads single and double quotes, and multi-line imports', () => {
@@ -105,4 +105,12 @@ test('the import scanner reads single and double quotes, and multi-line imports'
     ),
     ['./a.gts', '@x/y/z', './c.ts', './d.css'],
   )
+})
+
+test('the registry passes the conformance suite of @ember-workbench/copy', () => {
+  const { out, manifest } = build('1.2.0')
+  assert.equal(manifest.schema, 2)
+  assert.equal(manifest.tool, 'marquetry')
+  assert.ok(manifest.provided.includes('@ember-marquetry/test-support'))
+  assert.deepEqual(checkRegistry(out, { sources, root: join(root, 'packages/cli') }), [])
 })

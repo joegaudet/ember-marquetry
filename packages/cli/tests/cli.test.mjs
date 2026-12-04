@@ -427,3 +427,19 @@ test('an app without @ember-joinery/ember is told it needs it for the CSS', asyn
   const withEmber = app({ '@ember-joinery/ember': '^1.2.0', typescript: '^5.0.0' })
   assert.doesNotMatch((await cli(withEmber, ['add', 'badge'])).output, /@ember-joinery\/ember/)
 })
+
+test('a name of Object.prototype is an unknown component, not an item', async () => {
+  for (const name of ['toString', '__proto__', 'constructor']) {
+    const { code, output } = await cli(app(), ['add', name])
+    assert.equal(code, 1, name)
+    assert.match(output, new RegExp(`Unknown component "${name}"`), name)
+  }
+})
+
+test('an update bumps an older range of a Marquetry package, not of a Joinery package', async () => {
+  const cwd = app({ '@ember-marquetry/core': '^1.0.0', '@ember-joinery/ember': '^1.0.0' })
+  const { installs } = await cli(cwd, ['add', 'input'])
+  const specs = installs.flatMap(i => i.specs)
+  assert.ok(specs.includes('@ember-marquetry/core@^1.2.0'), specs.join(' '))
+  assert.ok(!specs.some(spec => spec.startsWith('@ember-joinery/ember@')), specs.join(' '))
+})
