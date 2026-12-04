@@ -65,6 +65,6 @@ These stop the rest of the actions of an event:
 - a refused confirm,
 - a handler that throws or rejects.
 
-The check for the handler comes before the dialog, so the user does not confirm an action that
+The check for the handler comes before the dialog. So the user does not confirm an action that
 cannot run. `@onAction` runs after each action, with `{ action, params, elementId, event,
 detail }` and `result` or `error`.

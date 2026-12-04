@@ -6,7 +6,7 @@ The host for MCP Apps: the sandbox proxy, the CSP and the JSON-RPC bridge. For e
 pnpm add @ember-marquetry/mcp-apps
 ```
 
-Generated from the type declarations of the package: each module below is an entry point of
-the package. Each module shows the path that its exports are imported from.
+The build of the guide generates this reference from the type declarations of the package. Each
+module below is an entry point of the package. Each module shows the import path of its exports.
 
 <PackageReference @package="@ember-marquetry/mcp-apps" />

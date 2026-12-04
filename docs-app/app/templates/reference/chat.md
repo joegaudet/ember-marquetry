@@ -6,7 +6,7 @@ The chat thread: markdown text, reasoning, surfaces, tool calls, approvals and M
 pnpm add @ember-marquetry/chat
 ```
 
-Generated from the type declarations of the package: each module below is an entry point of
-the package. Each module shows the path that its exports are imported from.
+The build of the guide generates this reference from the type declarations of the package. Each
+module below is an entry point of the package. Each module shows the import path of its exports.
 
 <PackageReference @package="@ember-marquetry/chat" />

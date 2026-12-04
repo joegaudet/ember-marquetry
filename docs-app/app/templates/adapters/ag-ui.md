@@ -1,6 +1,6 @@
 # AG-UI
 
-`@ember-marquetry/ag-ui` reads an [AG-UI](https://docs.ag-ui.com) 1.0 event stream and gives
+`@ember-marquetry/ag-ui` reads an [AG-UI](https://docs.ag-ui.com) 1.0 event stream. It gives
 Marquetry agent events: text, spec patches, tool calls and shared state.
 
 ```bash
@@ -55,17 +55,17 @@ The reader ignores only the events that mark structure: `TEXT_MESSAGE_START`,
 `REASONING_MESSAGE_END`, `STEP_STARTED` and `STEP_FINISHED`. It does not drop a value:
 
 - Each other event (for example `MESSAGES_SNAPSHOT`, `RAW`, `REASONING_ENCRYPTED_VALUE` and the
-  `SUBAGENT_*` events), a `TOOL_CALL_ARGS` for a call that it does not know, and an
-  `ACTIVITY_DELTA` for an activity that does not exist, becomes a `data` event named
-  `unconverted`. Its `data` is the event.
+  `SUBAGENT_*` events) becomes a `data` event named `unconverted`. The reader does the same with a
+  `TOOL_CALL_ARGS` for a call that it does not know. It also does the same with an `ACTIVITY_DELTA`
+  for an activity that does not exist. The `data` of the new event is the original event.
 - An `ACTIVITY_DELTA` of another activity type patches the content of its snapshot. The reader
   gives the new content as `data`, with the same name and id as the snapshot.
-- A problem in one event becomes a `data` event named `stream-error`, and the run continues: an
-  item that is not JSON, a `marquetry.patch` with no patch, a delta that does not apply, and the
-  arguments of a tool call that are not JSON. For the arguments, the tool part also gets
-  `output-error`.
-- As AG-UI says, a `STATE_DELTA` or an `ACTIVITY_DELTA` that is not a patch is fatal: it gives
-  an `error` event. `error` is only for a failed run.
+- A problem in one event becomes a `data` event named `stream-error`, and the run continues.
+  Problems of this kind are an item that is not JSON and a `marquetry.patch` with no patch. A delta
+  that does not apply is also a problem. The arguments of a tool call that are not JSON are a
+  problem too. For the arguments, the tool part also gets `output-error`.
+- As AG-UI says, a `STATE_DELTA` or an `ACTIVITY_DELTA` that is not a patch is fatal. It gives an
+  `error` event. `error` is only for a failed run.
 
 ## The next run
 

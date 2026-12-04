@@ -21,15 +21,15 @@ attribute. Each harness takes `{ within }` to look in one element.
 | `ChatHarness` and others  | `@ember-marquetry/chat/test-support`       | The chat, its messages, tools and MCP Apps    |
 | `InspectorHarness`        | `@ember-marquetry/inspector/test-support`  | The tabs of the inspector                     |
 
-The other components render Joinery components, and each one gets the spec id as its `@name`.
-The harnesses of `@ember-joinery/test-support` thus find them by the spec id:
+The other components render Joinery components. Each one gets the spec id as its `@name`. The
+harnesses of `@ember-joinery/test-support` thus find them by the spec id:
 `new ButtonHarness('save')`.
 
 ## Should assertions
 
 The harnesses are Harnessed harnesses (`ComponentHarness` of `@harnessed-ts/core`). Import
-`@harnessed-ts/should/register` one time, in `tests/test-helper.ts`. Then each harness method
-has a `should`, and `read(key, ...args)` gives one to a getter:
+`@harnessed-ts/should/register` one time, in `tests/test-helper.ts`. Then each harness method has a
+`should`. `read(key, ...args)` gives one to a getter:
 
 ```ts
 const spec = new RenderHarness()
@@ -38,9 +38,9 @@ await spec.read('fallbacks').should.eql([])
 await new ConfirmHarness().should.be.absent()
 ```
 
-Await each `should`. A failed `should` throws, and the test fails. QUnit does not count a
-`should` as an assertion yet, so the test helper of this guide accepts a test with no QUnit
-assertion. Harnessed will report each `should` to QUnit in a later release.
+Await each `should`. A failed `should` throws, and the test fails. QUnit does not count a `should`
+as an assertion yet. So the test helper of this guide accepts a test with no QUnit assertion.
+Harnessed will report each `should` to QUnit in a later release.
 
 ## A scripted stream
 
@@ -67,7 +67,7 @@ stream. `streamOf(lines, { chunkSize })` is a complete stream in small chunks.
 ## Try it
 
 This component renders a stream. In the guide, **Play** plays a small recording. Its test (the
-**Test** tab) gives it a scripted stream in `@source`, and sends one patch at a time: while the
+**Test** tab) gives it a scripted stream in `@source`. The test sends one patch at a time. While the
 stream is open, the child that did not arrive is a skeleton.
 
 <Example @name="testing-scripted-stream" @title="A component and its scripted test" />

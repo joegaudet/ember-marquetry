@@ -41,16 +41,16 @@ have `children: true`, `slots` and `events`. The ready catalog of Joinery compon
 
 ## Try it
 
-The spec in this example has three problems: a type that is not in the catalog, a prop of the
-wrong type, and a prop that the schema does not list. `validate` finds the issues, and `repair`
-removes the prop that it can remove.
+The spec in this example has three problems. It has a type that is not in the catalog and a prop of
+the wrong type. It also has a prop that the schema does not list. `validate` finds the issues.
+`repair` removes the prop that it can remove.
 
 <Example @name="catalog-checks" @title="validate, repair, prompt, pick and mergeCatalogs" />
 
 ## A smaller prompt
 
-The full Joinery catalog makes a long prompt. Send only the components that a request needs,
-and use the same catalog, or a larger one, in `<Render>`:
+The full Joinery catalog makes a long prompt. Send only the components that a request needs. Use the
+same catalog, or a larger one, in `<Render>`:
 
 ```ts
 const dashboard = catalog.pick(['DashboardPage', 'Card', 'Table', 'Badge', 'Stack'])
@@ -75,9 +75,9 @@ export const catalog = createJoineryCatalog({
 
 ## The registry
 
-`defineRegistry(catalog, components)` from `@ember-marquetry/ember` maps each component name of
-the catalog to a Glimmer component. A name that is not there, a name that is not in the
-catalog, and a component with other props are type errors. `mergeRegistries(a, b)` merges
+`defineRegistry(catalog, components)` from `@ember-marquetry/ember` maps each component name of the
+catalog to a Glimmer component. A name that is not there and a name that is not in the catalog are
+type errors. A component with other props is also a type error. `mergeRegistries(a, b)` merges
 registries.
 
 A registered component gets `@props`, `@id`, `@element`, `@emit`, `@update`, `@bindings`,

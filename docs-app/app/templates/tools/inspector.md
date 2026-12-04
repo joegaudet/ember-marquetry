@@ -18,8 +18,8 @@ pnpm add -D @ember-marquetry/inspector
 ## Try it
 
 Give the inspector the same spec as `<Render>`. A `Generation` has the patches and the stream
-errors. Keep the state from `@onStateChange` and the errors from `@onError`, and give them to
-the inspector too.
+errors. Keep the state from `@onStateChange` and the errors from `@onError`. Give them to the
+inspector too.
 
 <Example @name="inspector-panel" @title="The inspector beside a render" @fullWidth={{true}} />
 
@@ -36,13 +36,13 @@ the inspector too.
 | `@errors`       | The errors from `@onError`.                                                      |
 | `@label`        | The accessible name of the panel. Default: "Marquetry inspector".                |
 
-`specTree(spec)` gives the tree of a spec, and `problems({ … })` gives the list of problems.
-Use them in a test or in a log.
+`specTree(spec)` gives the tree of a spec. `problems({ … })` gives the list of problems. Use them in
+a test or in a log.
 
 ## Test support
 
-`InspectorHarness` of `@ember-marquetry/inspector/test-support` reads the panel. A tab shows its
-content only when it is selected, so select the tab before you read its values.
+`InspectorHarness` of `@ember-marquetry/inspector/test-support` reads the panel. Only the selected
+tab shows its content. So select the tab before you read its values.
 
 ```ts
 const inspector = new InspectorHarness()

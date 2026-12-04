@@ -1,15 +1,15 @@
 # Copy CLI
 
-The `ember-marquetry` CLI copies the source of a Joinery component of Marquetry into your app,
-as the `add` command of shadcn does. You can then change the copy.
+The `ember-marquetry` CLI copies the source of a Joinery component of Marquetry into your app. The
+`add` command of shadcn does the same. You can then change the copy.
 
 ```bash
 npx ember-marquetry add input
 ```
 
-That writes the source of the Input component into `app/marquetry/`, with the files that it
-imports and the components that it uses. It also installs the npm packages that the copies
-import. The copies are TypeScript (`.gts`): your app needs TypeScript and
+This command writes the source of the Input component into `app/marquetry/`. It adds the files that
+the component imports and the components that it uses. It also installs the npm packages that the
+copies import. The copies are TypeScript (`.gts`): your app needs TypeScript and
 `@babel/plugin-transform-typescript`.
 
 ## Use a copy
@@ -24,8 +24,8 @@ import { Input } from './marquetry/components/inputs/input'
 export const myRegistry = mergeRegistries(registry, { Input })
 ```
 
-When you change the schema in the copied catalog group, build your catalog from it too, so the
-model and the renderer agree.
+When you change the schema in the copied catalog group, build your catalog from that group too. Then
+the model and the renderer agree.
 
 ## Commands
 
@@ -51,8 +51,8 @@ wrote. Commit it with the copies.
 
 ## Update
 
-Run `add` again with the version that you want. A copy that you did not change updates. A copy
-that you changed is never overwritten without a question:
+Run `add` again with the version that you want. A copy that you did not change updates. The CLI
+never overwrites a copy that you changed without a question:
 
 ```bash
 npx ember-marquetry@latest add input --dry-run          # which files would change

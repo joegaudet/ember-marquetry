@@ -1,9 +1,9 @@
 # Markdown
 
-`@ember-marquetry/markdown` is a markdown parser for streamed model text. It gives a tree of
-blocks with no HTML, and it parses again only the last block while the text streams. The
-`<Markdown>` component of `@ember-marquetry/chat` renders the tree with Ember components:
-Joinery `Table` for tables, and Joinery `CodeBlock` for code.
+`@ember-marquetry/markdown` is a markdown parser for streamed model text. It gives a tree of blocks
+with no HTML. While the text streams, it parses again only the last block. The `<Markdown>`
+component of `@ember-marquetry/chat` renders the tree with Ember components. It uses Joinery `Table`
+for tables, and Joinery `CodeBlock` for code.
 
 ```bash
 pnpm add @ember-marquetry/markdown
@@ -45,7 +45,7 @@ stays text.
   `isSafeUrl`, accepts `http:`, `https:`, `mailto:`, `tel:` and relative URLs.
 - Give `<Markdown @isSafeUrl>` the check of your catalog to permit only some hosts.
 - An image must also pass `@isSafeImageUrl`. The default accepts only a relative URL, because the
-  browser loads an image with no click, and the URL can send data to its host. The image has
+  browser loads an image with no click. The URL of an image can send data to its host. The image has
   `referrerpolicy="no-referrer"`.
 - A block of more than 20,000 characters is plain text. The parser reads each block in one pass,
   so a long reply cannot freeze the tab.

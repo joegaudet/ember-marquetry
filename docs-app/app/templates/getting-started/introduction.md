@@ -1,7 +1,7 @@
 # Introduction
 
-Marquetry is generative UI for Ember. A model writes a user interface from Joinery components
-and Formwright forms, and your app shows it while the model writes.
+Marquetry is generative UI for Ember. A model writes a user interface from Joinery components and
+Formwright forms. Your app shows the interface while the model writes.
 
 ## How it works
 
@@ -10,25 +10,24 @@ and Formwright forms, and your app shows it while the model writes.
 2. **The model** gets the prompt of the catalog. It writes JSON Lines, and each line is one
    [RFC 6902](https://www.rfc-editor.org/rfc/rfc6902) patch operation on a spec.
 3. **The renderer**, `<Render>`, applies each patch while the stream is open. It validates each
-   element against the catalog, and it shows the element with the Glimmer component of the
-   registry.
+   element against the catalog. It shows the element with the Glimmer component of the registry.
 
-The model never sends code or HTML. A spec is data: a flat map of elements, the id of the root,
-and the state. An element can only be a component of the catalog, and an event can only start
-an action of the catalog.
+The model never sends code or HTML. A spec is data: a flat map of elements, the id of the root, and
+the state. An element can only be a component of the catalog. An event can only start an action of
+the catalog.
 
 ## A first render
 
-This example plays a recorded model stream. Push **Play the recording**: the card, the fields
-and the button arrive one patch at a time. Fill in the form and accept the terms. The button
-starts the `createAccount` action of the app.
+This example plays a recorded model stream. Push **Play the recording**: the card, the fields and
+the button arrive one patch at a time. Fill in the form. Accept the terms. The button starts the
+`createAccount` action of the app.
 
 <Example @name="getting-started-first-render" @title="A form from a recorded stream" />
 
-The recording is `recordings/signup.json` in the repository. Each chunk of text has its time
-from the start of the request. `replayChunks` from `@ember-marquetry/core` plays the chunks
-again, and `Generation` from `@ember-marquetry/ember` compiles them into a spec. No example in
-this guide calls a model or the network.
+The recording is `recordings/signup.json` in the repository. Each chunk of text has its time from
+the start of the request. `replayChunks` from `@ember-marquetry/core` plays the chunks again.
+`Generation` from `@ember-marquetry/ember` compiles them into a spec. No example in this guide calls
+a model or the network.
 
 ## The packages
 

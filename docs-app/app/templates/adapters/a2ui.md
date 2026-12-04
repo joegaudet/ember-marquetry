@@ -1,7 +1,7 @@
 # A2UI
 
-`@ember-marquetry/a2ui` converts [A2UI](https://a2ui.org) v0.9 server messages to Marquetry
-spec patches, so an Ember app can render the interface of an A2UI agent.
+`@ember-marquetry/a2ui` converts [A2UI](https://a2ui.org) v0.9 server messages to Marquetry spec
+patches. With these patches, an Ember app can render the interface of an A2UI agent.
 
 ```bash
 pnpm add @ember-marquetry/a2ui
@@ -68,8 +68,8 @@ The converter reports each of these in `issues`, and never drops a value silentl
 - A template with a relative path (a repeat inside a repeat).
 - Function actions other than `openUrl`.
 - `theme` and `sendDataModel` on `createSurface`.
-- A child id that is not a string, and a tab that is not an object or has no `child`.
+- A child id that is not a string. A tab that is not an object or has no `child`.
 
-What the A2UI catalog does not accept is a validation error from `catalog.validate(spec)`: for
-example `validationRegexp` of `TextField`, an `Icon` from an `svgPath`, and a media URL that
-the URL rules do not permit.
+`catalog.validate(spec)` gives a validation error for each value that the A2UI catalog does not
+accept. Examples are `validationRegexp` of `TextField`, an `Icon` from an `svgPath`, and a media URL
+that the URL rules refuse.
