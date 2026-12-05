@@ -1,5 +1,13 @@
 # @ember-marquetry/a2ui
 
+## 2.0.0
+
+### Patch Changes
+
+- 8c811bd: Publish through OIDC trusted publishing only, with the Ember Workbench release kit. Each version from this release on has npm provenance.
+- Updated dependencies [8c811bd]
+  - @ember-marquetry/core@2.0.0
+
 ## 1.0.0
 
 ### Major Changes
