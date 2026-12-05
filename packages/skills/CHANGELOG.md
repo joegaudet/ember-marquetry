@@ -1,5 +1,16 @@
 # @ember-marquetry/skills
 
+## 2.0.0
+
+### Patch Changes
+
+- 7e5ccde: The harnesses of these packages extend the Harnessed `Harness` of
+  `@ember-marquetry/test-support`, so each one has `read()` and a `should` on each method. The
+  chat test support has a new `MarkdownHarness`: `headings()`, `bold()`, `tables()`,
+  `scripts()`, `links()` and `text()`. The READMEs, the guide and the skill show tests with
+  `should` assertions.
+- 8c811bd: Publish through OIDC trusted publishing only, with the Ember Workbench release kit. Each version from this release on has npm provenance.
+
 ## 1.0.0
 
 ### Major Changes

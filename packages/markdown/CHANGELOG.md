@@ -1,5 +1,11 @@
 # @ember-marquetry/markdown
 
+## 2.0.0
+
+### Patch Changes
+
+- 8c811bd: Publish through OIDC trusted publishing only, with the Ember Workbench release kit. Each version from this release on has npm provenance.
+
 ## 1.0.0
 
 ### Major Changes
