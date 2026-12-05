@@ -16,12 +16,19 @@ minimumReleaseAgeExclude:
   - '@ember-joinery/ember@1.0.1'
   - '@ember-joinery/formwright@1.0.1'
   - '@ember-joinery/primitives@1.0.1'
+  - '@switchyard-ts/core@0.8.0'
+  - '@switchyard-ts/ember@0.8.0'
 
 # The Ember 6.12 run inserts `ember-source: ~6.12.0` directly under `overrides:`, so the
 # packages and the test app agree on one ember-source. Keep `overrides:` a top-level key with
 # nothing on its line.
 overrides:
   '@glint/template': ^1.9.0
+  # Jig 0.2.0 asks for Harnessed ^0.10.0. These give it Harnessed 0.11, so the stories and the
+  # harnesses share one copy of the harness types. Remove them when Jig accepts Harnessed 0.11.
+  '@jig-ts/harnessed>@harnessed-ts/core': ^0.11.0
+  '@jig-ts/harnessed>@harnessed-ts/dom': ^0.11.0
+  '@jig-ts/harnessed>@harnessed-ts/mock': ^0.11.0
 
 # ember-repl (a Kolay dependency, used by docs-app) is a v2 addon with no addon-main file,
 # which the classic-compat build requires. The patch adds the standard shim.
