@@ -19,6 +19,7 @@ import { extname, join, normalize } from 'node:path'
 import { after, before, describe, it } from 'node:test'
 import { chromium } from 'playwright'
 import { SITE_CSS_DIR, SITE_CSS_FILES, copySiteCss, joineryCssDir } from './site-css.mjs'
+import { highlightPage } from './site-highlight.mjs'
 
 const root = new URL('..', import.meta.url).pathname
 const site = join(root, 'docs', 'site')
@@ -29,8 +30,24 @@ const section = id => sections.find(([, name]) => name === id)?.[2] ?? ''
 /** The values of an attribute in some markup, without code blocks, whose text can look like one. */
 const attributes = (text, name) =>
   [
-    ...text.replace(/<pre>[\s\S]*?<\/pre>/g, '').matchAll(new RegExp(`\\s${name}="([^"]*)"`, 'g')),
+    ...text
+      .replace(/<pre(?:\s+data-lang="[\w-]+")?\s*>[\s\S]*?<\/pre>/g, '')
+      .matchAll(new RegExp(`\\s${name}="([^"]*)"`, 'g')),
   ].map(match => match[1])
+/** The text of an HTML fragment: no tags, and the entities that the page uses decoded. */
+const textOf = fragment =>
+  fragment
+    .replace(/<[^>]+>/g, '')
+    .replace(/&#x3C;|&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&#x27;|&#39;/g, "'")
+    .replace(/&quot;/g, '"')
+    .replace(/&#x26;|&amp;/g, '&')
+/** The code blocks of the page: each `<pre>` with its attributes and the body of its `<code>`. */
+const codeBlocks = () =>
+  [...html.matchAll(/<pre(\s[^>]*)?><code[^>]*>([\s\S]*?)<\/code><\/pre>/g)].map(
+    ([, attrs = '', body]) => ({ attrs, body }),
+  )
 
 /** Each file under a folder, as paths relative to it. */
 function filesIn(dir, prefix = '') {
@@ -182,6 +199,37 @@ describe('docs/site links and files', () => {
     assert.ok(classes.size > 0)
     for (const name of classes)
       assert.ok(css.includes(`.${name}`), `${name} is not in Joinery's CSS`)
+  })
+})
+
+describe('docs/site code blocks', () => {
+  it('highlights each code block with Shiki in the page, so the page loads no highlighter', () => {
+    // The stream of the hero is a picture that site.js types: it is not a code block.
+    const blocks = codeBlocks().filter(({ attrs }) => !attrs.includes('aria-hidden="true"'))
+    assert.equal(blocks.length, 6)
+    for (const { attrs, body } of blocks) {
+      assert.match(attrs, /^\s+data-lang="[\w-]+"\s*$/, 'each code block names its language')
+      assert.match(body, /<span style="color:#[0-9a-fA-F]{6}[;"]/, textOf(body).slice(0, 40))
+    }
+  })
+
+  it('is the page that `pnpm site:highlight` writes, so a changed block is highlighted again', async () => {
+    assert.equal(await highlightPage(html), html)
+  })
+
+  it('highlights a block from its text, and gives the same block when it runs again', async () => {
+    const plain = '<pre data-lang="bash"><code>pnpm add a &amp;&amp; echo &lt;b&gt;</code></pre>'
+    const once = await highlightPage(plain)
+    assert.match(once, /^<pre data-lang="bash"><code><span class="line"><span style="color:#/)
+    assert.equal(textOf(once), 'pnpm add a && echo <b>')
+    assert.equal(await highlightPage(once), once)
+    // Prettier can put the attribute of a long first line on a line of its own.
+    const wrapped = once.replace('<pre data-lang="bash">', '<pre\n  data-lang="bash"\n>')
+    assert.equal(await highlightPage(wrapped), wrapped)
+    assert.equal(
+      await highlightPage('<pre><code>plain</code></pre>'),
+      '<pre><code>plain</code></pre>',
+    )
   })
 })
 

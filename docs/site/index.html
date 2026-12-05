@@ -304,35 +304,39 @@
         <div class="pair">
           <div>
             <p class="label-above">Add your own action to the Joinery catalog</p>
-            <pre><code>import { z } from 'zod'
-import { defineCatalog, mergeCatalogs } from '@ember-marquetry/core'
-import { catalog as joinery } from '@ember-marquetry/joinery'
-
-export const catalog = mergeCatalogs(
-  joinery,
-  defineCatalog({
-    components: {},
-    actions: {
-      refresh: {
-        description: 'Loads the orders of a region again.',
-        params: z.strictObject({ region: z.string() }),
-      },
-    },
-  }),
-)
-
-// On the server: the system prompt for the model.
-const system = catalog.prompt()</code></pre>
+            <pre
+              data-lang="typescript"
+            ><code><span class="line"><span style="color:#FF9492">import</span><span style="color:#F0F3F6"> { z } </span><span style="color:#FF9492">from</span><span style="color:#ADDCFF"> 'zod'</span></span>
+<span class="line"><span style="color:#FF9492">import</span><span style="color:#F0F3F6"> { defineCatalog, mergeCatalogs } </span><span style="color:#FF9492">from</span><span style="color:#ADDCFF"> '@ember-marquetry/core'</span></span>
+<span class="line"><span style="color:#FF9492">import</span><span style="color:#F0F3F6"> { catalog </span><span style="color:#FF9492">as</span><span style="color:#F0F3F6"> joinery } </span><span style="color:#FF9492">from</span><span style="color:#ADDCFF"> '@ember-marquetry/joinery'</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF9492">export</span><span style="color:#FF9492"> const</span><span style="color:#91CBFF"> catalog</span><span style="color:#FF9492"> =</span><span style="color:#DBB7FF"> mergeCatalogs</span><span style="color:#F0F3F6">(</span></span>
+<span class="line"><span style="color:#F0F3F6">  joinery,</span></span>
+<span class="line"><span style="color:#DBB7FF">  defineCatalog</span><span style="color:#F0F3F6">({</span></span>
+<span class="line"><span style="color:#F0F3F6">    components: {},</span></span>
+<span class="line"><span style="color:#F0F3F6">    actions: {</span></span>
+<span class="line"><span style="color:#F0F3F6">      refresh: {</span></span>
+<span class="line"><span style="color:#F0F3F6">        description: </span><span style="color:#ADDCFF">'Loads the orders of a region again.'</span><span style="color:#F0F3F6">,</span></span>
+<span class="line"><span style="color:#F0F3F6">        params: z.</span><span style="color:#DBB7FF">strictObject</span><span style="color:#F0F3F6">({ region: z.</span><span style="color:#DBB7FF">string</span><span style="color:#F0F3F6">() }),</span></span>
+<span class="line"><span style="color:#F0F3F6">      },</span></span>
+<span class="line"><span style="color:#F0F3F6">    },</span></span>
+<span class="line"><span style="color:#F0F3F6">  }),</span></span>
+<span class="line"><span style="color:#F0F3F6">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#BDC4CC">// On the server: the system prompt for the model.</span></span>
+<span class="line"><span style="color:#FF9492">const</span><span style="color:#91CBFF"> system</span><span style="color:#FF9492"> =</span><span style="color:#F0F3F6"> catalog.</span><span style="color:#DBB7FF">prompt</span><span style="color:#F0F3F6">()</span></span></code></pre>
           </div>
           <div>
             <p class="label-above">What the model streams</p>
-            <pre><code>{"op":"add","path":"/root","value":"page"}
-{"op":"add","path":"/state/region","value":"west"}
-{"op":"add","path":"/elements/page","value":{
-  "type":"Card","props":{"title":"Orders"},"children":["region"]}}
-{"op":"add","path":"/elements/region","value":{
-  "type":"Select","props":{"label":"Region",
-  "value":{"$bind":"/region"},"options":[…]}}}</code></pre>
+            <pre
+              data-lang="json"
+            ><code><span class="line"><span style="color:#F0F3F6">{</span><span style="color:#72F088">"op"</span><span style="color:#F0F3F6">:</span><span style="color:#ADDCFF">"add"</span><span style="color:#F0F3F6">,</span><span style="color:#72F088">"path"</span><span style="color:#F0F3F6">:</span><span style="color:#ADDCFF">"/root"</span><span style="color:#F0F3F6">,</span><span style="color:#72F088">"value"</span><span style="color:#F0F3F6">:</span><span style="color:#ADDCFF">"page"</span><span style="color:#F0F3F6">}</span></span>
+<span class="line"><span style="color:#F0F3F6">{</span><span style="color:#72F088">"op"</span><span style="color:#F0F3F6">:</span><span style="color:#ADDCFF">"add"</span><span style="color:#F0F3F6">,</span><span style="color:#72F088">"path"</span><span style="color:#F0F3F6">:</span><span style="color:#ADDCFF">"/state/region"</span><span style="color:#F0F3F6">,</span><span style="color:#72F088">"value"</span><span style="color:#F0F3F6">:</span><span style="color:#ADDCFF">"west"</span><span style="color:#F0F3F6">}</span></span>
+<span class="line"><span style="color:#F0F3F6">{</span><span style="color:#72F088">"op"</span><span style="color:#F0F3F6">:</span><span style="color:#ADDCFF">"add"</span><span style="color:#F0F3F6">,</span><span style="color:#72F088">"path"</span><span style="color:#F0F3F6">:</span><span style="color:#ADDCFF">"/elements/page"</span><span style="color:#F0F3F6">,</span><span style="color:#72F088">"value"</span><span style="color:#F0F3F6">:{</span></span>
+<span class="line"><span style="color:#72F088">  "type"</span><span style="color:#F0F3F6">:</span><span style="color:#ADDCFF">"Card"</span><span style="color:#F0F3F6">,</span><span style="color:#72F088">"props"</span><span style="color:#F0F3F6">:{</span><span style="color:#72F088">"title"</span><span style="color:#F0F3F6">:</span><span style="color:#ADDCFF">"Orders"</span><span style="color:#F0F3F6">},</span><span style="color:#72F088">"children"</span><span style="color:#F0F3F6">:[</span><span style="color:#ADDCFF">"region"</span><span style="color:#F0F3F6">]}}</span></span>
+<span class="line"><span style="color:#F0F3F6">{</span><span style="color:#72F088">"op"</span><span style="color:#F0F3F6">:</span><span style="color:#ADDCFF">"add"</span><span style="color:#F0F3F6">,</span><span style="color:#72F088">"path"</span><span style="color:#F0F3F6">:</span><span style="color:#ADDCFF">"/elements/region"</span><span style="color:#F0F3F6">,</span><span style="color:#72F088">"value"</span><span style="color:#F0F3F6">:{</span></span>
+<span class="line"><span style="color:#72F088">  "type"</span><span style="color:#F0F3F6">:</span><span style="color:#ADDCFF">"Select"</span><span style="color:#F0F3F6">,</span><span style="color:#72F088">"props"</span><span style="color:#F0F3F6">:{</span><span style="color:#72F088">"label"</span><span style="color:#F0F3F6">:</span><span style="color:#ADDCFF">"Region"</span><span style="color:#F0F3F6">,</span></span>
+<span class="line"><span style="color:#72F088">  "value"</span><span style="color:#F0F3F6">:{</span><span style="color:#72F088">"$bind"</span><span style="color:#F0F3F6">:</span><span style="color:#ADDCFF">"/region"</span><span style="color:#F0F3F6">},</span><span style="color:#72F088">"options"</span><span style="color:#F0F3F6">:[</span><span style="color:#FFB1AF;font-style:italic">…</span><span style="color:#F0F3F6">]}}}</span></span></code></pre>
           </div>
         </div>
         <p>
@@ -407,14 +411,16 @@ const system = catalog.prompt()</code></pre>
           first is an app validator that the spec names. Next is a JSON Schema in the spec, then the
           rules on each field.
         </p>
-        <pre><code>{"op":"add","path":"/elements/form","value":{"type":"Form","props":{
-  "title":"Create an account","model":{"$bind":"/signup"},
-  "schema":{"type":"object","required":["terms"],
-    "properties":{"age":{"type":"integer","minimum":18},"terms":{"const":true}}}},
-  "children":["email","age","terms"],
-  "on":{"submit":{"action":"createAccount","params":{"email":{"$state":"/signup/email"}}}}}}
-{"op":"add","path":"/elements/email","value":{"type":"Field","props":{
-  "for":"email","label":"Email","required":true,"format":"email"}}}</code></pre>
+        <pre
+          data-lang="json"
+        ><code><span class="line"><span style="color:#F0F3F6">{</span><span style="color:#72F088">"op"</span><span style="color:#F0F3F6">:</span><span style="color:#ADDCFF">"add"</span><span style="color:#F0F3F6">,</span><span style="color:#72F088">"path"</span><span style="color:#F0F3F6">:</span><span style="color:#ADDCFF">"/elements/form"</span><span style="color:#F0F3F6">,</span><span style="color:#72F088">"value"</span><span style="color:#F0F3F6">:{</span><span style="color:#72F088">"type"</span><span style="color:#F0F3F6">:</span><span style="color:#ADDCFF">"Form"</span><span style="color:#F0F3F6">,</span><span style="color:#72F088">"props"</span><span style="color:#F0F3F6">:{</span></span>
+<span class="line"><span style="color:#72F088">  "title"</span><span style="color:#F0F3F6">:</span><span style="color:#ADDCFF">"Create an account"</span><span style="color:#F0F3F6">,</span><span style="color:#72F088">"model"</span><span style="color:#F0F3F6">:{</span><span style="color:#72F088">"$bind"</span><span style="color:#F0F3F6">:</span><span style="color:#ADDCFF">"/signup"</span><span style="color:#F0F3F6">},</span></span>
+<span class="line"><span style="color:#72F088">  "schema"</span><span style="color:#F0F3F6">:{</span><span style="color:#72F088">"type"</span><span style="color:#F0F3F6">:</span><span style="color:#ADDCFF">"object"</span><span style="color:#F0F3F6">,</span><span style="color:#72F088">"required"</span><span style="color:#F0F3F6">:[</span><span style="color:#ADDCFF">"terms"</span><span style="color:#F0F3F6">],</span></span>
+<span class="line"><span style="color:#72F088">    "properties"</span><span style="color:#F0F3F6">:{</span><span style="color:#72F088">"age"</span><span style="color:#F0F3F6">:{</span><span style="color:#72F088">"type"</span><span style="color:#F0F3F6">:</span><span style="color:#ADDCFF">"integer"</span><span style="color:#F0F3F6">,</span><span style="color:#72F088">"minimum"</span><span style="color:#F0F3F6">:</span><span style="color:#91CBFF">18</span><span style="color:#F0F3F6">},</span><span style="color:#72F088">"terms"</span><span style="color:#F0F3F6">:{</span><span style="color:#72F088">"const"</span><span style="color:#F0F3F6">:</span><span style="color:#91CBFF">true</span><span style="color:#F0F3F6">}}}},</span></span>
+<span class="line"><span style="color:#72F088">  "children"</span><span style="color:#F0F3F6">:[</span><span style="color:#ADDCFF">"email"</span><span style="color:#F0F3F6">,</span><span style="color:#ADDCFF">"age"</span><span style="color:#F0F3F6">,</span><span style="color:#ADDCFF">"terms"</span><span style="color:#F0F3F6">],</span></span>
+<span class="line"><span style="color:#72F088">  "on"</span><span style="color:#F0F3F6">:{</span><span style="color:#72F088">"submit"</span><span style="color:#F0F3F6">:{</span><span style="color:#72F088">"action"</span><span style="color:#F0F3F6">:</span><span style="color:#ADDCFF">"createAccount"</span><span style="color:#F0F3F6">,</span><span style="color:#72F088">"params"</span><span style="color:#F0F3F6">:{</span><span style="color:#72F088">"email"</span><span style="color:#F0F3F6">:{</span><span style="color:#72F088">"$state"</span><span style="color:#F0F3F6">:</span><span style="color:#ADDCFF">"/signup/email"</span><span style="color:#F0F3F6">}}}}}}</span></span>
+<span class="line"><span style="color:#F0F3F6">{</span><span style="color:#72F088">"op"</span><span style="color:#F0F3F6">:</span><span style="color:#ADDCFF">"add"</span><span style="color:#F0F3F6">,</span><span style="color:#72F088">"path"</span><span style="color:#F0F3F6">:</span><span style="color:#ADDCFF">"/elements/email"</span><span style="color:#F0F3F6">,</span><span style="color:#72F088">"value"</span><span style="color:#F0F3F6">:{</span><span style="color:#72F088">"type"</span><span style="color:#F0F3F6">:</span><span style="color:#ADDCFF">"Field"</span><span style="color:#F0F3F6">,</span><span style="color:#72F088">"props"</span><span style="color:#F0F3F6">:{</span></span>
+<span class="line"><span style="color:#72F088">  "for"</span><span style="color:#F0F3F6">:</span><span style="color:#ADDCFF">"email"</span><span style="color:#F0F3F6">,</span><span style="color:#72F088">"label"</span><span style="color:#F0F3F6">:</span><span style="color:#ADDCFF">"Email"</span><span style="color:#F0F3F6">,</span><span style="color:#72F088">"required"</span><span style="color:#F0F3F6">:</span><span style="color:#91CBFF">true</span><span style="color:#F0F3F6">,</span><span style="color:#72F088">"format"</span><span style="color:#F0F3F6">:</span><span style="color:#ADDCFF">"email"</span><span style="color:#F0F3F6">}}}</span></span></code></pre>
         <p>
           Submit is a catalog action. The model gets a value only when the action sends it. See
           <a href="guide/interfaces/forms.md">forms</a> in the guide.
@@ -436,15 +442,17 @@ const system = catalog.prompt()</code></pre>
           message is streamed markdown, a spec, a tool call or an MCP App. The markdown renderer
           makes Joinery components from the text, and never inserts HTML.
         </p>
-        <pre><code>import { Chat } from '@ember-marquetry/chat'
-import { catalog, registry } from '@ember-marquetry/joinery'
-import { jsonlTransport } from '@ember-marquetry/sse'
-
-const transport = jsonlTransport('/api/generate')
-
-&lt;template&gt;
-  &lt;Chat @transport={{transport}} @catalog={{catalog}} @registry={{registry}} /&gt;
-&lt;/template&gt;</code></pre>
+        <pre
+          data-lang="glimmer-ts"
+        ><code><span class="line"><span style="color:#FF9492">import</span><span style="color:#F0F3F6"> { Chat } </span><span style="color:#FF9492">from</span><span style="color:#ADDCFF"> '@ember-marquetry/chat'</span></span>
+<span class="line"><span style="color:#FF9492">import</span><span style="color:#F0F3F6"> { catalog, registry } </span><span style="color:#FF9492">from</span><span style="color:#ADDCFF"> '@ember-marquetry/joinery'</span></span>
+<span class="line"><span style="color:#FF9492">import</span><span style="color:#F0F3F6"> { jsonlTransport } </span><span style="color:#FF9492">from</span><span style="color:#ADDCFF"> '@ember-marquetry/sse'</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF9492">const</span><span style="color:#91CBFF"> transport</span><span style="color:#FF9492"> =</span><span style="color:#DBB7FF"> jsonlTransport</span><span style="color:#F0F3F6">(</span><span style="color:#ADDCFF">'/api/generate'</span><span style="color:#F0F3F6">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F0F3F6">&#x3C;</span><span style="color:#72F088">template</span><span style="color:#F0F3F6">></span></span>
+<span class="line"><span style="color:#F0F3F6">  &#x3C;</span><span style="color:#FFB757">Chat</span><span style="color:#F0F3F6;font-style:italic"> @</span><span style="color:#91CBFF">transport</span><span style="color:#F0F3F6">=</span><span style="color:#FF9492">{{</span><span style="color:#91CBFF">transport</span><span style="color:#FF9492">}}</span><span style="color:#F0F3F6;font-style:italic"> @</span><span style="color:#91CBFF">catalog</span><span style="color:#F0F3F6">=</span><span style="color:#FF9492">{{</span><span style="color:#91CBFF">catalog</span><span style="color:#FF9492">}}</span><span style="color:#F0F3F6;font-style:italic"> @</span><span style="color:#91CBFF">registry</span><span style="color:#F0F3F6">=</span><span style="color:#FF9492">{{</span><span style="color:#91CBFF">registry</span><span style="color:#FF9492">}}</span><span style="color:#F0F3F6"> /></span></span>
+<span class="line"><span style="color:#F0F3F6">&#x3C;/</span><span style="color:#72F088">template</span><span style="color:#F0F3F6">></span></span></code></pre>
         <p>
           See <a href="guide/interfaces/chat.md">chat</a> and
           <a href="guide/interfaces/markdown.md">markdown</a> in the guide.
@@ -558,18 +566,20 @@ const transport = jsonlTransport('/api/generate')
           <code>RenderHarness</code> finds each element of the spec, and the Joinery harnesses read
           the components.
         </p>
-        <pre><code>import { RenderHarness, scriptedStream } from '@ember-marquetry/test-support'
-
-const generation = new Generation({ owner: this.owner, catalog })
-const stream = scriptedStream()
-generation.run(stream)
-stream.push({ op: 'add', path: '/root', value: 'title' })
-stream.push({ op: 'add', path: '/elements/title',
-  value: { type: 'Heading', props: { text: 'Orders', level: 1 } } })
-await settled()
-
-await new RenderHarness().text('title').should.equal('Orders')
-await a11yAudit()</code></pre>
+        <pre
+          data-lang="typescript"
+        ><code><span class="line"><span style="color:#FF9492">import</span><span style="color:#F0F3F6"> { RenderHarness, scriptedStream } </span><span style="color:#FF9492">from</span><span style="color:#ADDCFF"> '@ember-marquetry/test-support'</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF9492">const</span><span style="color:#91CBFF"> generation</span><span style="color:#FF9492"> =</span><span style="color:#FF9492"> new</span><span style="color:#DBB7FF"> Generation</span><span style="color:#F0F3F6">({ owner: </span><span style="color:#91CBFF">this</span><span style="color:#F0F3F6">.owner, catalog })</span></span>
+<span class="line"><span style="color:#FF9492">const</span><span style="color:#91CBFF"> stream</span><span style="color:#FF9492"> =</span><span style="color:#DBB7FF"> scriptedStream</span><span style="color:#F0F3F6">()</span></span>
+<span class="line"><span style="color:#F0F3F6">generation.</span><span style="color:#DBB7FF">run</span><span style="color:#F0F3F6">(stream)</span></span>
+<span class="line"><span style="color:#F0F3F6">stream.</span><span style="color:#DBB7FF">push</span><span style="color:#F0F3F6">({ op: </span><span style="color:#ADDCFF">'add'</span><span style="color:#F0F3F6">, path: </span><span style="color:#ADDCFF">'/root'</span><span style="color:#F0F3F6">, value: </span><span style="color:#ADDCFF">'title'</span><span style="color:#F0F3F6"> })</span></span>
+<span class="line"><span style="color:#F0F3F6">stream.</span><span style="color:#DBB7FF">push</span><span style="color:#F0F3F6">({ op: </span><span style="color:#ADDCFF">'add'</span><span style="color:#F0F3F6">, path: </span><span style="color:#ADDCFF">'/elements/title'</span><span style="color:#F0F3F6">,</span></span>
+<span class="line"><span style="color:#F0F3F6">  value: { type: </span><span style="color:#ADDCFF">'Heading'</span><span style="color:#F0F3F6">, props: { text: </span><span style="color:#ADDCFF">'Orders'</span><span style="color:#F0F3F6">, level: </span><span style="color:#91CBFF">1</span><span style="color:#F0F3F6"> } } })</span></span>
+<span class="line"><span style="color:#FF9492">await</span><span style="color:#DBB7FF"> settled</span><span style="color:#F0F3F6">()</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF9492">await</span><span style="color:#FF9492"> new</span><span style="color:#DBB7FF"> RenderHarness</span><span style="color:#F0F3F6">().</span><span style="color:#DBB7FF">text</span><span style="color:#F0F3F6">(</span><span style="color:#ADDCFF">'title'</span><span style="color:#F0F3F6">).should.</span><span style="color:#DBB7FF">equal</span><span style="color:#F0F3F6">(</span><span style="color:#ADDCFF">'Orders'</span><span style="color:#F0F3F6">)</span></span>
+<span class="line"><span style="color:#FF9492">await</span><span style="color:#DBB7FF"> a11yAudit</span><span style="color:#F0F3F6">()</span></span></code></pre>
         <p>See <a href="guide/production/testing.md">tests</a> in the guide.</p>
       </section>
 
@@ -581,9 +591,11 @@ await a11yAudit()</code></pre>
           packages that you need. The
           <a href="guide/getting-started/installation.md">installation page</a> has each step.
         </p>
-        <pre><code>pnpm add @ember-marquetry/core @ember-marquetry/ember @ember-marquetry/joinery \
-  @ember-joinery/ember @ember-joinery/primitives @ember-marquetry/sse
-pnpm add --save-dev @ember-marquetry/test-support</code></pre>
+        <pre
+          data-lang="bash"
+        ><code><span class="line"><span style="color:#FFB757">pnpm</span><span style="color:#ADDCFF"> add</span><span style="color:#ADDCFF"> @ember-marquetry/core</span><span style="color:#ADDCFF"> @ember-marquetry/ember</span><span style="color:#ADDCFF"> @ember-marquetry/joinery</span><span style="color:#FF9492"> \</span></span>
+<span class="line"><span style="color:#ADDCFF">  @ember-joinery/ember</span><span style="color:#ADDCFF"> @ember-joinery/primitives</span><span style="color:#ADDCFF"> @ember-marquetry/sse</span></span>
+<span class="line"><span style="color:#FFB757">pnpm</span><span style="color:#ADDCFF"> add</span><span style="color:#91CBFF"> --save-dev</span><span style="color:#ADDCFF"> @ember-marquetry/test-support</span></span></code></pre>
         <div class="jn-table-container" data-slot="table-container">
           <table class="jn-table site-table" data-slot="table">
             <thead class="jn-table-header" data-slot="table-header">

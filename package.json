@@ -27,7 +27,8 @@
     "test:guide": "pnpm --filter docs-app test",
     "demo:build": "pnpm --filter test-app run build:demo",
     "stories:build": "pnpm --filter test-app run build:jig && rm -rf docs/site/stories && cp -R test-app/dist-jig docs/site/stories",
-    "site:css": "node scripts/site-css.mjs"
+    "site:css": "node scripts/site-css.mjs",
+    "site:highlight": "node scripts/site-highlight.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
