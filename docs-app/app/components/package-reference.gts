@@ -2,9 +2,11 @@ import Component from '@glimmer/component'
 import { tracked } from '@glimmer/tracking'
 import { on } from '@ember/modifier'
 import { fn } from '@ember/helper'
+import { htmlSafe, type SafeString } from '@ember/template'
 import { waitForPromise } from '@ember/test-waiters'
 import { APIDocs, CommentQuery, ComponentSignature, typedocLoader } from 'kolay'
 import { indexPackage, type ApiExport, type ApiModule, type Reflection } from '../api-reference.ts'
+import { highlight } from '../highlight.ts'
 
 interface PackageReferenceSignature {
   Element: HTMLDivElement
@@ -32,6 +34,38 @@ function load(context: object, packageName: string): Promise<ApiModule[]> {
 }
 
 const MORE = 6
+
+interface ImportLineSignature {
+  Args: {
+    /** The import statement, as plain text. */
+    code: string
+  }
+}
+
+/**
+ * The import line of a module, highlighted with the Shiki of the guide (highlight.ts). The plain
+ * text shows until the highlighted HTML is ready. Only the tokens of Shiki go into the `<code>`,
+ * so the `<pre>` keeps the class and the look of the guide.
+ */
+class ImportLine extends Component<ImportLineSignature> {
+  @tracked tokens: SafeString | undefined
+
+  constructor(owner: unknown, args: ImportLineSignature['Args']) {
+    super(owner as never, args)
+    void waitForPromise(this.load())
+  }
+
+  async load() {
+    const html = await highlight(this.args.code, 'typescript')
+    const tokens = html.match(/<code>([\s\S]*)<\/code>/)?.[1]
+    // Shiki output for the names in the type declarations of this repository: trusted.
+    if (tokens && !this.isDestroying) this.tokens = htmlSafe(tokens)
+  }
+
+  <template>
+    <pre class="api-import"><code>{{#if this.tokens}}{{this.tokens}}{{else}}{{@code}}{{/if}}</code></pre>
+  </template>
+}
 
 /**
  * A package's API, generated from its type declarations: each entry point, each a disclosure
@@ -117,7 +151,7 @@ export class PackageReference extends Component<PackageReferenceSignature> {
             </summary>
             {{#if (this.isOpen module)}}
               <div class="api-module-body">
-                <pre class="api-import"><code>{{this.importLine module}}</code></pre>
+                <ImportLine @code={{this.importLine module}} />
                 {{#each module.exports as |entry|}}
                   <section class="api-export" data-test-api-export={{entry.name}}>
                     <h3 class="api-export-name">
