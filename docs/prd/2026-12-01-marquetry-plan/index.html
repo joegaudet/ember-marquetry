@@ -621,6 +621,14 @@ recordings from Claude wait for the last phase, because they need credentials an
   <h2>Alternatives considered</h2>
 <h3 id="md-changes-to-decisions">Changes to decisions</h3>
 <ul>
+<li><strong>2026-12-05, the release (Joe):</strong> releases use the Ember Workbench release kit. The kit
+is in <code>scripts/release-kit/</code>. It writes <code>release.yml</code> from <code>release-kit.json</code>. A pushed tag
+publishes each version that npm does not have. npm tries OIDC trusted publishing first. When a
+package has no trust setting, npm uses the optional <code>NPM_TOKEN</code> secret.
+<code>ember-workbench/release-kit/token.mjs</code> in joegaudet.github.io writes that secret.
+<code>bootstrap-publish.yml</code> and <code>scripts/publish.mjs</code> are removed. For a new npm name,
+<code>claim.mjs</code> of the kit or the token replaces the bootstrap workflow. The layout and &quot;The last
+phase&quot; keep their text from the 1.0 build.</li>
 <li><strong>2026-11-30, decision 3 (Joe):</strong> Marquetry does not wait for Joinery 1.0. It uses git links
 to <code>joegaudet/ember-joinery</code> until Joinery is on npm, then changes to npm ranges.</li>
 <li><strong>2026-12-01, how the git link works:</strong> pnpm cannot install a Joinery package from a git
@@ -824,7 +832,8 @@ not 2.0. Move to 2.x when the bridge does.</li>
     <tbody><tr><td class="num">2026-12-01</td><td>Joe Gaudet</td><td>Commit 8f2790b: chore: add the workspace, the tooling, CI and the plan</td></tr>
 <tr><td class="num">2026-12-01</td><td>Joe Gaudet</td><td>Commit cd47c86: Marquetry 1.0: generative UI for Ember (#1)</td></tr>
 <tr><td class="num">2026-12-04</td><td>Joe Gaudet (agent)</td><td>Converted from MARQUETRY_PLAN.md to this page. The text is the text of the Markdown file.</td></tr>
-<tr><td class="num">2026-12-04</td><td>Joe Gaudet (agent)</td><td>Status Shipped: @ember-marquetry/core 1.0.0 and @ember-marquetry/ember 1.0.0 are on npm. The Markdown file says that the precondition for release was met on 2026-12-01.</td></tr></tbody>
+<tr><td class="num">2026-12-04</td><td>Joe Gaudet (agent)</td><td>Status Shipped: @ember-marquetry/core 1.0.0 and @ember-marquetry/ember 1.0.0 are on npm. The Markdown file says that the precondition for release was met on 2026-12-01.</td></tr>
+<tr><td class="num">2026-12-05</td><td>Joe Gaudet (agent)</td><td>The release changed: it uses the Ember Workbench release kit. OIDC comes first, and an optional <code>NPM_TOKEN</code> secret is the fallback. Joe agreed. See &quot;Changes to decisions&quot;.</td></tr></tbody>
   </table></div>
 </section>
 
