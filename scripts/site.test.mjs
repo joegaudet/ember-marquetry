@@ -214,7 +214,7 @@ describe('docs/site code blocks', () => {
   })
 
   it('is the page that `pnpm site:highlight` writes, so a changed block is highlighted again', async () => {
-    assert.equal(await highlightPage(html), html)
+    assert.equal(await highlightPage(html), html, 'run pnpm site:highlight')
   })
 
   it('highlights a block from its text, and gives the same block when it runs again', async () => {
