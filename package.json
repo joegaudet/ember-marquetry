@@ -17,7 +17,7 @@
     "test": "vitest run && node --test packages/cli/tests/*.test.mjs",
     "clean": "rm -rf packages/*/dist packages/*/declarations packages/*/*.tsbuildinfo test-app/dist test-app/tmp",
     "test:ember": "pnpm --filter test-app test",
-    "release": "pnpm build && node scripts/publish.mjs",
+    "release": "pnpm build && node scripts/release-kit/publish.mjs",
     "changeset": "changeset",
     "test:scripts": "node --test scripts/*.test.mjs",
     "test:browser": "node --test packages/mcp-apps/tests-browser/*.test.mjs",
@@ -27,7 +27,8 @@
     "test:guide": "pnpm --filter docs-app test",
     "demo:build": "pnpm --filter test-app run build:demo",
     "stories:build": "pnpm --filter test-app run build:jig && rm -rf docs/site/stories && cp -R test-app/dist-jig docs/site/stories",
-    "site:css": "node scripts/site-css.mjs"
+    "site:css": "node scripts/site-css.mjs",
+    "site:highlight": "node scripts/site-highlight.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

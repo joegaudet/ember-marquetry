@@ -1,0 +1,7 @@
+{
+  "repo": "joegaudet/ember-marquetry",
+  "npm": {
+    "packages": "packages/*",
+    "legalFiles": ["LICENSE.md", "NOTICE"]
+  }
+}

@@ -1,6 +1,6 @@
 {
   "name": "@ember-marquetry/test-support",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Test harnesses for Marquetry, and a scripted stream that a test controls.",
   "keywords": [
     "ember-addon",
@@ -42,8 +42,8 @@
   },
   "dependencies": {
     "@embroider/addon-shim": "^1.10.3",
-    "@harnessed-ts/core": "^0.10.0",
-    "@harnessed-ts/ember": "^0.10.0"
+    "@harnessed-ts/core": "^0.10.0 || ^0.11.0",
+    "@harnessed-ts/ember": "^0.10.0 || ^0.11.0"
   },
   "peerDependencies": {
     "@ember/test-helpers": ">= 5.0.0",
