@@ -51,7 +51,8 @@ Markdown.
   `docs/*/_assets/`: the CLI writes them.
 - `docs/tree.json` places the pages in the knowledge base. Its `up` link goes to the Ember
   Workbench knowledge base.
-- `pages.yml` copies the pages into `docs/site/docs/` (gitignored). To see them in the site on
-  your computer, run `mkdir -p docs/site/docs && cp -R docs/prd docs/index.html docs/site/docs/`.
+- `pages.yml` writes the knowledge base as one bundle into `docs/site/docs/` (gitignored), with
+  `skillsaw publish tree`. An old page address opens the page in the viewer of the bundle. To see
+  the bundle in the site on your computer, run `npx @skillsaw/cli@0.6 publish tree --assets files --out docs/site/docs`.
 - The plan came from `MARQUETRY_PLAN.md` and keeps its text. A section that the Markdown file
   did not have says "Not recorded in the original plan", so `prd check` reports those sections.
