@@ -53,6 +53,6 @@ Markdown.
   Workbench knowledge base.
 - `pages.yml` writes the knowledge base as one bundle into `docs/site/docs/` (gitignored), with
   `skillsaw publish tree`. An old page address opens the page in the viewer of the bundle. To see
-  the bundle in the site on your computer, run `npx @skillsaw/cli@0.5 publish tree --assets files --out docs/site/docs`.
+  the bundle in the site on your computer, run `npx @skillsaw/cli@0.6 publish tree --assets files --out docs/site/docs`.
 - The plan came from `MARQUETRY_PLAN.md` and keeps its text. A section that the Markdown file
   did not have says "Not recorded in the original plan", so `prd check` reports those sections.
