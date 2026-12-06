@@ -106,6 +106,86 @@ machine with the states `Idle`, `Streaming`, `Done`, `Error` and `Aborted` (`Gen
 
 In tests, `settled()` waits for the end of the stream.
 
+## With or without Veneer
+
+[Veneer](https://joegaudet.com/veneer/) is a downstream distribution of Ember. It is optional:
+Marquetry does not import it, and each example also works on stock Ember. Veneer is not released
+yet, so no Veneer package is on npm, RubyGems or PyPI.
+
+### The actions in the template
+
+Without Veneer (stock Ember):
+
+```gts
+import { hash } from '@ember/helper'
+
+<template>
+  <Render
+    @spec={{this.generation.spec}}
+    @catalog={{catalog}}
+    @registry={{registry}}
+    @streaming={{this.generation.isStreaming}}
+    @actions={{hash save=this.save cancel=this.cancel}}
+  />
+</template>
+```
+
+With Veneer:
+
+<!-- prettier-ignore -->
+```gts
+<template>
+  <Render
+    @spec={{this.generation.spec}}
+    @catalog={{catalog}}
+    @registry={{registry}}
+    @streaming={{this.generation.isStreaming}}
+    @actions={{ { save: this.save, cancel: this.cancel } }}
+  />
+</template>
+```
+
+The Vite plugin `veneerLiterals()` changes the literal to the `(hash)` call of the first example,
+so `<Render>` gets the same object. Make each handler an arrow function, so that it keeps `this`.
+Before ember-source 7.1, `hash` is not a keyword: use `veneerLiterals({ importHelpers: true })`.
+
+### A saved spec from Rails or Django
+
+A spec is data, so a host can keep it and send it again. Without Veneer (stock Ember), the route
+fetches the spec:
+
+```ts
+export default class ReportRoute extends Route {
+  async model({ id }: { id: string }): Promise<Spec> {
+    return (await fetch(`/api/reports/${id}`)).json()
+  }
+}
+```
+
+With Veneer, the Rails action (in a controller that includes `Veneer::Rendering`) sends the spec
+as a prop. `veneer_django.render(request, props)` does the same in Django. The route uses the
+prop on the first visit, and fetches on a later visit:
+
+```ruby
+def show
+  render_veneer(props: { spec: Report.find(params[:id]).spec })
+end
+```
+
+```ts
+export default class ReportRoute extends Route {
+  @service declare veneer: VeneerService
+
+  async model({ id }: { id: string }): Promise<Spec> {
+    return this.veneer.take<Spec>('spec') ?? (await fetch(`/api/reports/${id}`)).json()
+  }
+}
+```
+
+The template is the same: `<Render @spec={{@model}} @catalog={{catalog}} @registry={{registry}} />`.
+The server render of Marquetry is not tested yet. The built-in `<Confirm>` opens its dialog with
+`showModal()`, a browser API.
+
 ## Translations
 
 Each built-in string is in `messages`. An app that registers `translator:main`, as for Joinery,
