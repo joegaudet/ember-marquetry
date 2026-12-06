@@ -7,6 +7,16 @@ import API_PACKAGES from 'docs-app/api-packages.json'
 const moduleOf = (id: string) => `[data-test-api-module="${id}"]`
 const exportOf = (name: string) => `[data-test-api-export="${name}"]`
 
+/**
+ * The import line of a module: its text, and the colours of the guide's Shiki on it. Shiki
+ * puts each token in a `<span>` with its colour.
+ */
+function assertImportLine(assert: Assert, id: string, from: string) {
+  const line = `${moduleOf(id)} pre.api-import`
+  assert.dom(line).hasText(new RegExp(`^import (type )?\\{ [\\w, ]+ \\} from '${from}'$`))
+  assert.dom(`${line} code > span.line > span[style*="color"]`).exists('the import line has colour')
+}
+
 /** Opens a module of the page's reference, and waits for its docs to render. */
 async function open(id: string, expected: string) {
   await click(`${moduleOf(id)} > summary`)
@@ -38,7 +48,7 @@ module('Acceptance | API reference', function (hooks) {
     assert.dom(`${moduleOf('index')} summary`).includesText('@ember-marquetry/core')
     await open('index', `${exportOf('defineCatalog')} .typedoc__declaration`)
     assert.dom(`${exportOf('defineCatalog')} [data-test-api-kind]`).hasText('function')
-    assert.dom(`${moduleOf('index')} pre.api-import`).includesText("from '@ember-marquetry/core'")
+    assertImportLine(assert, 'index', '@ember-marquetry/core')
     await a11yAudit()
   })
 
@@ -65,9 +75,7 @@ module('Acceptance | API reference', function (hooks) {
       ['index', 'a2ui', 'chart', 'code-block', 'data-table', 'test-support'],
     )
     await open('test-support', `${exportOf('GridAreasHarness')} .typedoc__declaration`)
-    assert
-      .dom(`${moduleOf('test-support')} pre.api-import`)
-      .includesText("from '@ember-marquetry/joinery/test-support'")
+    assertImportLine(assert, 'test-support', '@ember-marquetry/joinery/test-support')
     await a11yAudit()
   })
 
