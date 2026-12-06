@@ -13,7 +13,25 @@
       "group": "plan"
     }
   },
-  "published": {},
+  "published": {
+    "tree": {
+      "url": "https://claude.ai/artifact/78i798URRGBrhojhN7TnP9",
+      "hash": "b224b168d1bcb422944b715d63010bf36af26ddd4aae4562c66ca6f926098918",
+      "pages": {
+        "prd/2026-12-01-marquetry-plan": "b85dbc144d2bcb5177aa1505697d0cbfc42087c73c926f0f4afc85497a9e70ca",
+        "prd/index": "77194b69c3b3ccbeeece343d39f9df2765f8da6c10a09f75a5630be58d6492e5",
+        "tree": "a72ae8117794fafc5b238be0b1d07a559af77eb7854120822c975b9f97f232da"
+      },
+      "assets": [
+        "47958bf3e8d3.css",
+        "8adad8246fba.js",
+        "c283cf60b06a-mermaid.LICENSE.txt"
+      ],
+      "root": "a37b8694accd6e316f4d0c7f16a80761a7e6c0b87cf8042a4f1a7ff6f5a204ba",
+      "cli": "0.5.0",
+      "mode": "cdn"
+    }
+  },
   "up": {
     "title": "Ember Workbench",
     "url": "https://ember-workbench.dev/knowledge-base/"

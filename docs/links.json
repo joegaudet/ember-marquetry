@@ -1,0 +1,15 @@
+{
+  "issues": {},
+  "items": {},
+  "pages": {
+    "prd/2026-12-01-marquetry-plan": {
+      "kind": "prd",
+      "onePager": null,
+      "path": "docs/prd/2026-12-01-marquetry-plan/index.html",
+      "title": "Marquetry: generative UI for Ember, as a Joinery and Formwright sibling",
+      "tracker": null
+    }
+  },
+  "tracker": null,
+  "version": 1
+}
