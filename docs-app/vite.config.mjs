@@ -20,8 +20,8 @@ writeCatalogPages()
 const API_PACKAGES = JSON.parse(readFileSync(new URL('./app/api-packages.json', import.meta.url)))
 
 export default defineConfig({
-  // The guide is served from joegaudet.com/ember-marquetry/guide/.
-  base: process.env.MARQUETRY_GUIDE ? '/ember-marquetry/guide/' : '/',
+  // The guide is served from ember-workbench.dev/marquetry/guide/.
+  base: process.env.MARQUETRY_GUIDE ? '/marquetry/guide/' : '/',
   plugins: [
     classicEmberSupport(),
     ember(),

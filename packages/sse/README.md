@@ -1,6 +1,6 @@
 # @ember-marquetry/sse
 
-A small fetch client for [Marquetry](https://joegaudet.com/ember-marquetry/). It reads a JSONL
+A small fetch client for [Marquetry](https://ember-workbench.dev/marquetry/). It reads a JSONL
 or a Server-Sent Events endpoint, and gives the text to the spec compiler. It has no
 dependency on an AI SDK.
 

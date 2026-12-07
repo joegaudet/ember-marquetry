@@ -1,6 +1,6 @@
 # @ember-marquetry/core
 
-The part of [Marquetry](https://joegaudet.com/ember-marquetry/) that has no framework: the
+The part of [Marquetry](https://ember-workbench.dev/marquetry/) that has no framework: the
 spec, the stream compiler, the expressions, the catalog and the prompt. It runs in the browser
 and in Node.
 

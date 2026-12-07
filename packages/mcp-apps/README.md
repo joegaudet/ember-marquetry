@@ -3,7 +3,7 @@
 A host for [MCP Apps](https://modelcontextprotocol.io/extensions/apps/overview)
 (`io.modelcontextprotocol/ui`, spec 2026-01-26): the sandbox proxy, the CSP, and the JSON-RPC
 bridge to the app frame. The chat package of
-[Marquetry](https://joegaudet.com/ember-marquetry/) uses it to show a tool result as an app.
+[Marquetry](https://ember-workbench.dev/marquetry/) uses it to show a tool result as an app.
 
 ```bash
 pnpm add @ember-marquetry/mcp-apps

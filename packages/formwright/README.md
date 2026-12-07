@@ -1,9 +1,9 @@
 # @ember-marquetry/formwright
 
-Forms for [Marquetry](https://joegaudet.com/ember-marquetry/). A model writes `Form`, `Field`
+Forms for [Marquetry](https://ember-workbench.dev/marquetry/). A model writes `Form`, `Field`
 and `Fieldset` elements in a spec. `<Render>` shows them as a
-[Formwright](https://joegaudet.com/ember-formwright/) form with the controls and the field
-layout of [Joinery](https://joegaudet.com/ember-joinery/).
+[Formwright](https://ember-workbench.dev/ember-formwright/) form with the controls and the field
+layout of [Joinery](https://ember-workbench.dev/ember-joinery/).
 
 ## Install
 

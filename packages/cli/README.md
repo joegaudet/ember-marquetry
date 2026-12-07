@@ -1,6 +1,6 @@
 # ember-marquetry
 
-Copies the Joinery components of [Marquetry](https://joegaudet.com/ember-marquetry/) into your
+Copies the Joinery components of [Marquetry](https://ember-workbench.dev/marquetry/) into your
 Ember app, and updates them, as the `add` command of shadcn does.
 
 ```bash

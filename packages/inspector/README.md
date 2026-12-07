@@ -1,6 +1,6 @@
 # @ember-marquetry/inspector
 
-A dev panel for the `<Render>` of [Marquetry](https://joegaudet.com/ember-marquetry/). It shows:
+A dev panel for the `<Render>` of [Marquetry](https://ember-workbench.dev/marquetry/). It shows:
 
 - **Spec:** the tree of the elements from the root, and the spec as JSON.
 - **Patches:** each patch of the stream, with its line number.

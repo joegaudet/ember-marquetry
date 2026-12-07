@@ -64,7 +64,7 @@ jobs:
       - run: pnpm test:ember
 
   # The guide: its typecheck, and its tests (each page rendered and audited, each example's
-  # test), then the build that pages.yml deploys, under /ember-marquetry/guide/.
+  # test), then the build that pages.yml deploys, under /marquetry/guide/.
   guide:
     name: guide (each example and page)
     runs-on: ubuntu-latest
@@ -82,7 +82,7 @@ jobs:
       - run: pnpm guide:build
       - name: Check the base path and the 404 page
         run: |
-          grep -q 'src="/ember-marquetry/guide/assets/' docs/site/guide/index.html
+          grep -q 'src="/marquetry/guide/assets/' docs/site/guide/index.html
           cmp docs/site/guide/index.html docs/site/404.html
 
   examples:

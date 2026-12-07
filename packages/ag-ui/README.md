@@ -1,7 +1,7 @@
 # @ember-marquetry/ag-ui
 
 Reads an [AG-UI](https://docs.ag-ui.com) event stream and gives
-[Marquetry](https://joegaudet.com/ember-marquetry/) agent events: text, spec patches, tool
+[Marquetry](https://ember-workbench.dev/marquetry/) agent events: text, spec patches, tool
 calls and shared state.
 
 ```bash
