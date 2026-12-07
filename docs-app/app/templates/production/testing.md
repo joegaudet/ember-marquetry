@@ -21,8 +21,8 @@ attribute. Each harness takes `{ within }` to look in one element.
 | `ChatHarness` and others  | `@ember-marquetry/chat/test-support`       | The chat, its messages, tools and MCP Apps    |
 | `InspectorHarness`        | `@ember-marquetry/inspector/test-support`  | The tabs of the inspector                     |
 
-The other components render Joinery components. Each one gets the spec id as its `@name`. The
-harnesses of `@ember-joinery/test-support` thus find them by the spec id:
+The other components render Joinery components. Each one gets the spec id as its `@name`, so the
+harnesses of `@ember-joinery/test-support` find them by the spec id:
 `new ButtonHarness('save')`.
 
 ## Should assertions
