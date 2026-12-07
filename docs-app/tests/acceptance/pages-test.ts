@@ -50,7 +50,7 @@ module('Acceptance | guide pages', function (hooks) {
         )
       // Every section heading links to itself, so it can be shared.
       for (const heading of document.querySelectorAll(
-        '.guide-prose :is(h2, h3)[id]:not(.example :is(h2, h3))',
+        '.guide-prose h2[id]:not(.example h2), .guide-prose h3[id]:not(.example h3)',
       )) {
         assert.dom(heading.querySelector('a.heading-anchor')).hasAttribute('href', `#${heading.id}`)
       }
