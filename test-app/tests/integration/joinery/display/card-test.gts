@@ -2,6 +2,7 @@ import { module, test } from 'qunit'
 import { setupRenderingTest } from 'test-app/tests/helpers'
 import { a11yAudit } from 'ember-a11y-testing/test-support'
 import { CardHarness } from '@ember-joinery/test-support'
+import { RenderHarness } from '@ember-marquetry/test-support'
 import { renderSpec } from '../../../helpers/joinery.gts'
 
 module('Integration | joinery | Card', function (hooks) {
@@ -25,22 +26,23 @@ module('Integration | joinery | Card', function (hooks) {
     assert.strictEqual(card.title, 'Revenue')
     assert.strictEqual(card.description, 'This month')
     assert.strictEqual(card.size, 'sm')
-    assert.dom(card.content).hasText('$12,400')
+    await scene.harness.textOf(card.content).should.equal('$12,400')
     assert.true(card.action.contains(scene.harness.find('more')))
-    assert.dom(card.footer).hasText('Up 4%')
+    await scene.harness.textOf(card.footer).should.equal('Up 4%')
     await a11yAudit()
   })
 
-  test('it renders no header and no footer when they are empty', async function (assert) {
-    await renderSpec({
+  test('it renders no header and no footer when they are empty', async function () {
+    const scene = await renderSpec({
       root: { type: 'Card', children: ['value'] },
       value: { type: 'Text', props: { text: 'Only content' } },
     })
     const card = new CardHarness('root')
 
-    assert.dom(card.content).hasText('Only content')
-    assert.dom('[data-slot="card-header"]', card.element).doesNotExist()
-    assert.dom('[data-slot="card-footer"]', card.element).doesNotExist()
+    await scene.harness.textOf(card.content).should.equal('Only content')
+    const inCard = new RenderHarness({ within: card.element })
+    await inCard.countOf('[data-slot="card-header"]').should.equal(0)
+    await inCard.countOf('[data-slot="card-footer"]').should.equal(0)
     await a11yAudit()
   })
 })

@@ -1,6 +1,6 @@
 import { module, test } from 'qunit'
 import { setupRenderingTest } from 'test-app/tests/helpers'
-import { click, settled } from '@ember/test-helpers'
+import { settled } from '@ember/test-helpers'
 import { a11yAudit } from 'ember-a11y-testing/test-support'
 import { z } from 'zod'
 import { defineCatalog, mergeCatalogs } from '@ember-marquetry/core'
@@ -45,8 +45,8 @@ module('Integration | joinery | Confirm', function (hooks) {
     assert.true(dialog.isOpen)
     assert.strictEqual(confirm.title, 'Delete the item?')
     assert.strictEqual(confirm.description, 'You cannot undo this.')
-    assert.dom(confirm.cancelButton).hasText('Cancel')
-    assert.dom(confirm.confirmButton).hasText('Confirm')
+    await scene.harness.textOf(confirm.cancelButton).should.equal('Cancel')
+    await scene.harness.textOf(confirm.confirmButton).should.equal('Confirm')
     assert.deepEqual(removed, [], 'the handler waits')
     await a11yAudit()
 
@@ -69,7 +69,7 @@ module('Integration | joinery | Confirm', function (hooks) {
     await scene.harness.cancel()
     assert.false(scene.harness.isConfirmOpen)
 
-    await click(button.element)
+    await scene.harness.clickOn(button.element)
     const dialog = new AlertDialogHarness('mq-confirm')
     await dialog.pressEscape()
     assert.false(scene.harness.isConfirmOpen)

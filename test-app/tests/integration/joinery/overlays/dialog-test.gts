@@ -26,7 +26,7 @@ module('Integration | joinery | Dialog', function (hooks) {
 
     assert.false(harness.isOpen)
     assert.strictEqual(harness.trigger, trigger.element, 'the catalog Button is the trigger')
-    assert.dom(trigger.element).hasAttribute('aria-haspopup', 'dialog')
+    await scene.harness.attributeOf(trigger.element, 'aria-haspopup').should.equal('dialog')
     await a11yAudit()
 
     await harness.open()
@@ -39,16 +39,19 @@ module('Integration | joinery | Dialog', function (hooks) {
 
     await harness.close()
     assert.false(harness.isOpen)
-    assert.dom(trigger.element).isFocused('the focus goes back to the trigger')
+    // The focus goes back to the trigger.
+    await scene.harness.isFocused(trigger.element).should.be.true()
     assert.deepEqual(scene.state, { name: 'Ada' }, 'with no binding, the state does not change')
   })
 
   test('a Button in the content is not a trigger', async function (assert) {
-    await renderSpec(dialog)
+    const scene = await renderSpec(dialog)
     const harness = new DialogHarness('root')
 
     await harness.open()
-    assert.dom(new ButtonHarness('save').element).doesNotHaveAttribute('aria-haspopup')
+    await scene.harness
+      .attributeOf(new ButtonHarness('save').element, 'aria-haspopup')
+      .should.be.null()
     await new ButtonHarness('save').click()
     assert.true(harness.isOpen)
   })

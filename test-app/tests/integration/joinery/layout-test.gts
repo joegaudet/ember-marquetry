@@ -4,6 +4,7 @@ import { a11yAudit } from 'ember-a11y-testing/test-support'
 import { IconHarness, ResizableHarness } from '@ember-joinery/test-support'
 import { checkAreas, createJoineryCatalog } from '@ember-marquetry/joinery'
 import { GridAreasHarness, GridHarness, StackHarness } from '@ember-marquetry/joinery/test-support'
+import { RenderHarness } from '@ember-marquetry/test-support'
 import { renderSpec } from '../../helpers/joinery.gts'
 
 const text = (value: string) => ({ type: 'Text', props: { text: value } })
@@ -121,8 +122,8 @@ module('Integration | joinery | layout parts', function (hooks) {
     assert.strictEqual(split.panels.length, 2)
     assert.strictEqual(split.handles.length, 1)
     assert.deepEqual(split.sizes.map(Math.round), [30, 70])
-    assert.dom(scene.harness.find('left')).hasText('Left')
-    assert.dom(scene.harness.find('right')).hasText('Right')
+    await scene.harness.text('left').should.equal('Left')
+    await scene.harness.text('right').should.equal('Right')
 
     await split.press(0, 'ArrowRight')
     assert.true(split.size(0) > 30, 'the arrow key moves the handle')
@@ -168,7 +169,7 @@ module('Integration | joinery | layout parts', function (hooks) {
     assert.strictEqual(grid.columnTracks(), '200px minmax(0px, 1fr)')
     assert.strictEqual(grid.rowTracks(), 'auto 1fr')
     assert.deepEqual(grid.shownAreas, ['head', 'side', 'main'])
-    assert.dom(grid.area('main')).hasText('Main')
+    await grid.textOf(grid.area('main')).should.equal('Main')
     assert.strictEqual(getComputedStyle(grid.area('side')).gridRowStart, 'side')
     const head = grid.area('head').getBoundingClientRect()
     const side = grid.area('side').getBoundingClientRect()
@@ -290,17 +291,18 @@ module('Integration | joinery | layout parts', function (hooks) {
     })
     const { harness } = scene
 
-    assert.dom(harness.find('h')).hasAttribute('role', 'heading').hasAttribute('aria-level', '3')
-    assert.dom(harness.find('t')).hasText('<b>12</b> open', 'the text is not HTML')
-    assert.dom('b', harness.find('t')).doesNotExist()
-    assert
-      .dom(harness.find('l'))
-      .hasAttribute('href', 'https://example.com/docs')
-      .hasAttribute('target', '_blank')
-      .hasAttribute('rel', 'noopener noreferrer')
-    assert.dom(harness.find('i')).hasAttribute('src', '/logo.png').hasAttribute('alt', 'The logo')
+    await harness.attributeOf(harness.find('h'), 'role').should.equal('heading')
+    await harness.attributeOf(harness.find('h'), 'aria-level').should.equal('3')
+    // The text is not HTML.
+    await harness.text('t').should.equal('<b>12</b> open')
+    await new RenderHarness({ within: harness.find('t') }).countOf('b').should.equal(0)
+    await harness.attributeOf(harness.find('l'), 'href').should.equal('https://example.com/docs')
+    await harness.attributeOf(harness.find('l'), 'target').should.equal('_blank')
+    await harness.attributeOf(harness.find('l'), 'rel').should.equal('noopener noreferrer')
+    await harness.attributeOf(harness.find('i'), 'src').should.equal('/logo.png')
+    await harness.attributeOf(harness.find('i'), 'alt').should.equal('The logo')
     assert.strictEqual(new IconHarness('icon').element, harness.find('icon'))
-    assert.dom(harness.find('icon')).hasAttribute('aria-label', 'Done')
+    await harness.attributeOf(harness.find('icon'), 'aria-label').should.equal('Done')
     await a11yAudit()
   })
 
@@ -312,8 +314,8 @@ module('Integration | joinery | layout parts', function (hooks) {
     })
 
     assert.deepEqual(scene.harness.fallbacks, ['l', 'i'])
-    assert.dom('a').doesNotExist()
-    assert.dom('img').doesNotExist()
+    await scene.harness.countOf('a').should.equal(0)
+    await scene.harness.countOf('img').should.equal(0)
   })
 
   test('the host list of a catalog limits each URL', async function (assert) {

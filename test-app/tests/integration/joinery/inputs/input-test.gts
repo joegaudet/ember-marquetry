@@ -31,7 +31,7 @@ module('Integration | joinery | Input', function (hooks) {
     await input.fillIn('Grace')
     assert.strictEqual(scene.state['name'], 'Grace')
     assert.strictEqual(scene.state['touched'], true)
-    assert.dom(scene.harness.find('echo')).hasText('Hello Grace')
+    await scene.harness.text('echo').should.equal('Hello Grace')
     assert.strictEqual(input.value, 'Grace')
     await a11yAudit()
   })
@@ -77,13 +77,13 @@ module('Integration | joinery | Input', function (hooks) {
   })
 
   test('a hidden label stays the accessible name', async function (assert) {
-    await renderSpec({
+    const scene = await renderSpec({
       root: { type: 'Input', props: { label: 'Search', hideLabel: true, type: 'search' } },
     })
     const input = new InputHarness('root')
 
     assert.strictEqual(input.label, 'Search')
-    assert.dom('label').hasClass('mq-visually-hidden')
+    await scene.harness.attributeOf('label', 'class').should.include('mq-visually-hidden')
     await a11yAudit()
   })
 

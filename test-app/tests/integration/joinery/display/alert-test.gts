@@ -41,13 +41,13 @@ module('Integration | joinery | Alert', function (hooks) {
   })
 
   test('it renders only the parts that it has', async function (assert) {
-    await renderSpec({ root: { type: 'Alert', props: { title: 'Saved' } } })
+    const scene = await renderSpec({ root: { type: 'Alert', props: { title: 'Saved' } } })
     const alert = new AlertHarness('root')
 
     assert.strictEqual(alert.variant, 'default')
     assert.false(alert.hasIcon)
-    assert.dom('[data-slot="alert-description"]').doesNotExist()
-    assert.dom('[data-slot="alert-action"]').doesNotExist()
+    await scene.harness.countOf('[data-slot="alert-description"]').should.equal(0)
+    await scene.harness.countOf('[data-slot="alert-action"]').should.equal(0)
     await a11yAudit()
   })
 })
