@@ -360,3 +360,9 @@ body:has(> .demo) {
     min-height: 13rem;
   }
 }
+
+/* The Ember Workbench footer (workbench-footer.css): the accent and the gutter of the demo. */
+.demo .wb-footer {
+  --wb-accent: var(--demo-accent);
+  --wb-gutter: 1.5rem;
+}
