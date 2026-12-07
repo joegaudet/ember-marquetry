@@ -36,6 +36,7 @@ import {
 import config from 'test-app/config/environment'
 import { recordings, type Recording } from 'test-app/demo/recordings'
 import { Theme, type ThemeChoice } from 'test-app/demo/theme'
+import WorkbenchFooter from 'test-app/components/workbench-footer'
 
 interface PlaygroundSignature {
   Args: {
@@ -367,7 +368,7 @@ export default class Playground extends Component<PlaygroundSignature> {
             </ul>
           {{else}}
             <Alert data-test-key-warning as |a|>
-              <a.Title>A key in a browser is for a demo, not for production.</a.Title>
+              <a.Title>Use a key in a browser only for a demo. Do not use it in production.</a.Title>
               <a.Description>
                 The key stays in the memory of this page, and goes only to the provider that you
                 select. A reload forgets it. In an app, call the model from your server.
@@ -538,6 +539,7 @@ export default class Playground extends Component<PlaygroundSignature> {
           @errors={{this.errors}}
         />
       </div>
+      <WorkbenchFooter />
     </div>
   </template>
 }

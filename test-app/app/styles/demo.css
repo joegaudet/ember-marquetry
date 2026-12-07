@@ -23,7 +23,9 @@ body:has(> .demo) {
 .demo {
   --font-sans:
     Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --demo-ink: #0d1413;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  /* The ground of the bar of each Workbench site (BRAND.md section 2). */
+  --demo-ink: #0b0b14;
   --demo-ink-text: #eef6f5;
   --demo-ink-muted: #c4d3d1;
   --demo-accent: #0f766e;
@@ -48,6 +50,12 @@ body:has(> .demo) {
   color: var(--foreground);
   font: 400 1rem/1.5 var(--font-sans);
   -webkit-font-smoothing: antialiased;
+}
+
+/* After the font shorthand: JetBrains Mono joins `=>` into one glyph, and code must show each character. */
+.demo :is(code, kbd, pre) {
+  font-family: var(--font-mono);
+  font-variant-ligatures: none;
 }
 
 .demo a {
@@ -78,16 +86,19 @@ body:has(> .demo) {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  min-height: 3.5rem;
-  border-bottom: 1px solid rgb(255 255 255 / 0.1);
+  min-height: 56px;
+  border-bottom: 1px solid rgb(255 255 255 / 0.12);
 }
 
 .demo .demo-brand {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  color: var(--demo-ink-text);
-  font-weight: 700;
+  color: #f8fafc;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
   text-decoration: none;
 }
 
@@ -102,14 +113,20 @@ body:has(> .demo) {
 }
 
 .demo-nav ul a {
-  color: var(--demo-ink-muted);
-  font-size: 0.925rem;
+  color: #cbd5e1;
+  font-size: 15px;
   font-weight: 500;
   text-decoration: none;
 }
 
 .demo-nav ul a:hover {
-  color: var(--demo-ink-text);
+  color: #f8fafc;
+}
+
+@media (max-width: 575px) {
+  .demo-nav ul a {
+    font-size: 14px;
+  }
 }
 
 .demo-header {

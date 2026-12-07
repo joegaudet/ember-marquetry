@@ -7,6 +7,7 @@ import '@ember-joinery/ember/tokens.css'
 import '@ember-joinery/ember/joinery.css'
 import '@ember-marquetry/joinery/marquetry.css'
 import './styles/demo.css'
+import './styles/workbench-footer.css'
 import { setupMarquetryForms } from '@ember-marquetry/formwright'
 
 setupMarquetryForms()
