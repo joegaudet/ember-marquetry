@@ -1,6 +1,6 @@
 import { module, test } from 'qunit'
 import { setupRenderingTest } from 'test-app/tests/helpers'
-import { click, render } from '@ember/test-helpers'
+import { render } from '@ember/test-helpers'
 import { on } from '@ember/modifier'
 import { a11yAudit } from 'ember-a11y-testing/test-support'
 import type { TOC } from '@ember/component/template-only'
@@ -81,9 +81,9 @@ module('Integration | Render | actions', function (hooks) {
     )
     const harness = new RenderHarness()
 
-    await click(harness.find('button'))
+    await harness.press('button')
 
-    assert.dom(harness.find('out')).hasText('count=2 log=[2]')
+    await harness.text('out').should.equal('count=2 log=[2]')
     assert.deepEqual(state, { count: 2, log: [2], open: true })
     assert.deepEqual(
       seen.events.map(event => event.action),
@@ -114,7 +114,7 @@ module('Integration | Render | actions', function (hooks) {
     )
     const harness = new RenderHarness()
 
-    await click(harness.find('button'))
+    await harness.press('button')
 
     assert.deepEqual(seen.calls[0]!.params, { name: 'Ada' })
     assert.strictEqual(seen.calls[0]!.context.elementId, 'button')
@@ -129,7 +129,8 @@ module('Integration | Render | actions', function (hooks) {
       detail: 'pressed',
       result: { saved: true },
     })
-    assert.dom(harness.find('out')).hasText('count=99 log=[]', 'the next action ran')
+    // The next action ran.
+    await harness.text('out').should.equal('count=99 log=[]')
     assert.deepEqual(seen.errors, [])
     await a11yAudit()
   })
@@ -150,14 +151,14 @@ module('Integration | Render | actions', function (hooks) {
     )
     const harness = new RenderHarness()
 
-    await click(harness.find('button'))
+    await harness.press('button')
 
     assert.deepEqual(
       seen.errors.map(error => [error.code, error.elementId, error.action]),
       [['missing-handler', 'button', 'ping']],
     )
     assert.deepEqual(seen.events, [])
-    assert.dom(harness.find('out')).hasText('count=0 log=[]')
+    await harness.text('out').should.equal('count=0 log=[]')
     await a11yAudit()
   })
 
@@ -180,7 +181,7 @@ module('Integration | Render | actions', function (hooks) {
     )
     const harness = new RenderHarness()
 
-    await click(harness.find('button'))
+    await harness.press('button')
 
     assert.strictEqual(seen.events.length, 1)
     assert.strictEqual(seen.events[0]!.error, failure)
@@ -189,7 +190,7 @@ module('Integration | Render | actions', function (hooks) {
       seen.errors.map(error => [error.code, error.cause]),
       [['action-failed', failure]],
     )
-    assert.dom(harness.find('out')).hasText('count=0 log=[]')
+    await harness.text('out').should.equal('count=0 log=[]')
     await a11yAudit()
   })
 
@@ -212,13 +213,13 @@ module('Integration | Render | actions', function (hooks) {
         />
       </template>,
     )
-    await click(new RenderHarness().find('button'))
+    await new RenderHarness().press('button')
 
     assert.deepEqual(
       seen.errors.map(error => error.code),
       ['action-failed'],
     )
-    assert.dom(new RenderHarness().find('out')).hasText('count=0 log=[]')
+    await new RenderHarness().text('out').should.equal('count=0 log=[]')
     await a11yAudit()
   })
 
@@ -247,8 +248,8 @@ module('Integration | Render | actions', function (hooks) {
     )
     const harness = new RenderHarness()
 
-    await click(harness.find('bad'))
-    await click(harness.find('unknown'))
+    await harness.press('bad')
+    await harness.press('unknown')
 
     assert.deepEqual(seen.calls, [])
     assert.deepEqual(
@@ -280,24 +281,26 @@ module('Integration | Render | actions', function (hooks) {
     const harness = new RenderHarness()
     assert.false(harness.isConfirmOpen)
 
-    await click(harness.find('button'))
+    await harness.press('button')
 
     assert.true(harness.isConfirmOpen)
     assert.deepEqual(seen.calls, [], 'the handler waits for the answer')
     const confirm = harness.confirmDialog
     assert.strictEqual(confirm.title, 'Delete the item?')
     assert.strictEqual(confirm.description, 'You cannot undo this.')
-    assert.dom(confirm.element).hasAttribute('role', 'alertdialog')
-    assert.dom(confirm.cancelButton).hasText('Cancel').isFocused()
-    assert.dom(confirm.confirmButton).hasText('Confirm')
+    await confirm.attributeOf(confirm.element, 'role').should.equal('alertdialog')
+    await confirm.textOf(confirm.cancelButton).should.equal('Cancel')
+    await confirm.isFocused(confirm.cancelButton).should.be.true()
+    await confirm.textOf(confirm.confirmButton).should.equal('Confirm')
     await a11yAudit()
 
     await harness.confirm()
 
     assert.false(harness.isConfirmOpen)
     assert.deepEqual(seen.calls[0]!.params, { id: 7 })
-    assert.dom(harness.find('out')).hasText('count=99 log=[]')
-    assert.dom(harness.find('button')).isFocused('the focus goes back to the control')
+    await harness.text('out').should.equal('count=99 log=[]')
+    // The focus goes back to the control.
+    await harness.isFocused(harness.find('button')).should.be.true()
     await a11yAudit()
   })
 
@@ -319,15 +322,15 @@ module('Integration | Render | actions', function (hooks) {
     )
     const harness = new RenderHarness()
 
-    await click(harness.find('button'))
+    await harness.press('button')
     await harness.cancel()
 
     assert.false(harness.isConfirmOpen)
     assert.deepEqual(seen.calls, [])
     assert.deepEqual(seen.events, [])
     assert.deepEqual(seen.errors, [])
-    assert.dom(harness.find('out')).hasText('count=0 log=[]')
-    assert.dom(harness.find('button')).isFocused()
+    await harness.text('out').should.equal('count=0 log=[]')
+    await harness.isFocused(harness.find('button')).should.be.true()
     await a11yAudit()
   })
 
@@ -342,7 +345,7 @@ module('Integration | Render | actions', function (hooks) {
     )
     const harness = new RenderHarness()
 
-    await click(harness.find('button'))
+    await harness.press('button')
     const confirm = new ConfirmHarness()
     assert.strictEqual(confirm.title, 'Are you sure?', 'the default title')
     assert.strictEqual(confirm.description, null)
@@ -351,7 +354,7 @@ module('Integration | Render | actions', function (hooks) {
 
     assert.false(confirm.isOpen)
     assert.deepEqual(seen.calls, [])
-    assert.dom(harness.find('button')).isFocused()
+    await harness.isFocused(harness.find('button')).should.be.true()
     await a11yAudit()
   })
 
@@ -372,11 +375,11 @@ module('Integration | Render | actions', function (hooks) {
       </template>,
     )
     const harness = new RenderHarness()
-    await click(harness.find('button'))
+    await harness.press('button')
 
     assert.strictEqual(harness.confirmDialog.title, 'Sûr ?')
-    assert.dom(harness.confirmDialog.confirmButton).hasText('Oui')
-    assert.dom(harness.confirmDialog.cancelButton).hasText('Non')
+    await harness.textOf(harness.confirmDialog.confirmButton).should.equal('Oui')
+    await harness.textOf(harness.confirmDialog.cancelButton).should.equal('Non')
     await a11yAudit()
   })
 
@@ -406,18 +409,19 @@ module('Integration | Render | actions', function (hooks) {
     )
     const harness = new RenderHarness()
 
-    await click(harness.find('button'))
+    await harness.press('button')
 
     assert.true(harness.isConfirmOpen)
-    assert.dom(harness.confirmDialog.element).hasTagName('div').includesText('for remove')
+    await harness.tagNameOf(harness.confirmDialog.element).should.equal('div')
+    await harness.textOf(harness.confirmDialog.element).should.include('for remove')
     await a11yAudit()
 
-    await click('[data-no]')
+    await harness.clickOn('[data-no]')
     assert.false(harness.isConfirmOpen)
     assert.deepEqual(seen.calls, [])
 
-    await click(harness.find('button'))
-    await click('[data-yes]')
+    await harness.press('button')
+    await harness.clickOn('[data-yes]')
     assert.deepEqual(seen.calls[0]!.params, { id: 7 })
     await a11yAudit()
   })

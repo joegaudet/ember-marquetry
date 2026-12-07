@@ -67,7 +67,8 @@ class PlaygroundHarness extends Harness {
   }
 }
 
-const page = new PlaygroundHarness()
+// A harness made at module load has no `should`: the register in the test setup runs later.
+let page: PlaygroundHarness
 const status = () => page.element('[data-test-status]').textContent?.trim()
 const finished = () => waitUntil(() => status() !== 'Streaming', { timeout: 5000 })
 
@@ -94,6 +95,10 @@ async function useKey(provider: string, baseURL?: string) {
 module('Integration | demo | playground', function (hooks) {
   setupRenderingTest(hooks)
 
+  hooks.beforeEach(function () {
+    page = new PlaygroundHarness()
+  })
+
   hooks.afterEach(function () {
     document.documentElement.classList.remove('dark')
     sessionStorage.clear()
@@ -105,7 +110,7 @@ module('Integration | demo | playground', function (hooks) {
     // The logo file of the site, as it is in docs/site/logo.svg: not a copy in the template.
     await page.attributeOf('[data-test-brand] img', 'src').should.equal('/logo.svg')
     await page.attributeOf('[data-test-brand] img', 'alt').should.equal('')
-    await page.textOf('[data-test-brand]').should.equal('Marquetry')
+    await page.textOf('[data-test-brand]').should.equal('MUTANT')
     await page.attributeOf('[data-test-brand]', 'href').should.equal('../')
     await page.textOf('nav[aria-label="Site"] a[href="../guide/"]').should.equal('Guide')
     await page
