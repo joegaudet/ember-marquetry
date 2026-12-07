@@ -20,7 +20,7 @@ const KEY = 'sk-or-v1-test-0123456789'
 
 /** A browser that comes back from OpenRouter with a code, after `startSignIn` kept the state. */
 function callback(query: string, scripts: ConstructorParameters<typeof FakeBrowser>[0] = {}) {
-  const browser = new FakeBrowser(scripts, `https://demo.test/ember-marquetry/demo/?${query}`)
+  const browser = new FakeBrowser(scripts, `https://demo.test/marquetry/demo/?${query}`)
   browser.items.set(SIGN_IN_ITEM, JSON.stringify({ verifier: VERIFIER, state: 'STATE-1' }))
   return browser
 }
@@ -31,21 +31,21 @@ module('Unit | demo | openrouter', function () {
   })
 
   test('the callback URL is the origin and the path of the demo, with no query or hash', function (assert) {
-    const browser = new FakeBrowser({}, 'https://demo.test/ember-marquetry/demo/?a=1#/route')
-    assert.strictEqual(callbackURL(browser.location), 'https://demo.test/ember-marquetry/demo/')
+    const browser = new FakeBrowser({}, 'https://demo.test/marquetry/demo/?a=1#/route')
+    assert.strictEqual(callbackURL(browser.location), 'https://demo.test/marquetry/demo/')
   })
 
   test('the authorize URL has each parameter', function (assert) {
     const url = new URL(
       authorizeURL({
-        callback: 'https://demo.test/ember-marquetry/demo/',
+        callback: 'https://demo.test/marquetry/demo/',
         challenge: CHALLENGE,
         state: 'STATE-1',
       }),
     )
     assert.strictEqual(url.origin + url.pathname, 'https://openrouter.ai/auth')
     assert.deepEqual(Object.fromEntries(url.searchParams), {
-      callback_url: 'https://demo.test/ember-marquetry/demo/',
+      callback_url: 'https://demo.test/marquetry/demo/',
       code_challenge: CHALLENGE,
       code_challenge_method: 'S256',
       state: 'STATE-1',
@@ -69,10 +69,7 @@ module('Unit | demo | openrouter', function () {
 
     assert.strictEqual(browser.redirects.length, 1)
     const url = new URL(browser.redirects[0]!)
-    assert.strictEqual(
-      url.searchParams.get('callback_url'),
-      'https://demo.test/ember-marquetry/demo/',
-    )
+    assert.strictEqual(url.searchParams.get('callback_url'), 'https://demo.test/marquetry/demo/')
     assert.strictEqual(url.searchParams.get('state'), stored['state'])
     assert.strictEqual(
       url.searchParams.get('code_challenge'),
@@ -92,7 +89,7 @@ module('Unit | demo | openrouter', function () {
   test('the callback exchanges the code for a key, and cleans the URL first', async function (assert) {
     const browser = callback('code=CODE-1&state=STATE-1&ref=nav', {
       [AUTH_KEYS_URL]: () => {
-        assert.deepEqual(browser.urls, ['/ember-marquetry/demo/?ref=nav'], 'no code in the URL')
+        assert.deepEqual(browser.urls, ['/marquetry/demo/?ref=nav'], 'no code in the URL')
         return json({ key: KEY, user_id: 'user-1' })
       },
     })
@@ -128,7 +125,7 @@ module('Unit | demo | openrouter', function () {
     })
     assert.deepEqual(browser.calls, [])
     assert.strictEqual(browser.items.size, 0)
-    assert.deepEqual(browser.urls, ['/ember-marquetry/demo/'])
+    assert.deepEqual(browser.urls, ['/marquetry/demo/'])
   })
 
   test('a code with no stored sign-in stops too', async function (assert) {
