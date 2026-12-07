@@ -36,7 +36,7 @@ import '@ember-marquetry/joinery/marquetry.css'
 ## Forms: `setupMarquetryForms`
 
 The `Form` and `Field` elements of a spec need
-[`@ember-marquetry/formwright`](/interfaces/forms.md). Use Formwright 1.3, not 2.0:
+[`@ember-marquetry/formwright`](/interfaces/forms.md). Use Formwright 1.3. Do not use 2.0:
 
 ```bash
 pnpm add @ember-marquetry/formwright @ember-formwright/ember@^1.3.0 @ember-joinery/formwright

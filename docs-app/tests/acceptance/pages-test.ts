@@ -49,8 +49,14 @@ module('Acceptance | guide pages', function (hooks) {
             .slice(0, 600),
         )
       // Every section heading links to itself, so it can be shared.
-      for (const heading of document.querySelectorAll('.guide-prose h2[id]:not(.example h2)')) {
+      for (const heading of document.querySelectorAll(
+        '.guide-prose h2[id]:not(.example h2), .guide-prose h3[id]:not(.example h3)',
+      )) {
         assert.dom(heading.querySelector('a.heading-anchor')).hasAttribute('href', `#${heading.id}`)
+      }
+      // Every code block of the prose has a copy button (BRAND.md section 12).
+      for (const pre of document.querySelectorAll('.guide-prose pre:not(.example pre)')) {
+        assert.dom(pre.querySelector('button.code-copy')).exists('a code block has a copy button')
       }
       // Every <Example> on the page found its file and rendered it.
       for (const example of document.querySelectorAll('[data-test-example]')) {

@@ -28,6 +28,7 @@ Run the gate; do not assume it. Use Node 24: prefix each command with
 - A package ships whole: its harness, its tests (each render test ends in an axe audit), its
   guide page with tested examples, and a changeset.
 - Write all prose in ASD-STE100 Simplified Technical English.
+- Before a change to the site, the guide or a demo, read https://ember-workbench.dev/BRAND.md.
 
 ## Wire formats
 

@@ -83,6 +83,10 @@ module('Integration | demo | playground', function (hooks) {
       .dom('nav[aria-label="Site"] a[href="https://github.com/joegaudet/ember-marquetry"]')
       .hasText('GitHub')
     assert.dom('[data-test-theme]').exists({ count: 3 })
+    // The Ember Workbench footer, as on the landing page and in the guide.
+    assert
+      .dom('.wb-footer a.wb-name')
+      .hasAttribute('href', 'https://joegaudet.com/ember-marquetry/')
     await auditLightAndDark(assert)
   })
 
@@ -104,8 +108,8 @@ module('Integration | demo | playground', function (hooks) {
     assert.strictEqual(color('[data-test-generate]', 'backgroundColor'), 'rgb(45, 212, 191)')
     assert.strictEqual(color('[data-test-generate]', 'color'), 'rgb(13, 20, 19)')
     root.classList.remove('dark')
-    // The band of the header is dark in the two schemes, as the hero of the site.
-    assert.strictEqual(color('[data-test-band]', 'backgroundColor'), 'rgb(13, 20, 19)')
+    // The band of the header is dark in the two schemes: the bar of each Workbench site.
+    assert.strictEqual(color('[data-test-band]', 'backgroundColor'), 'rgb(11, 11, 20)')
     await auditLightAndDark(assert)
   })
 
@@ -169,7 +173,7 @@ module('Integration | demo | playground', function (hooks) {
     await render(<template><Playground /></template>)
     await click('[data-test-mode="key"]')
 
-    assert.dom('[data-test-key-warning]').includesText('not for production')
+    assert.dom('[data-test-key-warning]').includesText('Do not use it in production')
     assert.dom('[data-test-key]').hasAttribute('type', 'password')
     assert.dom('[data-test-key]').doesNotHaveAttribute('name')
     assert.dom('[data-test-model]').hasValue('claude-opus-5-5')

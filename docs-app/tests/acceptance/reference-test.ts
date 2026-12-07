@@ -13,7 +13,10 @@ const exportOf = (name: string) => `[data-test-api-export="${name}"]`
  */
 function assertImportLine(assert: Assert, id: string, from: string) {
   const line = `${moduleOf(id)} pre.api-import`
-  assert.dom(line).hasText(new RegExp(`^import (type )?\\{ [\\w, ]+ \\} from '${from}'$`))
+  // The text of the code, not the label of its copy button.
+  assert
+    .dom(`${line} > code`)
+    .hasText(new RegExp(`^import (type )?\\{ [\\w, ]+ \\} from '${from}'$`))
   assert.dom(`${line} code > span.line > span[style*="color"]`).exists('the import line has colour')
 }
 

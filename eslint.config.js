@@ -31,10 +31,11 @@ export default tseslint.config(
       '**/*.cjs',
       // Build output of the copy CLI: copies of the Joinery package sources.
       'packages/cli/registry/**',
-      // Written by scripts/workbench-footer/footer.mjs: the kit and the footer of the guide.
+      // Written by scripts/workbench-footer/footer.mjs: the kit and the footers of the guide and the demo.
       'scripts/workbench-footer/**',
       'scripts/release-kit/**',
       'docs-app/app/components/workbench-footer.gts',
+      'test-app/app/components/workbench-footer.gts',
     ],
   },
   js.configs.recommended,

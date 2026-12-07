@@ -12,7 +12,7 @@ pnpm add @ember-marquetry/formwright @ember-marquetry/joinery @ember-formwright/
 pnpm add -D @ember-formwright/test-support@^1.3.0
 ```
 
-Use Formwright 1.3, not 2.0. With two copies of Formwright, the bridge registers its controls in one
+Use Formwright 1.3. Do not use 2.0. With two copies of Formwright, the bridge registers its controls in one
 copy. The form looks for them in the other copy. Call `setupMarquetryForms()` one time, at boot: see
 [Installation](/getting-started/installation.md#forms-setupmarquetryforms).
 

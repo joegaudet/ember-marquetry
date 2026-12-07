@@ -209,7 +209,12 @@ describe('docs/site code blocks', () => {
     assert.equal(blocks.length, 6)
     for (const { attrs, body } of blocks) {
       assert.match(attrs, /^\s+data-lang="[\w-]+"\s*$/, 'each code block names its language')
-      assert.match(body, /<span style="color:#[0-9a-fA-F]{6}[;"]/, textOf(body).slice(0, 40))
+      // The light and the dark theme, so the block follows the page (BRAND.md section 11).
+      assert.match(
+        body,
+        /<span style="color:light-dark\(#[0-9a-fA-F]{6}, #[0-9a-fA-F]{6}\)[;"]/,
+        textOf(body).slice(0, 40),
+      )
     }
   })
 
@@ -220,7 +225,10 @@ describe('docs/site code blocks', () => {
   it('highlights a block from its text, and gives the same block when it runs again', async () => {
     const plain = '<pre data-lang="bash"><code>pnpm add a &amp;&amp; echo &lt;b&gt;</code></pre>'
     const once = await highlightPage(plain)
-    assert.match(once, /^<pre data-lang="bash"><code><span class="line"><span style="color:#/)
+    assert.match(
+      once,
+      /^<pre data-lang="bash"><code><span class="line"><span style="color:light-dark\(#[0-9A-F]{6}, #[0-9A-F]{6}\)[;"]/,
+    )
     assert.equal(textOf(once), 'pnpm add a && echo <b>')
     assert.equal(await highlightPage(once), once)
     // Prettier can put the attribute of a long first line on a line of its own.
