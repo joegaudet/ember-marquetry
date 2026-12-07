@@ -61,6 +61,16 @@ export class InspectorHarness extends Harness {
     return this.json('state')
   }
 
+  /** The accessible name of the panel. */
+  get label(): string {
+    return this.element.getAttribute('aria-label') ?? ''
+  }
+
+  /** The text of each column head in the selected tab, in order. Only that tab renders. */
+  get headers(): string[] {
+    return this.queryAll('th').map(head => text(head))
+  }
+
   /** The Patches tab: the line, the operation and the path of each patch. */
   get patches(): { line: number; op: string; path: string }[] {
     return this.queryAll('[data-test-mq-inspector-patch]').map(row => ({
