@@ -29,6 +29,12 @@ overrides:
   '@jig-ts/harnessed>@harnessed-ts/core': ^0.11.0
   '@jig-ts/harnessed>@harnessed-ts/dom': ^0.11.0
   '@jig-ts/harnessed>@harnessed-ts/mock': ^0.11.0
+  # @scribe-ts/test-support 1.0.0 asks for Harnessed ^0.10.0. These give it Harnessed 0.11 for the
+  # same reason: one copy of the harness types and of the test id setting. Remove them when it
+  # accepts Harnessed 0.11.
+  '@scribe-ts/test-support>@harnessed-ts/core': ^0.11.0
+  '@scribe-ts/test-support>@harnessed-ts/dom': ^0.11.0
+  '@scribe-ts/test-support>@harnessed-ts/should': ^0.11.0
 
 # ember-repl (a Kolay dependency, used by docs-app) is a v2 addon with no addon-main file,
 # which the classic-compat build requires. The patch adds the standard shim.
