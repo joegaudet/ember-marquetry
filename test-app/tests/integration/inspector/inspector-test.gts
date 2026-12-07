@@ -80,7 +80,9 @@ module('Integration | inspector', function (hooks) {
         </div>
       </template>,
     )
-    assert.dom('[data-test-mq-inspector-node="main"]').includesText('missing')
+    await new InspectorHarness()
+      .textOf('[data-test-mq-inspector-node="main"]')
+      .should.include('missing')
 
     await a11yAudit()
     document.documentElement.classList.add('dark')
@@ -189,11 +191,11 @@ module('Integration | inspector', function (hooks) {
     const inspector = new InspectorHarness()
 
     await inspector.select('patches')
-    const viewport = inspector.element.querySelector<HTMLElement>(
+    const viewport = new InspectorHarness({ within: inspector.element }).elementAt(
       '[role="tabpanel"]:not([hidden]) [data-slot="scroll-area-viewport"]',
-    )!
+    )
     assert.true(viewport.scrollHeight > viewport.clientHeight, 'the panel overflows')
-    assert.dom(viewport).hasAttribute('tabindex', '0')
+    await inspector.attributeOf(viewport, 'tabindex').should.equal('0')
     await a11yAudit()
   })
 
@@ -205,7 +207,7 @@ module('Integration | inspector', function (hooks) {
     await triggerKeyEvent(inspector.trigger('spec'), 'keydown', 'ArrowRight')
     assert.strictEqual(inspector.selectedTab, 'patches')
     assert.strictEqual(document.activeElement, inspector.trigger('patches'))
-    assert.dom(inspector.element).hasAttribute('aria-label', 'Marquetry inspector')
+    await inspector.attributeOf(inspector.element, 'aria-label').should.equal('Marquetry inspector')
     await a11yAudit()
   })
 })

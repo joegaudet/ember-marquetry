@@ -129,6 +129,7 @@ module('Integration | test-support | element reads', function (hooks) {
     await harness.countOf('input').should.equal(1)
     await harness.countOf('textarea').should.equal(0)
     await harness.isFocused('input').should.be.false()
+    assert.strictEqual(harness.elementAt('input'), harness.find('name').firstElementChild)
     await assert.rejects(harness.textOf('[data-nothing]'), /found no "\[data-nothing\]"/)
   })
 

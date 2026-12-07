@@ -136,7 +136,7 @@ export class Harness extends ComponentHarness {
    * user (`user-event`), because the test helpers wait for the story runner itself.
    */
   async clickOn(target: Target): Promise<void> {
-    const element = this.#resolve(target)
+    const element = this.elementAt(target)
     const env = this._env as DomEnvLike
     if (env.user) {
       await env.user.click(element)
@@ -160,17 +160,17 @@ export class Harness extends ComponentHarness {
 
   /** The text of `target`, with the whitespace collapsed. */
   async textOf(target: Target): Promise<string> {
-    return collapse(this.#resolve(target).textContent)
+    return collapse(this.elementAt(target).textContent)
   }
 
   /** The value of the attribute `name` on `target`, or `null` when it has none. */
   async attributeOf(target: Target, name: string): Promise<string | null> {
-    return this.#resolve(target).getAttribute(name)
+    return this.elementAt(target).getAttribute(name)
   }
 
   /** The tag name of `target`, in lower case. */
   async tagNameOf(target: Target): Promise<string> {
-    return this.#resolve(target).tagName.toLowerCase()
+    return this.elementAt(target).tagName.toLowerCase()
   }
 
   /** The value of `target`, or of the first form control in it. */
@@ -180,7 +180,7 @@ export class Harness extends ComponentHarness {
 
   /** True when `target` has the focus. */
   async isFocused(target: Target): Promise<boolean> {
-    return this.#resolve(target) === document.activeElement
+    return this.elementAt(target) === document.activeElement
   }
 
   /** The number of elements in the scope that match the CSS selector `css`. */
@@ -188,12 +188,13 @@ export class Harness extends ComponentHarness {
     return this.queryAll(css).length
   }
 
-  #resolve(target: Target): HTMLElement {
+  /** The element for `target`. Throws when a selector finds nothing in the scope. */
+  elementAt(target: Target): HTMLElement {
     return typeof target === 'string' ? this.query(target, `"${target}"`) : (target as HTMLElement)
   }
 
   #control(target: Target): HTMLElement {
-    const element = this.#resolve(target)
+    const element = this.elementAt(target)
     return element.matches(CONTROL)
       ? element
       : (element.querySelector<HTMLElement>(CONTROL) ?? element)
