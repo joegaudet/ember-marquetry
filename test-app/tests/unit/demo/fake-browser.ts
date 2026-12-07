@@ -28,7 +28,7 @@ export class FakeBrowser implements Browser {
 
   constructor(
     readonly scripts: Record<string, FetchScript> = {},
-    url = 'https://demo.test/ember-marquetry/demo/?ref=nav#/',
+    url = 'https://demo.test/marquetry/demo/?ref=nav#/',
   ) {
     const { origin, pathname, search, hash } = new URL(url)
     this.location = { origin, pathname, search, hash }

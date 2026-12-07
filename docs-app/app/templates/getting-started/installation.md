@@ -24,7 +24,7 @@ pnpm add --save-dev @ember-marquetry/test-support
 
 ## Import the CSS
 
-Configure Joinery first, as the [Joinery guide](https://joegaudet.com/ember-joinery/guide/)
+Configure Joinery first, as the [Joinery guide](https://ember-workbench.dev/ember-joinery/guide/)
 tells you. Then import the CSS of the Marquetry layout parts one time, in `app/app.ts`:
 
 ```ts

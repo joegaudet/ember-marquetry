@@ -7,7 +7,7 @@ const TEXT = `## Release notes
 
 The renderer is **faster**. Text that looks like HTML stays text: <script>alert(1)</script>.
 A [link with a script URL](javascript:alert(1)) shows as its text, and
-[the guide](https://joegaudet.com/ember-marquetry/guide/) is a link.
+[the guide](https://ember-workbench.dev/marquetry/guide/) is a link.
 
 | Version | Change           |
 | ------- | ---------------- |
@@ -33,7 +33,7 @@ export const story = {
     await harness.bold().should.eql(['faster'])
     await harness.tables().should.equal(1)
     await harness.scripts().should.equal(0)
-    await harness.links().should.eql(['https://joegaudet.com/ember-marquetry/guide/'])
+    await harness.links().should.eql(['https://ember-workbench.dev/marquetry/guide/'])
   },
 }
 

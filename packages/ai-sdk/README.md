@@ -1,7 +1,7 @@
 # @ember-marquetry/ai-sdk
 
 Reads a [Vercel AI SDK](https://ai-sdk.dev) UI message stream and gives
-[Marquetry](https://joegaudet.com/ember-marquetry/) agent events: text, spec patches and tool
+[Marquetry](https://ember-workbench.dev/marquetry/) agent events: text, spec patches and tool
 calls. The browser does not need the `ai` package.
 
 ```bash

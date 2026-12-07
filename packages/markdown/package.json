@@ -16,7 +16,7 @@
     "url": "git+https://github.com/joegaudet/ember-marquetry.git",
     "directory": "packages/markdown"
   },
-  "homepage": "https://joegaudet.com/ember-marquetry/",
+  "homepage": "https://ember-workbench.dev/marquetry/",
   "bugs": "https://github.com/joegaudet/ember-marquetry/issues",
   "type": "module",
   "types": "./dist/index.d.ts",
