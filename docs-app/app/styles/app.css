@@ -296,7 +296,8 @@
       font: 0.86rem/1.6 var(--g-mono);
     }
 
-    table {
+    /* A Markdown table. A Joinery `<Table>` (`data-slot`) has its own scroll container. */
+    table:not([data-slot]) {
       display: block;
       width: 100%;
       overflow-x: auto;
@@ -305,15 +306,15 @@
       font-size: 0.93rem;
     }
 
-    th,
-    td {
+    th:not([data-slot]),
+    td:not([data-slot]) {
       padding: 0.55rem 0.8rem;
       border-bottom: 1px solid var(--g-border);
       text-align: left;
       vertical-align: top;
     }
 
-    th {
+    th:not([data-slot]) {
       font-size: 0.78rem;
       text-transform: uppercase;
       letter-spacing: 0.06em;
@@ -463,36 +464,6 @@
     font-size: 0.95rem;
   }
 
-  .example-tabs {
-    display: flex;
-    gap: 0.25rem;
-    padding: 0.2rem;
-    border-radius: 10px;
-    background: var(--g-surface);
-  }
-
-  .example-tabs button {
-    font: 500 0.82rem var(--g-font);
-    color: var(--g-muted);
-    background: transparent;
-    border: 0;
-    border-radius: 8px;
-    padding: 0.3rem 0.7rem;
-    cursor: pointer;
-  }
-
-  .example-tabs [aria-selected='true'] {
-    background: var(--g-bg);
-    color: var(--g-fg);
-    box-shadow: 0 1px 3px rgb(0 0 0 / 0.12);
-  }
-
-  .example-tabs button:focus-visible,
-  .example-copy:focus-visible {
-    outline: 2px solid var(--g-accent);
-    outline-offset: 2px;
-  }
-
   /* The preview's switchers: style, base colour, radius, dark, RTL and width. */
   .example-tools {
     display: flex;
@@ -510,33 +481,6 @@
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-  }
-
-  .example-tools select,
-  .example-tools button {
-    font: 500 0.8rem var(--g-font);
-    color: var(--g-fg);
-    background: var(--g-surface);
-    border: 1px solid var(--g-border);
-    border-radius: 7px;
-    padding: 0.2rem 0.5rem;
-    cursor: pointer;
-  }
-
-  .example-tools [aria-pressed='true'] {
-    background: var(--g-accent-soft);
-    border-color: var(--g-accent);
-    color: var(--g-accent);
-  }
-
-  .example-tools :focus-visible {
-    outline: 2px solid var(--g-accent);
-    outline-offset: 2px;
-  }
-
-  .example-widths {
-    display: inline-flex;
-    gap: 0.25rem;
   }
 
   /* A preview at a set width: a frame that wide, scrolled sideways when the page is narrower. */
@@ -620,18 +564,12 @@
     color: var(--g-muted);
   }
 
+  /* The copy button, in the page's Joinery theme, kept in view as the code scrolls. */
   .example-copy {
     position: sticky;
     float: right;
     top: 0.6rem;
     margin: 0.6rem 0.6rem 0 0;
-    font: 500 0.78rem var(--g-font);
-    color: var(--g-fg);
-    background: var(--g-bg);
-    border: 1px solid var(--g-border);
-    border-radius: 8px;
-    padding: 0.25rem 0.7rem;
-    cursor: pointer;
   }
 
   /* Announced to screen readers; the button's own label shows it on screen. */
@@ -787,4 +725,17 @@
 
 .guide-stage [data-slot='trace-description'] {
   color: var(--muted-foreground);
+}
+
+/*
+ * The props table of a catalog component: a Joinery Table, whose cells do not wrap. A long type
+ * union or description wraps here, so the table fits the page. The prop name stays on one line.
+ * The rule is outside the cascade layers, so it wins over Joinery's.
+ */
+.catalog-props [data-slot='table-cell'] {
+  vertical-align: top;
+}
+
+.catalog-props [data-slot='table-cell']:not(:first-child) {
+  white-space: normal;
 }
