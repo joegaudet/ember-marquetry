@@ -4,8 +4,8 @@ module.exports = function (environment) {
   const ENV = {
     modulePrefix: 'docs-app',
     environment,
-    // The guide is served from joegaudet.com/ember-marquetry/guide/.
-    rootURL: process.env.MARQUETRY_GUIDE ? '/ember-marquetry/guide/' : '/',
+    // The guide is served from ember-workbench.dev/marquetry/guide/.
+    rootURL: process.env.MARQUETRY_GUIDE ? '/marquetry/guide/' : '/',
     // Real URLs: pages link to each other relatively. On GitHub Pages, deep links are served by
     // the 404.html fallback the build writes.
     locationType: 'history',

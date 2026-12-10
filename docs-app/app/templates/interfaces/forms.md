@@ -1,7 +1,7 @@
 # Forms
 
 A model writes `Form`, `Field` and `Fieldset` elements in a spec. `<Render>` shows them as a
-[Formwright](https://joegaudet.com/ember-formwright/) form with the controls and the field
+[Formwright](https://ember-workbench.dev/ember-formwright/) form with the controls and the field
 layout of Joinery. The package is `@ember-marquetry/formwright`.
 
 ## Install

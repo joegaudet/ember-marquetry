@@ -1,6 +1,6 @@
 # @ember-marquetry/eslint-plugin
 
-ESLint rules for [Marquetry](https://joegaudet.com/ember-marquetry/) catalogs.
+ESLint rules for [Marquetry](https://ember-workbench.dev/marquetry/) catalogs.
 
 ```bash
 pnpm add --save-dev @ember-marquetry/eslint-plugin

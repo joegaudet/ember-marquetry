@@ -1,7 +1,7 @@
 # @ember-marquetry/a2ui
 
 Converts [A2UI](https://a2ui.org) v0.9 server messages to
-[Marquetry](https://joegaudet.com/ember-marquetry/) spec patches, so an Ember app can render
+[Marquetry](https://ember-workbench.dev/marquetry/) spec patches, so an Ember app can render
 the interface of an A2UI agent.
 
 ```bash
