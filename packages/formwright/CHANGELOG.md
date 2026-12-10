@@ -1,5 +1,17 @@
 # @ember-marquetry/formwright
 
+## 2.0.1
+
+### Patch Changes
+
+- a5ffa7b: The homepage and the docs links are now on https://ember-workbench.dev/.
+- Updated dependencies [a5ffa7b]
+- Updated dependencies [154c19c]
+- Updated dependencies [e74dd1a]
+  - @ember-marquetry/core@2.0.1
+  - @ember-marquetry/ember@2.0.1
+  - @ember-marquetry/test-support@2.0.1
+
 ## 2.0.0
 
 ### Patch Changes

@@ -1,5 +1,15 @@
 # @ember-marquetry/mcp-apps
 
+## 2.0.1
+
+### Patch Changes
+
+- a5ffa7b: The homepage and the docs links are now on https://ember-workbench.dev/.
+- a11f0f0: The app host keeps its state in a Switchyard statechart (`HostMachine`). The state goes from
+  `waiting` to `loading` to `ready`, and from each of these to `closed`. The `state` getter and the
+  `AppHostState` type do not change. The package now depends on `@switchyard-ts/core` and
+  `@real-enums/core`.
+
 ## 2.0.0
 
 ### Patch Changes

@@ -1,5 +1,13 @@
 # @ember-marquetry/sse
 
+## 2.0.1
+
+### Patch Changes
+
+- a5ffa7b: The homepage and the docs links are now on https://ember-workbench.dev/.
+- Updated dependencies [a5ffa7b]
+  - @ember-marquetry/core@2.0.1
+
 ## 2.0.0
 
 ### Patch Changes
