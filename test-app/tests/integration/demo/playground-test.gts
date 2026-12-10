@@ -333,7 +333,7 @@ module('Integration | demo | playground', function (hooks) {
     function returning(query: string, exchange?: () => Response) {
       const browser = new FakeBrowser(
         { [MODELS_URL]: models, ...(exchange ? { [AUTH_KEYS_URL]: exchange } : {}) },
-        `https://demo.test/ember-marquetry/demo/?${query}#/`,
+        `https://demo.test/marquetry/demo/?${query}#/`,
       )
       browser.items.set(SIGN_IN_ITEM, JSON.stringify({ verifier: 'VERIFIER', state: 'STATE-1' }))
       return browser
@@ -391,7 +391,7 @@ module('Integration | demo | playground', function (hooks) {
       const url = new URL(browser.redirects[0]!)
       assert.strictEqual(url.origin + url.pathname, 'https://openrouter.ai/auth')
       assert.deepEqual(Object.fromEntries(url.searchParams), {
-        callback_url: 'https://demo.test/ember-marquetry/demo/',
+        callback_url: 'https://demo.test/marquetry/demo/',
         code_challenge: await codeChallenge(stored['verifier']!),
         code_challenge_method: 'S256',
         state: stored['state']!,
@@ -415,7 +415,7 @@ module('Integration | demo | playground', function (hooks) {
         code_verifier: 'VERIFIER',
         code_challenge_method: 'S256',
       })
-      assert.deepEqual(browser.urls, ['/ember-marquetry/demo/#/'], 'no code or state in the URL')
+      assert.deepEqual(browser.urls, ['/marquetry/demo/#/'], 'no code or state in the URL')
       assert.dom('[data-test-mode="key"]').hasAttribute('aria-pressed', 'true')
       assert.dom('[data-test-provider]').hasValue('openrouter')
       assert.dom('[data-test-key]').hasValue(OR_KEY)

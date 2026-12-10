@@ -4,9 +4,9 @@ import { babel } from '@rollup/plugin-babel'
 import { jig } from '@jig-ts/vite'
 
 export default defineConfig({
-  // The demo build (`pnpm demo:build`) is served from joegaudet.com/ember-marquetry/demo/. The
+  // The demo build (`pnpm demo:build`) is served from ember-workbench.dev/marquetry/demo/. The
   // Jig build sets its own base, so the stories run from any folder.
-  ...(process.env.MARQUETRY_DEMO && { base: '/ember-marquetry/demo/' }),
+  ...(process.env.MARQUETRY_DEMO && { base: '/marquetry/demo/' }),
   plugins: [
     // The stories page: `pnpm start` serves it at /jig/, `pnpm build:jig` builds it to dist-jig.
     jig(),

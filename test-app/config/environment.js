@@ -4,8 +4,8 @@ module.exports = function (environment) {
   const ENV = {
     modulePrefix: 'test-app',
     environment,
-    // `pnpm demo:build` builds the playground for joegaudet.com/ember-marquetry/demo/.
-    rootURL: process.env.MARQUETRY_DEMO ? '/ember-marquetry/demo/' : '/',
+    // `pnpm demo:build` builds the playground for ember-workbench.dev/marquetry/demo/.
+    rootURL: process.env.MARQUETRY_DEMO ? '/marquetry/demo/' : '/',
     // Pages has no SPA fallback, so the demo uses hash URLs.
     locationType: process.env.MARQUETRY_DEMO ? 'hash' : 'history',
     EmberENV: {
