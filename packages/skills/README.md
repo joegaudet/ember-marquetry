@@ -1,6 +1,6 @@
 # @ember-marquetry/skills
 
-Installs the [Marquetry](https://joegaudet.com/ember-marquetry/) skill for code agents into a
+Installs the [Marquetry](https://ember-workbench.dev/marquetry/) skill for code agents into a
 repo. The skill teaches an agent how to write a catalog, a registry component, a `<Render>`
 call and a test.
 

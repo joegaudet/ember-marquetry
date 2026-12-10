@@ -39,7 +39,7 @@
           "type": "Link",
           "props": {
             "text": "Read the Joinery guide",
-            "href": "https://joegaudet.com/ember-joinery/guide/",
+            "href": "https://ember-workbench.dev/ember-joinery/guide/",
             "external": true
           }
         }

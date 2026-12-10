@@ -115,11 +115,11 @@ describe('docs/site sections', () => {
   it('names the siblings, as the Joinery site lists them', () => {
     const siblings = section('siblings')
     for (const url of [
-      'https://joegaudet.com/ember-joinery/',
-      'https://joegaudet.com/ember-formwright/',
-      'https://joegaudet.com/switchyard/',
-      'https://joegaudet.com/real-enums/',
-      'https://joegaudet.com/harnessed/',
+      'https://ember-workbench.dev/ember-joinery/',
+      'https://ember-workbench.dev/ember-formwright/',
+      'https://ember-workbench.dev/switchyard/',
+      'https://ember-workbench.dev/real-enums/',
+      'https://ember-workbench.dev/harnessed/',
     ]) {
       assert.ok(siblings.includes(`href="${url}"`), url)
     }
@@ -326,7 +326,7 @@ const axeSource = readFileSync(
 
 const FONT_HOSTS = new Set(['fonts.googleapis.com', 'fonts.gstatic.com'])
 // The Ember Workbench footer loads its gems and the photo of the holder from joegaudet.com.
-const FOOTER_HOSTS = new Set(['joegaudet.com'])
+const FOOTER_HOSTS = new Set(['ember-workbench.dev'])
 
 describe('docs/site in a browser', () => {
   let browser

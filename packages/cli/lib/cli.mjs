@@ -389,7 +389,7 @@ export async function run(argv, io = {}) {
   if (!declared['@ember-joinery/ember']) {
     log(
       "\nThe copies render Joinery's components: import Joinery's CSS in your app " +
-        '(https://joegaudet.com/ember-joinery/guide/getting-started/installation.md).\n',
+        '(https://ember-workbench.dev/ember-joinery/guide/getting-started/installation.md).\n',
     )
   }
   if (!declared.typescript) {
