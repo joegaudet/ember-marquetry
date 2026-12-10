@@ -208,4 +208,36 @@ module('Integration | inspector', function (hooks) {
     assert.dom(inspector.element).hasAttribute('aria-label', 'Marquetry inspector')
     await a11yAudit()
   })
+
+  test('the strings come from the translator of the app', async function () {
+    this.owner.register(
+      'translator:main',
+      { locale: 'fr', t: (message: { id: string }) => `[${message.id}]` },
+      { instantiate: false },
+    )
+    const spec = { root: 'main', elements: { main: { type: 'Stack', children: [] } }, state: {} }
+    const patches = [{ line: 1, op: { op: 'add', path: '/root', value: 'main' } as PatchOp }]
+    await render(<template><Inspector @spec={{spec}} @patches={{patches}} /></template>)
+    const inspector = new InspectorHarness()
+
+    await inspector.read('label').should.equal('[marquetry.inspector.label]')
+    await inspector
+      .read('tabs')
+      .should.eql([
+        '[marquetry.inspector.tab.spec]',
+        '[marquetry.inspector.tab.patches] (1)',
+        '[marquetry.inspector.tab.state]',
+        '[marquetry.inspector.tab.problems] (0)',
+      ])
+    await inspector.select('patches')
+    await inspector
+      .read('headers')
+      .should.eql([
+        '[marquetry.inspector.patch.line]',
+        '[marquetry.inspector.patch.operation]',
+        '[marquetry.inspector.patch.path]',
+        '[marquetry.inspector.patch.value]',
+      ])
+    await a11yAudit()
+  })
 })
