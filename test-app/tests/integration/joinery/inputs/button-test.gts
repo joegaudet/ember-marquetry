@@ -3,6 +3,7 @@ import { setupRenderingTest } from 'test-app/tests/helpers'
 import { settled } from '@ember/test-helpers'
 import { a11yAudit } from 'ember-a11y-testing/test-support'
 import { ButtonHarness, IconHarness } from '@ember-joinery/test-support'
+import { RenderHarness } from '@ember-marquetry/test-support'
 import { renderSpec } from '../../../helpers/joinery.gts'
 
 module('Integration | joinery | Button', function (hooks) {
@@ -25,7 +26,7 @@ module('Integration | joinery | Button', function (hooks) {
     assert.strictEqual(button.label, 'Add')
     assert.strictEqual(button.variant, 'secondary')
     assert.strictEqual(button.size, 'sm')
-    assert.dom(button.element).hasAttribute('type', 'button')
+    await scene.harness.attributeOf(button.element, 'type').should.equal('button')
 
     await button.click()
     assert.deepEqual(scene.state, { count: 1 })
@@ -75,8 +76,8 @@ module('Integration | joinery | Button', function (hooks) {
     const button = new ButtonHarness('root')
 
     assert.deepEqual(scene.harness.fallbacks, [])
-    assert.dom('svg', button.element).doesNotExist()
-    assert.dom(button.element).doesNotHaveAttribute('onclick')
+    await new RenderHarness({ within: button.element }).countOf('svg').should.equal(0)
+    await scene.harness.attributeOf(button.element, 'onclick').should.be.null()
     await a11yAudit()
   })
 })

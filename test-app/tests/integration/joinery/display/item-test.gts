@@ -34,12 +34,12 @@ module('Integration | joinery | Item', function (hooks) {
     await a11yAudit()
   })
 
-  test('it renders only the parts that it has', async function (assert) {
-    await renderSpec({ root: { type: 'Item', props: { title: 'Plain' } } })
+  test('it renders only the parts that it has', async function () {
+    const scene = await renderSpec({ root: { type: 'Item', props: { title: 'Plain' } } })
 
-    assert.dom('[data-slot="item-media"]').doesNotExist()
-    assert.dom('[data-slot="item-description"]').doesNotExist()
-    assert.dom('[data-slot="item-actions"]').doesNotExist()
+    await scene.harness.countOf('[data-slot="item-media"]').should.equal(0)
+    await scene.harness.countOf('[data-slot="item-description"]').should.equal(0)
+    await scene.harness.countOf('[data-slot="item-actions"]').should.equal(0)
     await a11yAudit()
   })
 })

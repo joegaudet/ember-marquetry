@@ -1,9 +1,7 @@
 import { ConfirmHarness } from './confirm.ts'
-import { attributes, Harness, selector } from './harness.ts'
+import { attributes, collapse, Harness, selector } from './harness.ts'
 
 const CONTROL = 'button, input, select, textarea, fieldset'
-
-const collapse = (text: string | null): string => (text ?? '').replace(/\s+/g, ' ').trim()
 
 /**
  * Reads what a `<Render>` shows.

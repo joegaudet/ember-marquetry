@@ -485,7 +485,7 @@ module('Integration | chat | McpApp', function (hooks) {
     await chat.send('Weather in Oslo')
     assert.strictEqual(new McpAppHarness('w1').frame?.getAttribute('src'), proxyUrl)
     assert.strictEqual(chat.tool('s1').status, 'input-available')
-    assert.dom('[data-test-mq-mcp-app="s1"]').doesNotExist()
+    await chat.countOf('[data-test-mq-mcp-app="s1"]').should.equal(0)
     await a11yAudit()
   })
 })

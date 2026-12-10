@@ -15,6 +15,7 @@ import {
 import { A2UI_EVENT, A2UI_OPEN_URL, convertA2ui, toA2uiAction } from '@ember-marquetry/a2ui'
 import type { ActionHandler } from '@ember-marquetry/ember'
 import { a2uiCatalog, a2uiEventHandler, a2uiRegistry } from '@ember-marquetry/joinery/a2ui'
+import { RenderHarness } from '@ember-marquetry/test-support'
 import { renderSpec } from '../../helpers/joinery.gts'
 
 const V = 'v0.9.1'
@@ -175,7 +176,7 @@ module('Integration | a2ui | basic catalog', function (hooks) {
     assert.strictEqual(tabs.panelText, 'Grace Alan')
     await tabs.select('1')
     assert.strictEqual(new TextareaHarness('notes').label, 'Notes')
-    assert.dom(tabs.panel!).doesNotIncludeText('Grace')
+    await new RenderHarness().textOf(tabs.panel!).should.not.include('Grace')
     await a11yAudit()
   })
 
@@ -199,7 +200,7 @@ module('Integration | a2ui | basic catalog', function (hooks) {
     await new ButtonHarness('open').click()
     assert.true(dialog.isOpen)
     assert.strictEqual(dialog.label, 'Details')
-    assert.dom(dialog.content!).includesText('More about the surface.')
+    await scene.harness.textOf(dialog.content!).should.include('More about the surface.')
     // The button also sends its event. This app has no handler, so it reports that.
     assert.deepEqual(
       scene.errors.map(error => error.code),
@@ -297,13 +298,15 @@ module('Integration | a2ui | basic catalog', function (hooks) {
     )
 
     const { harness } = scene
-    assert.dom(harness.find('heading')).hasAttribute('role', 'heading')
-    assert.dom(harness.find('heading')).hasAttribute('aria-level', '2')
+    await harness.attributeOf(harness.find('heading'), 'role').should.equal('heading')
+    await harness.attributeOf(harness.find('heading'), 'aria-level').should.equal('2')
     assert.strictEqual(harness.find('icon').localName, 'svg')
-    assert.dom(harness.find('icon')).hasAttribute('aria-label', 'Mail')
-    assert.dom(harness.find('image')).hasAttribute('alt', 'A mountain')
-    assert.dom('video', harness.find('video')).hasAttribute('src', '/clip.mp4')
-    assert.dom(harness.find('audio')).includesText('The intro')
+    await harness.attributeOf(harness.find('icon'), 'aria-label').should.equal('Mail')
+    await harness.attributeOf(harness.find('image'), 'alt').should.equal('A mountain')
+    await new RenderHarness({ within: harness.find('video') })
+      .attributeOf('video', 'src')
+      .should.equal('/clip.mp4')
+    await harness.text('audio').should.include('The intro')
     assert.deepEqual(harness.fallbacks, [])
     await a11yAudit()
   })

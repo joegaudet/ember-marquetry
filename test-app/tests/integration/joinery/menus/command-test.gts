@@ -45,7 +45,7 @@ module('Integration | joinery | Command', function (hooks) {
     assert.deepEqual(harness.headings, ['Suggestions', 'Settings'])
     assert.deepEqual(harness.itemValues, ['calendar', 'emoji', 'calculator', 'profile'])
     assert.true(harness.isDisabled('calculator'))
-    assert.dom(harness.input).hasAttribute('placeholder', 'Type a command')
+    await scene.harness.attributeOf(harness.input, 'placeholder').should.equal('Type a command')
     await a11yAudit()
 
     await harness.search('emoji')
@@ -86,7 +86,8 @@ module('Integration | joinery | Command', function (hooks) {
     assert.strictEqual(scene.events[0]?.detail, 'profile')
     await harness.search('zzz')
     assert.strictEqual(harness.empty?.textContent?.trim(), 'Nothing here.')
-    assert.dom(`label[for="${harness.input.id}"]`).hasText('Search commands', 'the default name')
+    // The default name.
+    await scene.harness.textOf(`label[for="${harness.input.id}"]`).should.equal('Search commands')
     await a11yAudit()
   })
 })

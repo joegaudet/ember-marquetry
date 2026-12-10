@@ -136,6 +136,11 @@ export class PageHarness extends PartHarness {
     return part ? (part.textContent ?? '').trim() : null
   }
 
+  /** The element of the title. */
+  get titleElement(): HTMLElement {
+    return this.need('title')
+  }
+
   /** The heading level of the title. */
   get headingLevel(): number {
     return Number(this.need('title').getAttribute('aria-level'))

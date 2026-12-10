@@ -3,6 +3,7 @@ import { setupRenderingTest } from 'test-app/tests/helpers'
 import { a11yAudit } from 'ember-a11y-testing/test-support'
 import { AttachmentHarness } from '@ember-joinery/test-support'
 import { catalog } from '@ember-marquetry/joinery'
+import { RenderHarness } from '@ember-marquetry/test-support'
 import { renderSpec } from '../../../helpers/joinery.gts'
 
 module('Integration | joinery | Attachment', function (hooks) {
@@ -51,7 +52,9 @@ module('Integration | joinery | Attachment', function (hooks) {
     const photo = new AttachmentHarness('photo')
 
     assert.true(upload.isBusy)
-    assert.dom('[data-slot="spinner"]', upload.media).exists()
+    await new RenderHarness({ within: upload.media })
+      .countOf('[data-slot="spinner"]')
+      .should.be.above(0)
     assert.false(upload.hasTrigger)
     assert.strictEqual(photo.mediaVariant, 'image')
     assert.strictEqual(photo.imageAlt, 'A cat')

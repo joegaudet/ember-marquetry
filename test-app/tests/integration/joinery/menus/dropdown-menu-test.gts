@@ -64,7 +64,7 @@ module('Integration | joinery | DropdownMenu', function (hooks) {
     assert.strictEqual(harness.highlighted, 'Settings', 'the disabled item is not a stop')
     await pressKey('Enter')
     assert.strictEqual(scene.state['choice'], 'settings')
-    assert.dom(harness.trigger).isFocused()
+    await scene.harness.isFocused(harness.trigger).should.be.true()
     await a11yAudit()
   })
 

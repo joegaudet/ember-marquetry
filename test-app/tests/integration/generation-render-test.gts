@@ -42,7 +42,7 @@ module('Integration | Render with a Generation', function (hooks) {
     await waitUntil(() => generation.spec.state['title'] === 'Orders')
     await rerender()
 
-    assert.dom(harness.find('title')).hasText('Orders')
+    await harness.text('title').should.equal('Orders')
     assert.deepEqual(harness.skeletons, ['body'])
     await a11yAudit()
 
@@ -54,7 +54,7 @@ module('Integration | Render with a Generation', function (hooks) {
     stream.end()
     await settled()
 
-    assert.dom(harness.find('body')).hasText('Ready')
+    await harness.text('body').should.equal('Ready')
     assert.deepEqual(harness.skeletons, [])
     assert.deepEqual(harness.fallbacks, [])
     await a11yAudit()

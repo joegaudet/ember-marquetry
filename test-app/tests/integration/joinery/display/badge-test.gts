@@ -2,6 +2,7 @@ import { module, test } from 'qunit'
 import { setupRenderingTest } from 'test-app/tests/helpers'
 import { a11yAudit } from 'ember-a11y-testing/test-support'
 import { BadgeHarness } from '@ember-joinery/test-support'
+import { RenderHarness } from '@ember-marquetry/test-support'
 import { renderSpec } from '../../../helpers/joinery.gts'
 
 module('Integration | joinery | Badge', function (hooks) {
@@ -22,7 +23,7 @@ module('Integration | joinery | Badge', function (hooks) {
     assert.strictEqual(badge.element, scene.harness.find('root'))
     assert.strictEqual(badge.text, '3 new')
     assert.strictEqual(badge.variant, 'secondary')
-    assert.dom('svg', badge.element).exists()
+    await new RenderHarness({ within: badge.element }).countOf('svg').should.be.above(0)
     assert.false(badge.isLink)
     await a11yAudit()
   })

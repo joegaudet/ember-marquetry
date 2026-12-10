@@ -37,9 +37,10 @@ module('Integration | joinery | AlertDialog', function (hooks) {
     assert.true(harness.isOpen)
     assert.strictEqual(harness.label, 'Delete the project?')
     assert.strictEqual(harness.descriptionText, 'You cannot undo this.')
-    assert.dom(harness.actionButton).hasText('Delete')
-    assert.dom(harness.cancelButton).hasText('Cancel', 'the default cancel label')
-    assert.dom(harness.cancelButton).isFocused()
+    await scene.harness.textOf(harness.actionButton).should.equal('Delete')
+    // The default cancel label.
+    await scene.harness.textOf(harness.cancelButton).should.equal('Cancel')
+    await scene.harness.isFocused(harness.cancelButton).should.be.true()
     await a11yAudit()
 
     await harness.confirm()
@@ -55,7 +56,7 @@ module('Integration | joinery | AlertDialog', function (hooks) {
     const harness = new AlertDialogHarness('root')
 
     await harness.open()
-    assert.dom(harness.cancelButton).hasText('Keep it')
+    await scene.harness.textOf(harness.cancelButton).should.equal('Keep it')
     await harness.cancel()
     assert.false(harness.isOpen)
     assert.deepEqual(scene.state, { kept: true })
