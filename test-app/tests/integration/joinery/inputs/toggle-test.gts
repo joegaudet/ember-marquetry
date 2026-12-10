@@ -21,7 +21,7 @@ module('Integration | joinery | Toggle', function (hooks) {
     const toggle = new ToggleHarness('root')
 
     assert.strictEqual(toggle.element, scene.harness.find('root'))
-    assert.dom(toggle.element).hasText('Bold')
+    await scene.harness.textOf(toggle.element).should.equal('Bold')
     assert.false(toggle.isPressed)
     await toggle.toggle()
     assert.strictEqual(scene.state['bold'], true)
@@ -39,8 +39,8 @@ module('Integration | joinery | Toggle', function (hooks) {
     })
     const toggle = new ToggleHarness('root')
 
-    assert.dom(toggle.element).hasAria('label', 'Star')
-    assert.dom(toggle.element).hasText('')
+    await scene.harness.attributeOf(toggle.element, 'aria-label').should.equal('Star')
+    await scene.harness.textOf(toggle.element).should.equal('')
     assert.true(toggle.isPressed)
     await toggle.toggle()
     assert.false(toggle.isPressed)

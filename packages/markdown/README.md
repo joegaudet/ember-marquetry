@@ -2,7 +2,7 @@
 
 A markdown parser for streamed model text. It gives a tree of blocks with no HTML, and it
 parses again only the last block while the text streams. The chat package of
-[Marquetry](https://joegaudet.com/ember-marquetry/) renders the tree with Joinery components.
+[Marquetry](https://ember-workbench.dev/marquetry/) renders the tree with Joinery components.
 
 ```bash
 pnpm add @ember-marquetry/markdown

@@ -37,7 +37,8 @@ module('Integration | joinery | Popover', function (hooks) {
 
     await harness.pressEscape()
     assert.false(harness.isOpen)
-    assert.dom(harness.trigger).isFocused('the focus goes back to the trigger')
+    // The focus goes back to the trigger.
+    await scene.harness.isFocused(harness.trigger).should.be.true()
     assert.deepEqual(scene.state, {}, 'with no binding, the state does not change')
   })
 

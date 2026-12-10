@@ -6,6 +6,7 @@ import { mergeCatalogs } from '@ember-marquetry/core'
 import { mergeRegistries } from '@ember-marquetry/ember'
 import { catalog, registry } from '@ember-marquetry/joinery'
 import { dataTableCatalog, dataTableRegistry } from '@ember-marquetry/joinery/data-table'
+import { RenderHarness } from '@ember-marquetry/test-support'
 import { renderSpec } from '../../../helpers/joinery.gts'
 
 const options = {
@@ -80,9 +81,12 @@ module('Integration | joinery | add-ons | DataTable', function (hooks) {
       ['<b>abe</b>@example.com', '$242.00', '50%', '', 'open'],
     ])
     assert.deepEqual(table.rowIds, ['p1', 'p2'])
-    assert.dom('b', table.element).doesNotExist('a cell is text, not HTML')
-    assert.dom(table.cell(0, 'amount')).hasAttribute('data-align', 'end')
-    assert.dom('[data-slot="badge"]', table.cell(0, 'status')).hasText('paid')
+    // A cell is text, not HTML.
+    await new RenderHarness({ within: table.element }).countOf('b').should.equal(0)
+    await scene.harness.attributeOf(table.cell(0, 'amount'), 'data-align').should.equal('end')
+    await new RenderHarness({ within: table.cell(0, 'status') })
+      .textOf('[data-slot="badge"]')
+      .should.equal('paid')
 
     assert.false(table.canPreviousPage)
     assert.true(table.canNextPage)

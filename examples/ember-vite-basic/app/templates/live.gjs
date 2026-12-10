@@ -100,13 +100,15 @@ class Live extends Component {
         <div class="live-tools">
           <div class="live-theme" role="group" aria-label="Color theme">
             {{#each this.themes as |option|}}
-              <button
+              <Button
                 type="button"
+                @variant="ghost"
+                @size="sm"
                 class="live-theme-option"
                 aria-pressed={{pressed this.theme.choice option.value}}
                 data-test-theme={{option.value}}
                 {{on "click" (fn this.theme.set option.value)}}
-              >{{option.label}}</button>
+              >{{option.label}}</Button>
             {{/each}}
           </div>
           <Badge @variant={{this.status.variant}} data-test-status>{{this.status.text}}</Badge>
@@ -142,12 +144,13 @@ class Live extends Component {
             <ul>
               {{#each this.examples as |text index|}}
                 <li>
-                  <button
+                  <Button
                     type="button"
+                    @variant="ghost"
                     class="live-example"
                     data-test-example={{index}}
                     {{on "click" (fn this.useExample text)}}
-                  >{{text}}</button>
+                  >{{text}}</Button>
                 </li>
               {{/each}}
             </ul>

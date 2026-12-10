@@ -12,6 +12,7 @@ import {
   type MarquetryComponentSignature,
   type MarquetryError,
 } from '@ember-marquetry/ember'
+import { RenderHarness } from '@ember-marquetry/test-support'
 
 const catalog = defineCatalog({
   components: {
@@ -68,7 +69,8 @@ module('Integration | Render | @report', function (hooks) {
       </template>,
     )
 
-    assert.dom('[data-test-mq-element="note"]').hasText('Hi', 'the component still renders')
+    // The component still renders.
+    await new RenderHarness().text('note').should.equal('Hi')
     assert.deepEqual(
       box.errors.map(error => [error.code, error.elementId, error.message]),
       [['component-error', 'note', 'The first problem']],

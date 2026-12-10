@@ -15,16 +15,16 @@ module('Acceptance | smoke', function (hooks) {
     // The replay is a test waiter, so `visit` returns when the two streams are done.
     await visit('/')
 
-    assert.dom('h1').hasText('Marquetry in a Vite app')
     // Every element arrived, and every element is in the catalog.
     const spec = new RenderHarness()
+    await spec.textOf('h1').should.equal('Marquetry in a Vite app')
     await spec.read('skeletons').should.eql([])
     await spec.read('fallbacks').should.eql([])
     await new DashboardPageHarness('page').read('title').should.equal('Weekly sales')
     assert.strictEqual(new TableHarness('table').rows.length, 7, 'one row for each day')
 
     const form = new FormHarness('signup')
-    assert.dom(form.element).exists()
+    await spec.countOf('[data-test-fw-form="signup"]').should.be.above(0)
     assert.strictEqual(form.field('email', InputFieldHarness).label, 'Email')
 
     await a11yAudit()

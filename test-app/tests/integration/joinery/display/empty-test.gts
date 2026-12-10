@@ -26,11 +26,11 @@ module('Integration | joinery | Empty', function (hooks) {
     await a11yAudit()
   })
 
-  test('without an icon and children, it renders only the header', async function (assert) {
-    await renderSpec({ root: { type: 'Empty', props: { title: 'Nothing here' } } })
+  test('without an icon and children, it renders only the header', async function () {
+    const scene = await renderSpec({ root: { type: 'Empty', props: { title: 'Nothing here' } } })
 
-    assert.dom('[data-slot="empty-icon"]').doesNotExist()
-    assert.dom('[data-slot="empty-content"]').doesNotExist()
+    await scene.harness.countOf('[data-slot="empty-icon"]').should.equal(0)
+    await scene.harness.countOf('[data-slot="empty-content"]').should.equal(0)
     await a11yAudit()
   })
 })

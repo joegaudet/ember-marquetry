@@ -9,6 +9,7 @@ import {
 import { z } from 'zod'
 import { defineCatalog, mergeCatalogs } from '@ember-marquetry/core'
 import { catalog } from '@ember-marquetry/joinery'
+import { the } from '@ember-marquetry/test-support'
 import { renderSpec } from '../../helpers/joinery.gts'
 
 const withSubmit = mergeCatalogs(
@@ -100,7 +101,7 @@ module('Integration | joinery | page templates', function (hooks) {
     assert.true(page.aside?.contains(scene.harness.find('facts')))
     assert.true(
       page.breadcrumb!.getBoundingClientRect().bottom <=
-        page.element.querySelector('[data-mq-part="title"]')!.getBoundingClientRect().top,
+        page.titleElement.getBoundingClientRect().top,
       'the breadcrumb is above the title',
     )
     await a11yAudit()
@@ -133,21 +134,22 @@ module('Integration | joinery | page templates', function (hooks) {
 
     assert.deepEqual(page.steps, ['Customer', 'Items', 'Review'])
     assert.strictEqual(page.currentStep, 'Customer')
-    assert.dom(page.main).hasText('Step one')
-    assert.dom(page.backButton).isDisabled().hasText('Back')
+    await page.textOf(page.main).should.equal('Step one')
+    await the(page.backButton.disabled).should.be.true()
+    await page.textOf(page.backButton).should.equal('Back')
     assert.false(page.isLastStep)
     await a11yAudit()
 
     await page.next()
     assert.strictEqual(page.currentStep, 'Items')
-    assert.dom(page.main).hasText('Step two')
+    await page.textOf(page.main).should.equal('Step two')
     assert.true(scene.harness.has('two'))
     assert.false(scene.harness.has('one'))
     assert.deepEqual(scene.state, { moved: true }, 'stepChange starts its action')
 
     await page.next()
     assert.true(page.isLastStep)
-    assert.dom(page.finishButton).hasText('Finish')
+    await page.textOf(page.finishButton).should.equal('Finish')
     await page.back()
     assert.strictEqual(page.currentStep, 'Items')
     await page.next()
@@ -173,7 +175,7 @@ module('Integration | joinery | page templates', function (hooks) {
     await a11yAudit()
   })
 
-  test('WizardPage translates its strings', async function (assert) {
+  test('WizardPage translates its strings', async function () {
     this.owner.register(
       'translator:main',
       { locale: 'fr', t: (message: { id: string }) => `[${message.id}]` },
@@ -182,8 +184,10 @@ module('Integration | joinery | page templates', function (hooks) {
     await renderSpec(wizard)
     const page = new WizardPageHarness('root')
 
-    assert.dom(page.backButton).hasText('[marquetry.wizard.back]')
-    assert.dom(page.nextButton).hasText('[marquetry.wizard.next]')
-    assert.dom('[data-mq-part="steps"]').hasAttribute('aria-label', '[marquetry.wizard.steps]')
+    await page.textOf(page.backButton).should.equal('[marquetry.wizard.back]')
+    await page.textOf(page.nextButton).should.equal('[marquetry.wizard.next]')
+    await page
+      .attributeOf('[data-mq-part="steps"]', 'aria-label')
+      .should.equal('[marquetry.wizard.steps]')
   })
 })

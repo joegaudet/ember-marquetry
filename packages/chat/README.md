@@ -1,6 +1,6 @@
 # @ember-marquetry/chat
 
-A chat thread for [Marquetry](https://joegaudet.com/ember-marquetry/), on Joinery components.
+A chat thread for [Marquetry](https://ember-workbench.dev/marquetry/), on Joinery components.
 It shows the reply of an agent while it streams: markdown text, reasoning, user interfaces
 that the agent builds (surfaces), tool calls with approvals, and MCP Apps.
 

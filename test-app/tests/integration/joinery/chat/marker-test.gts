@@ -2,6 +2,7 @@ import { module, test } from 'qunit'
 import { setupRenderingTest } from 'test-app/tests/helpers'
 import { a11yAudit } from 'ember-a11y-testing/test-support'
 import { MarkerHarness } from '@ember-joinery/test-support'
+import { RenderHarness } from '@ember-marquetry/test-support'
 import { renderSpec } from '../../../helpers/joinery.gts'
 
 module('Integration | joinery | Marker', function (hooks) {
@@ -27,7 +28,9 @@ module('Integration | joinery | Marker', function (hooks) {
 
     assert.true(marker.isStatus)
     assert.strictEqual(marker.variant, 'default')
-    assert.dom('[data-slot="spinner"]', marker.icon).exists()
+    await new RenderHarness({ within: marker.icon })
+      .countOf('[data-slot="spinner"]')
+      .should.be.above(0)
     await a11yAudit()
   })
 })
