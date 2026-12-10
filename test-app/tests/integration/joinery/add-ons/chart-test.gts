@@ -6,6 +6,7 @@ import { mergeCatalogs } from '@ember-marquetry/core'
 import { mergeRegistries } from '@ember-marquetry/ember'
 import { catalog, registry } from '@ember-marquetry/joinery'
 import { chartCatalog, chartRegistry } from '@ember-marquetry/joinery/chart'
+import { RenderHarness } from '@ember-marquetry/test-support'
 import { renderSpec } from '../../../helpers/joinery.gts'
 
 const options = {
@@ -66,7 +67,9 @@ module('Integration | joinery | add-ons | charts', function (hooks) {
     const chart = new ChartHarness('root')
 
     assert.strictEqual(chart.element, scene.harness.find('root'))
-    assert.dom('svg title', chart.element).hasText('Visits by month')
+    await new RenderHarness({ within: chart.element })
+      .textOf('svg title')
+      .should.equal('Visits by month')
     assert.deepEqual(
       chart.series.map(each => [each.key, each.type, each.fill]),
       [

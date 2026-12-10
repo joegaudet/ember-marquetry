@@ -3,6 +3,7 @@ import { setupRenderingTest } from 'test-app/tests/helpers'
 import { a11yAudit } from 'ember-a11y-testing/test-support'
 import { NavigationMenuHarness, tab } from '@ember-joinery/test-support'
 import { catalog } from '@ember-marquetry/joinery'
+import { RenderHarness } from '@ember-marquetry/test-support'
 import { renderSpec } from '../../../helpers/joinery.gts'
 
 const items = [
@@ -26,18 +27,20 @@ module('Integration | joinery | NavigationMenu', function (hooks) {
     const nav = new NavigationMenuHarness('root')
 
     assert.strictEqual(nav.element, scene.harness.find('root'))
-    assert.dom(nav.element).hasAttribute('aria-label', 'Main')
+    await scene.harness.attributeOf(nav.element, 'aria-label').should.equal('Main')
     assert.deepEqual(nav.triggerLabels, ['Getting started'])
     assert.deepEqual(nav.listLinks, ['Docs'])
-    assert.dom(nav.listLink('Docs')).hasAttribute('href', '/docs')
+    await scene.harness.attributeOf(nav.listLink('Docs'), 'href').should.equal('/docs')
     await a11yAudit()
 
     const start = nav.item('Getting started')
     await start.open()
     assert.true(start.isOpen)
     assert.strictEqual(start.links.length, 2)
-    assert.dom(start.link('Installation')).hasAttribute('href', '/docs/install')
-    assert.dom(start.link('Installation')).hasText(/How to install it\./)
+    await scene.harness
+      .attributeOf(start.link('Installation'), 'href')
+      .should.equal('/docs/install')
+    await scene.harness.textOf(start.link('Installation')).should.match(/How to install it\./)
     await a11yAudit()
   })
 
@@ -49,10 +52,10 @@ module('Integration | joinery | NavigationMenu', function (hooks) {
     await start.openWithKeyboard()
     assert.true(start.isOpen)
     await tab()
-    assert.dom(start.link('Introduction')).isFocused()
+    await new RenderHarness().isFocused(start.link('Introduction')).should.be.true()
     await nav.pressEscape()
     assert.false(start.isOpen)
-    assert.dom(start.trigger).isFocused()
+    await new RenderHarness().isFocused(start.trigger).should.be.true()
     await a11yAudit()
   })
 

@@ -1,6 +1,6 @@
 import { module, test } from 'qunit'
 import { setupRenderingTest } from 'test-app/tests/helpers'
-import { click, render, settled, waitUntil } from '@ember/test-helpers'
+import { render, settled, waitUntil } from '@ember/test-helpers'
 import { fn } from '@ember/helper'
 import { on } from '@ember/modifier'
 import { tracked } from '@glimmer/tracking'
@@ -17,6 +17,7 @@ import {
 import { Chat, type ToolComponentSignature } from '@ember-marquetry/chat'
 import { ChatHarness, scriptedTransport } from '@ember-marquetry/chat/test-support'
 import { catalog, registry } from '@ember-marquetry/joinery'
+import { RenderHarness } from '@ember-marquetry/test-support'
 
 const start: AgentEvent = { type: 'run-start' }
 const finish: AgentEvent = { type: 'finish' }
@@ -63,7 +64,7 @@ module('Integration | chat | Chat', function (hooks) {
     assert.strictEqual(reply?.role, 'assistant')
     assert.strictEqual(reply?.status, 'done')
     assert.strictEqual(reply?.text, 'Hello world')
-    assert.dom('strong', reply?.element).hasText('world')
+    await new RenderHarness({ within: reply!.element }).textOf('strong').should.equal('world')
     assert.strictEqual(chat.input.value, '', 'the composer is empty again')
     assert.false(chat.isStreaming)
     assert.strictEqual(transport.threads.length, 1)
@@ -125,7 +126,7 @@ module('Integration | chat | Chat', function (hooks) {
 
     await chat.send('Hi')
     assert.strictEqual(chat.error, 'The model is busy')
-    assert.dom('[data-test-mq-chat-error]').hasAttribute('role', 'alert')
+    await chat.attributeOf('[data-test-mq-chat-error]', 'role').should.equal('alert')
     assert.strictEqual(chat.messages[1]?.status, 'error')
     await a11yAudit()
   })
@@ -329,7 +330,7 @@ module('Integration | chat | Chat', function (hooks) {
 
     await chat.send('Plan a trip')
     assert.strictEqual(chat.tool('c2').text, 'Pick a city for pickCity Paris')
-    await click('.pick-city button')
+    await chat.clickOn('.pick-city button')
 
     assert.strictEqual(transport.threads.length, 2, 'the output starts a new run')
     assert.strictEqual(toolOf(transport.threads[1], 'c2')?.output, 'Paris')
@@ -391,9 +392,9 @@ module('Integration | chat | Chat', function (hooks) {
 
     await chat.send('Hello')
     assert.deepEqual(chat.messages[1]?.parts, ['reasoning', 'text'])
-    assert.dom('[data-test-mq-part="reasoning"]').doesNotIncludeText('The user greets me.')
-    await click('[data-test-mq-part="reasoning"] button')
-    assert.dom('[data-test-mq-part="reasoning"]').includesText('The user greets me.')
+    await chat.textOf('[data-test-mq-part="reasoning"]').should.not.include('The user greets me.')
+    await chat.clickOn('[data-test-mq-part="reasoning"] button')
+    await chat.textOf('[data-test-mq-part="reasoning"]').should.include('The user greets me.')
     await a11yAudit()
   })
 

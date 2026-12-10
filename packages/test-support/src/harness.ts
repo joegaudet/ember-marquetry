@@ -58,6 +58,14 @@ interface DomEnvLike {
   afterAction?: () => Promise<void>
 }
 
+/** An element, or a CSS selector that the harness looks up in its scope. */
+export type Target = Element | string
+
+const CONTROL = 'input, select, textarea'
+
+/** The text of an element, with the whitespace collapsed. */
+export const collapse = (text: string | null): string => (text ?? '').replace(/\s+/g, ' ').trim()
+
 /** What a harness takes: `{ within }`, or the env of Harnessed. */
 export type HarnessInit = HarnessOptions | EnvConfig
 
@@ -124,10 +132,11 @@ export class Harness extends ComponentHarness {
   }
 
   /**
-   * Clicks `element`, and waits for Ember to settle. With the env of a Jig story it clicks as a
+   * Clicks `target`, and waits for Ember to settle. With the env of a Jig story it clicks as a
    * user (`user-event`), because the test helpers wait for the story runner itself.
    */
-  protected async clickOn(element: Element): Promise<void> {
+  async clickOn(target: Target): Promise<void> {
+    const element = this.elementAt(target)
     const env = this._env as DomEnvLike
     if (env.user) {
       await env.user.click(element)
@@ -135,14 +144,60 @@ export class Harness extends ComponentHarness {
     } else await click(element)
   }
 
-  /** Types `text` into `element` in place of its value, as `clickOn` clicks. */
-  protected async fillInto(element: Element, text: string): Promise<void> {
+  /**
+   * Types `text` in place of the value of `target`, or of the first form control in it, as
+   * `clickOn` clicks.
+   */
+  async fillInto(target: Target, text: string): Promise<void> {
+    const element = this.#control(target)
     const env = this._env as DomEnvLike
     if (env.user) {
       await env.user.clear(element)
       if (text) await env.user.type(element, text)
       await env.afterAction?.()
     } else await fillIn(element, text)
+  }
+
+  /** The text of `target`, with the whitespace collapsed. */
+  async textOf(target: Target): Promise<string> {
+    return collapse(this.elementAt(target).textContent)
+  }
+
+  /** The value of the attribute `name` on `target`, or `null` when it has none. */
+  async attributeOf(target: Target, name: string): Promise<string | null> {
+    return this.elementAt(target).getAttribute(name)
+  }
+
+  /** The tag name of `target`, in lower case. */
+  async tagNameOf(target: Target): Promise<string> {
+    return this.elementAt(target).tagName.toLowerCase()
+  }
+
+  /** The value of `target`, or of the first form control in it. */
+  async inputValue(target: Target): Promise<string> {
+    return (this.#control(target) as HTMLInputElement).value
+  }
+
+  /** True when `target` has the focus. */
+  async isFocused(target: Target): Promise<boolean> {
+    return this.elementAt(target) === document.activeElement
+  }
+
+  /** The number of elements in the scope that match the CSS selector `css`. */
+  async countOf(css: string): Promise<number> {
+    return this.queryAll(css).length
+  }
+
+  /** The element for `target`. Throws when a selector finds nothing in the scope. */
+  elementAt(target: Target): HTMLElement {
+    return typeof target === 'string' ? this.query(target, `"${target}"`) : (target as HTMLElement)
+  }
+
+  #control(target: Target): HTMLElement {
+    const element = this.elementAt(target)
+    return element.matches(CONTROL)
+      ? element
+      : (element.querySelector<HTMLElement>(CONTROL) ?? element)
   }
 
   protected queryAll(css: string): HTMLElement[] {

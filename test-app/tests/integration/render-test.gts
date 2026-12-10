@@ -1,6 +1,6 @@
 import { module, test } from 'qunit'
 import { setupRenderingTest } from 'test-app/tests/helpers'
-import { fillIn, render, rerender, settled } from '@ember/test-helpers'
+import { render, rerender, settled } from '@ember/test-helpers'
 import { tracked } from '@glimmer/tracking'
 import { a11yAudit } from 'ember-a11y-testing/test-support'
 import type { TOC } from '@ember/component/template-only'
@@ -80,9 +80,9 @@ module('Integration | Render', function (hooks) {
     )
     const harness = new RenderHarness()
 
-    assert.dom(harness.find('main')).hasTagName('div')
-    assert.dom(harness.find('one')).hasText('First')
-    assert.dom(harness.find('two')).hasText('Second')
+    await harness.tagNameOf(harness.find('main')).should.equal('div')
+    await harness.text('one').should.equal('First')
+    await harness.text('two').should.equal('Second')
     assert.true(harness.find('main').contains(harness.find('two')))
     assert.true(harness.has('one'))
     assert.false(harness.has('three'))
@@ -91,7 +91,7 @@ module('Integration | Render', function (hooks) {
     await a11yAudit()
   })
 
-  test('it renders children and slots', async function (assert) {
+  test('it renders children and slots', async function () {
     const spec = makeSpec('page', {
       page: {
         type: 'Page',
@@ -107,13 +107,14 @@ module('Integration | Render', function (hooks) {
     )
     const harness = new RenderHarness()
 
-    assert.dom('[data-header]', harness.find('page')).hasText('Header text')
-    assert.dom('[data-body]', harness.find('page')).hasText('Body text')
-    assert.dom('[data-footer]', harness.find('page')).hasText('')
+    const page = new RenderHarness({ within: harness.find('page') })
+    await page.textOf('[data-header]').should.equal('Header text')
+    await page.textOf('[data-body]').should.equal('Body text')
+    await page.textOf('[data-footer]').should.equal('')
     await a11yAudit()
   })
 
-  test('it resolves $state, $cond and $template', async function (assert) {
+  test('it resolves $state, $cond and $template', async function () {
     const spec = makeSpec(
       'main',
       {
@@ -134,9 +135,9 @@ module('Integration | Render', function (hooks) {
     )
     const harness = new RenderHarness()
 
-    assert.dom(harness.find('a')).hasText('Ada')
-    assert.dom(harness.find('b')).hasText('Many')
-    assert.dom(harness.find('c')).hasText('3 items for Ada')
+    await harness.text('a').should.equal('Ada')
+    await harness.text('b').should.equal('Many')
+    await harness.text('c').should.equal('3 items for Ada')
     await a11yAudit()
   })
 
@@ -153,11 +154,11 @@ module('Integration | Render', function (hooks) {
       </template>,
     )
     const harness = new RenderHarness()
-    assert.dom('input', harness.find('field')).hasValue('Ada')
+    await harness.inputValue(harness.find('field')).should.equal('Ada')
 
-    await fillIn(harness.find('field').querySelector('input')!, 'Grace')
+    await harness.fillInto(harness.find('field'), 'Grace')
 
-    assert.dom(harness.find('hello')).hasText('Hello Grace')
+    await harness.text('hello').should.equal('Hello Grace')
     assert.deepEqual(box.changes, [
       { state: { name: 'Grace' }, patches: [{ op: 'replace', path: '/name', value: 'Grace' }] },
     ])
@@ -178,7 +179,7 @@ module('Integration | Render', function (hooks) {
         />
       </template>,
     )
-    await fillIn('input', 'Grace')
+    await new RenderHarness().fillInto('input', 'Grace')
 
     assert.deepEqual(box.changes, [])
     await a11yAudit()
@@ -206,9 +207,9 @@ module('Integration | Render', function (hooks) {
     assert.false(harness.has('secret'))
     assert.true(harness.has('open'))
 
-    await fillIn('input', 'Ada')
+    await harness.fillInto('input', 'Ada')
 
-    assert.dom(harness.find('secret')).hasText('Secret')
+    await harness.text('secret').should.equal('Secret')
     assert.deepEqual(harness.fallbacks, [])
     await a11yAudit()
   })
@@ -233,9 +234,9 @@ module('Integration | Render', function (hooks) {
     )
     assert.strictEqual(harness.findAll('list').length, 1, 'the element with repeat renders once')
 
-    await fillIn(harness.findAll('edit')[1]!.querySelector('input')!, 'Clamp')
+    await harness.fillInto(harness.findAll('edit')[1]!, 'Clamp')
 
-    assert.dom(harness.findAll('row')[1]).hasText('1: Clamp')
+    await harness.textOf(harness.findAll('row')[1]!).should.equal('1: Clamp')
     assert.deepEqual(box.changes.at(-1)?.patches, [
       { op: 'replace', path: '/todos/1/title', value: 'Clamp' },
     ])
@@ -256,8 +257,11 @@ module('Integration | Render', function (hooks) {
       </template>,
     )
     const harness = new RenderHarness()
-    const glue = harness.findAll('edit')[1]!.querySelector('input')!
-    assert.strictEqual(glue.value, 'Glue')
+    // The root of the item for Glue: with repeat.key the same element moves.
+    const inputOf = (index: number) =>
+      new RenderHarness({ within: harness.findAll('edit')[index]! }).elementAt('input')
+    const glue = inputOf(1)
+    await harness.inputValue(glue).should.equal('Glue')
 
     box.state = {
       todos: [
@@ -272,7 +276,7 @@ module('Integration | Render', function (hooks) {
       harness.findAll('row').map(row => row.textContent.trim()),
       ['0: Glue', '1: Sand', '2: Cut'],
     )
-    assert.strictEqual(harness.findAll('edit')[0]!.querySelector('input'), glue)
+    assert.strictEqual(inputOf(0), glue)
     await a11yAudit()
   })
 
@@ -290,11 +294,11 @@ module('Integration | Render', function (hooks) {
       </template>,
     )
     const harness = new RenderHarness()
-    assert.dom(harness.find('hello')).hasText('Hello Grace')
+    await harness.text('hello').should.equal('Hello Grace')
 
-    await fillIn('input', 'Edsger')
+    await harness.fillInto('input', 'Edsger')
 
-    assert.dom(harness.find('hello')).hasText('Hello Edsger')
+    await harness.text('hello').should.equal('Hello Edsger')
     assert.deepEqual(defaultState, { name: 'Grace' }, 'the input object does not change')
     await a11yAudit()
   })
@@ -313,17 +317,18 @@ module('Integration | Render', function (hooks) {
       </template>,
     )
     const harness = new RenderHarness()
-    assert.dom(harness.find('hello')).hasText('Hello Barbara')
+    await harness.text('hello').should.equal('Hello Barbara')
 
-    await fillIn('input', 'Grace')
+    await harness.fillInto('input', 'Grace')
 
-    assert.dom(harness.find('hello')).hasText('Hello Barbara', 'the owner did not change @state')
+    // The owner did not change @state.
+    await harness.text('hello').should.equal('Hello Barbara')
     assert.deepEqual(box.changes.at(-1)?.state, { name: 'Grace' })
 
     box.state = { name: 'Grace' }
     await settled()
 
-    assert.dom(harness.find('hello')).hasText('Hello Grace')
+    await harness.text('hello').should.equal('Hello Grace')
     await a11yAudit()
   })
 
@@ -352,7 +357,7 @@ module('Integration | Render', function (hooks) {
       </template>,
     )
     const harness = new RenderHarness()
-    await fillIn('input', 'Grace')
+    await harness.fillInto('input', 'Grace')
     box.changes.length = 0
 
     stream.push('{"op":"replace","path":"/state/count","value":2}\n')
@@ -360,8 +365,8 @@ module('Integration | Render', function (hooks) {
     box.spec = stream.spec
     await settled()
 
-    assert.dom(harness.find('count')).hasText('Count 2')
-    assert.dom(harness.find('hello')).hasText('Hello Grace')
+    await harness.text('count').should.equal('Count 2')
+    await harness.text('hello').should.equal('Hello Grace')
     assert.deepEqual(box.changes, [
       {
         state: { name: 'Grace', count: 2 },
@@ -398,7 +403,7 @@ module('Integration | Render', function (hooks) {
     box.spec = stream.spec
     await settled()
 
-    assert.dom(new RenderHarness().find('count')).hasText('Count 5')
+    await new RenderHarness().text('count').should.equal('Count 5')
     assert.deepEqual(box.changes, [
       { state: { count: 5 }, patches: [{ op: 'replace', path: '/count', value: 5 }] },
     ])
@@ -425,8 +430,9 @@ module('Integration | Render', function (hooks) {
     )
     const harness = new RenderHarness()
 
-    assert.dom(harness.find('coerced')).hasText('Size').hasAttribute('data-size', '3')
-    assert.dom(harness.find('removed')).hasText('Clean')
+    await harness.text('coerced').should.equal('Size')
+    await harness.attributeOf(harness.find('coerced'), 'data-size').should.equal('3')
+    await harness.text('removed').should.equal('Clean')
     assert.deepEqual(harness.fallbacks, [])
     assert.deepEqual(box.errors, [])
     await a11yAudit()
@@ -460,8 +466,8 @@ module('Integration | Render', function (hooks) {
     const harness = new RenderHarness()
 
     assert.deepEqual(harness.fallbacks, ['unknown', 'invalid', 'chart'])
-    assert.dom(harness.fallback('unknown')).hasText('This part cannot be shown.')
-    assert.dom(harness.find('good')).hasText('Good')
+    await harness.textOf(harness.fallback('unknown')).should.equal('This part cannot be shown.')
+    await harness.text('good').should.equal('Good')
     assert.deepEqual(
       box.errors.map(error => [error.elementId, error.code]),
       [
@@ -474,7 +480,7 @@ module('Integration | Render', function (hooks) {
     assert.true(box.errors[0] instanceof Error)
 
     // A second render must not report the same errors again.
-    await fillIn('input', 'Grace')
+    await harness.fillInto('input', 'Grace')
     box.spec = { ...box.spec }
     await settled()
 
@@ -506,7 +512,7 @@ module('Integration | Render', function (hooks) {
     await settled()
 
     assert.deepEqual(harness.skeletons, ['a'])
-    assert.dom(harness.skeleton('a')).hasText('Loading')
+    await harness.textOf(harness.skeleton('a')).should.equal('Loading')
     assert.true(harness.find('main').contains(harness.skeleton('a')))
     await a11yAudit()
 
@@ -518,7 +524,7 @@ module('Integration | Render', function (hooks) {
     await settled()
 
     assert.deepEqual(harness.skeletons, [])
-    assert.dom(harness.find('a')).hasText('Here')
+    await harness.text('a').should.equal('Here')
     assert.deepEqual(box.errors, [])
     await a11yAudit()
   })
@@ -546,7 +552,7 @@ module('Integration | Render', function (hooks) {
 
     assert.deepEqual(harness.fallbacks, ['gone', 'loop'])
     assert.strictEqual(harness.findAll('loop').length, 1)
-    assert.dom(harness.find('good')).hasText('Good')
+    await harness.text('good').should.equal('Good')
     assert.deepEqual(
       box.errors.map(error => [error.elementId, error.code]),
       [
@@ -594,7 +600,7 @@ module('Integration | Render', function (hooks) {
       </template>,
     )
     const harness = new RenderHarness()
-    assert.dom('[data-box]').hasText('')
+    await harness.textOf('[data-box]').should.equal('')
     assert.deepEqual(harness.fallbacks, [])
 
     box.streaming = true
@@ -624,7 +630,9 @@ module('Integration | Render', function (hooks) {
 
     assert.strictEqual(harness.find('literal').textContent, html)
     assert.strictEqual(harness.find('fromState').textContent, `Say ${html}`)
-    assert.dom('script, b, img', harness.find('main')).doesNotExist()
+    await new RenderHarness({ within: harness.find('main') })
+      .countOf('script, b, img')
+      .should.equal(0)
     assert.strictEqual((window as { hacked?: boolean }).hacked, undefined)
     await a11yAudit()
   })
@@ -647,7 +655,7 @@ module('Integration | Render', function (hooks) {
     const [fixed, ada] = seenTextProps
     assert.deepEqual([fixed, ada], [{ text: 'Count 1' }, { text: 'Ada' }])
 
-    await fillIn('input', 'Grace')
+    await new RenderHarness().fillInto('input', 'Grace')
 
     const distinct = [...new Set(seenTextProps)]
     assert.deepEqual(distinct, [{ text: 'Count 1' }, { text: 'Ada' }, { text: 'Grace' }])
@@ -655,7 +663,7 @@ module('Integration | Render', function (hooks) {
     await a11yAudit()
   })
 
-  test('the built-in strings come from the translator of the app, and an argument wins', async function (assert) {
+  test('the built-in strings come from the translator of the app, and an argument wins', async function () {
     this.owner.register(
       'translator:main',
       { locale: 'fr', t: (message: { id: string }) => `[${message.id}]` },
@@ -674,11 +682,11 @@ module('Integration | Render', function (hooks) {
       </template>,
     )
     const harness = new RenderHarness()
-    assert.dom(harness.skeleton('later')).hasText('[marquetry.skeleton.label]')
+    await harness.textOf(harness.skeleton('later')).should.equal('[marquetry.skeleton.label]')
 
     box.streaming = false
     await settled()
-    assert.dom(harness.fallback('later')).hasText('[marquetry.fallback.label]')
+    await harness.textOf(harness.fallback('later')).should.equal('[marquetry.fallback.label]')
 
     await render(
       <template>
@@ -690,11 +698,11 @@ module('Integration | Render', function (hooks) {
         />
       </template>,
     )
-    assert.dom(harness.fallback('later')).hasText('Rien')
+    await harness.textOf(harness.fallback('later')).should.equal('Rien')
     await a11yAudit()
   })
 
-  test('@Fallback and @Skeleton replace the built-in components', async function (assert) {
+  test('@Fallback and @Skeleton replace the built-in components', async function () {
     const Fallback: TOC<FallbackSignature> = <template>
       <em ...attributes>{{@error.code}} for {{@id}}</em>
     </template>
@@ -716,12 +724,14 @@ module('Integration | Render', function (hooks) {
       </template>,
     )
     const harness = new RenderHarness()
-    assert.dom(harness.skeleton('later')).hasTagName('i').hasText('Wait for later')
+    await harness.tagNameOf(harness.skeleton('later')).should.equal('i')
+    await harness.textOf(harness.skeleton('later')).should.equal('Wait for later')
 
     box.streaming = false
     await rerender()
 
-    assert.dom(harness.fallback('later')).hasTagName('em').hasText('missing-child for later')
+    await harness.tagNameOf(harness.fallback('later')).should.equal('em')
+    await harness.textOf(harness.fallback('later')).should.equal('missing-child for later')
     await a11yAudit()
   })
 })

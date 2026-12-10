@@ -5,7 +5,7 @@ import { ComponentHarness } from '@harnessed-ts/core'
 import { dom } from '@harnessed-ts/dom'
 import { userEvent } from '@testing-library/user-event'
 import { Render } from '@ember-marquetry/ember'
-import { ConfirmHarness, Harness, RenderHarness } from '@ember-marquetry/test-support'
+import { ConfirmHarness, Harness, RenderHarness, the } from '@ember-marquetry/test-support'
 import { catalog, makeSpec } from '../fixtures/catalog'
 import { registry } from '../fixtures/registry.gts'
 
@@ -96,5 +96,54 @@ module('Integration | test-support on Harnessed', function (hooks) {
     await harness.cancel()
     await harness.confirmDialog.should.be.absent()
     await new RenderHarness({ within: container }).text('hello').should.equal('Hello')
+  })
+})
+
+const form = makeSpec(
+  'main',
+  {
+    main: { type: 'Stack', children: ['name', 'hello'] },
+    name: { type: 'TextInput', props: { label: 'Name', value: { $bind: '/name' } } },
+    hello: { type: 'Text', props: { text: { $template: 'Hello ${/name}' }, size: 3 } },
+  },
+  { name: 'Ada' },
+)
+
+module('Integration | test-support | element reads', function (hooks) {
+  setupRenderingTest(hooks)
+
+  hooks.beforeEach(async function () {
+    await render(
+      <template><Render @spec={{form}} @catalog={{catalog}} @registry={{registry}} /></template>,
+    )
+  })
+
+  test('the reads take an element or a selector, and each has a should', async function (assert) {
+    const harness = new RenderHarness()
+    await harness.textOf(harness.find('hello')).should.equal('Hello Ada')
+    await harness.textOf('[data-test-mq-element="hello"]').should.equal('Hello Ada')
+    await harness.attributeOf(harness.find('hello'), 'data-size').should.equal('3')
+    await harness.attributeOf('[data-test-mq-element="hello"]', 'title').should.be.null()
+    await harness.tagNameOf(harness.find('hello')).should.equal('span')
+    await harness.inputValue(harness.find('name')).should.equal('Ada')
+    await harness.countOf('input').should.equal(1)
+    await harness.countOf('textarea').should.equal(0)
+    await harness.isFocused('input').should.be.false()
+    assert.strictEqual(harness.elementAt('input'), harness.find('name').firstElementChild)
+    await assert.rejects(harness.textOf('[data-nothing]'), /found no "\[data-nothing\]"/)
+  })
+
+  test('fillInto types into the element or its first control, and clickOn focuses it', async function () {
+    const harness = new RenderHarness()
+    await harness.fillInto(harness.find('name'), 'Grace')
+    await harness.text('hello').should.equal('Hello Grace')
+    await harness.clickOn('input')
+    await harness.isFocused('input').should.be.true()
+  })
+
+  test('the() gives a plain value a should', async function (assert) {
+    await the('Ada').should.equal('Ada')
+    await the([1, 2]).should.eql([1, 2])
+    await assert.rejects(the('Ada').should.equal('Grace'), /Ada/, 'a should fails')
   })
 })

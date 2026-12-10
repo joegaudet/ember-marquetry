@@ -72,12 +72,12 @@ module('Integration | Render | @child', function (hooks) {
     )
     const harness = new RenderHarness()
 
-    assert.dom(harness.find('pick')).hasText('Second')
+    await harness.text('pick').should.equal('Second')
     assert.false(harness.has('a'))
 
     box.spec = specFor('a')
     await rerender()
-    assert.dom(harness.find('pick')).hasText('First')
+    await harness.text('pick').should.equal('First')
     await a11yAudit()
   })
 
@@ -95,7 +95,7 @@ module('Integration | Render | @child', function (hooks) {
     )
     const harness = new RenderHarness()
 
-    assert.dom(harness.find('pick')).hasText('')
+    await harness.text('pick').should.equal('')
     assert.false(harness.has('c'))
     assert.deepEqual(box.errors, [])
     await a11yAudit()

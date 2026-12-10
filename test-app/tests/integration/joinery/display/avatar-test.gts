@@ -36,7 +36,7 @@ module('Integration | joinery | Avatar', function (hooks) {
   // The browser loads an image with no click. A template must not put the state in a URL of
   // another host: the image request would send what the user types to that host.
   test('an image URL with another host is removed, and the initials show', async function (assert) {
-    await renderSpec(
+    const scene = await renderSpec(
       {
         root: {
           type: 'Avatar',
@@ -58,7 +58,7 @@ module('Integration | joinery | Avatar', function (hooks) {
       .filter(entry => entry.name.startsWith(leakUrl))
     assert.deepEqual(requests, [], 'the browser sent no request to the other host')
     assert.strictEqual(avatar.image, null)
-    assert.dom('img').doesNotExist()
+    await scene.harness.countOf('img').should.equal(0)
     assert.strictEqual(avatar.fallbackText, 'AL')
     await a11yAudit(BUT_THE_INITIALS)
   })

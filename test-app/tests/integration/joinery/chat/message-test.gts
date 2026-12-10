@@ -31,7 +31,7 @@ module('Integration | joinery | Message and Bubble', function (hooks) {
       ['Hello.', '<b>not bold</b>'],
       'the text is text, never HTML',
     )
-    assert.dom('b').doesNotExist()
+    await scene.harness.countOf('b').should.equal(0)
 
     const second = new BubbleHarness('second')
     assert.strictEqual(second.variant, 'muted')

@@ -6,6 +6,7 @@ import { mergeCatalogs } from '@ember-marquetry/core'
 import { mergeRegistries } from '@ember-marquetry/ember'
 import { catalog, registry } from '@ember-marquetry/joinery'
 import { codeBlockCatalog, codeBlockRegistry } from '@ember-marquetry/joinery/code-block'
+import { RenderHarness } from '@ember-marquetry/test-support'
 import { renderSpec } from '../../../helpers/joinery.gts'
 
 const options = {
@@ -48,7 +49,8 @@ module('Integration | joinery | add-ons | CodeBlock', function (hooks) {
       block.lines.map(line => line.number),
       [1, 2],
     )
-    assert.dom('b', block.element).doesNotExist('the code is text, not HTML')
+    // The code is text, not HTML.
+    await new RenderHarness({ within: block.element }).countOf('b').should.equal(0)
 
     await block.copy()
     assert.strictEqual(clipboard.text, code)
@@ -67,7 +69,8 @@ module('Integration | joinery | add-ons | CodeBlock', function (hooks) {
     assert.false(block.isNumbered)
     assert.false(block.isHighlighted)
     assert.strictEqual(block.code, 'ls -la\n<i>x</i>')
-    assert.dom('i', block.element).doesNotExist('the code is text, not HTML')
+    // The code is text, not HTML.
+    await new RenderHarness({ within: block.element }).countOf('i').should.equal(0)
     assert.strictEqual(block.copyButton, null)
     await a11yAudit()
   })
