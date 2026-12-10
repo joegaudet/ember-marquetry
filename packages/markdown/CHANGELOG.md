@@ -1,5 +1,11 @@
 # @ember-marquetry/markdown
 
+## 2.0.1
+
+### Patch Changes
+
+- a5ffa7b: The homepage and the docs links are now on https://ember-workbench.dev/.
+
 ## 2.0.0
 
 ### Patch Changes

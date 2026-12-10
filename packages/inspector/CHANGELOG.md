@@ -1,5 +1,18 @@
 # @ember-marquetry/inspector
 
+## 2.0.1
+
+### Patch Changes
+
+- a5ffa7b: The homepage and the docs links are now on https://ember-workbench.dev/.
+- 72c7051: The inspector gets each string that it shows from `translator:main`, as `@ember-marquetry/chat` does. The package exports `messages`: each string with its id, its English text and a note for translators. `InspectorHarness` gets `label` and `headers`.
+- Updated dependencies [a5ffa7b]
+- Updated dependencies [154c19c]
+- Updated dependencies [e74dd1a]
+  - @ember-marquetry/core@2.0.1
+  - @ember-marquetry/ember@2.0.1
+  - @ember-marquetry/test-support@2.0.1
+
 ## 2.0.0
 
 ### Patch Changes
