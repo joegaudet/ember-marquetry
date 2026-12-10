@@ -1,4 +1,5 @@
 import { buildCsp } from './csp'
+import { HostMachine } from './host-state'
 import {
   isJsonRpc,
   isOrigin,
@@ -174,7 +175,8 @@ export function createAppHost(options: AppHostOptions): AppHost {
   }
   if (options.tool) context.toolInfo = { tool: options.tool }
 
-  let state: AppHostState = 'waiting'
+  const machine = new HostMachine().start()
+  const state = () => machine.state.value as AppHostState
   let appModes: DisplayMode[] = ['inline']
   let inputSent = false
   let resultSent = false
@@ -187,8 +189,8 @@ export function createAppHost(options: AppHostOptions): AppHost {
   /** Sends a notification after the app is initialized, and queues it before. */
   function send(method: string, params: Record<string, unknown>) {
     const message: JsonRpcMessage = { jsonrpc: '2.0', method, params }
-    if (state === 'ready') post(message)
-    else if (state !== 'closed') queue.push(message)
+    if (state() === 'ready') post(message)
+    else if (state() !== 'closed') queue.push(message)
   }
 
   function capabilities() {
@@ -213,7 +215,7 @@ export function createAppHost(options: AppHostOptions): AppHost {
           appModes = modes.filter(
             (mode): mode is DisplayMode => typeof mode === 'string',
           ) as DisplayMode[]
-        if (state === 'waiting') state = 'loading'
+        if (machine.can.initialize) machine.initialize()
         return {
           protocolVersion: PROTOCOL_VERSION,
           hostCapabilities: capabilities(),
@@ -282,7 +284,7 @@ export function createAppHost(options: AppHostOptions): AppHost {
   function onNotification(method: string, params: Record<string, unknown>) {
     switch (method) {
       case SANDBOX_PROXY_READY:
-        if (state !== 'waiting') return
+        if (state() !== 'waiting') return
         post({
           jsonrpc: '2.0',
           method: SANDBOX_RESOURCE_READY,
@@ -290,8 +292,8 @@ export function createAppHost(options: AppHostOptions): AppHost {
         })
         return
       case 'ui/notifications/initialized':
-        if (state === 'closed' || state === 'ready') return
-        state = 'ready'
+        if (!machine.can.initialized) return
+        machine.initialized()
         for (const message of queue.splice(0)) post(message)
         return
       case 'ui/notifications/size-changed': {
@@ -322,11 +324,11 @@ export function createAppHost(options: AppHostOptions): AppHost {
         error instanceof RpcError ? error.message : 'The host could not complete the request'
       reply = { jsonrpc: '2.0', id, error: { code, message } }
     }
-    if (state !== 'closed') post(reply)
+    if (state() !== 'closed') post(reply)
   }
 
   function onMessage(event: MessageEvent) {
-    if (state === 'closed' || event.source !== frame || event.origin !== proxyOrigin) return
+    if (state() === 'closed' || event.source !== frame || event.origin !== proxyOrigin) return
     const data: unknown = event.data
     if (!isJsonRpc(data)) return
     const params = 'params' in data && isRecord(data.params) ? data.params : {}
@@ -340,7 +342,7 @@ export function createAppHost(options: AppHostOptions): AppHost {
   }
 
   function dispose() {
-    state = 'closed'
+    if (machine.can.close) machine.close()
     queue.length = 0
     pending.clear()
     options.window.removeEventListener('message', onMessage)
@@ -348,7 +350,7 @@ export function createAppHost(options: AppHostOptions): AppHost {
 
   return {
     get state() {
-      return state
+      return state()
     },
     get context() {
       return context
@@ -382,11 +384,11 @@ export function createAppHost(options: AppHostOptions): AppHost {
     },
     setContext(change) {
       context = { ...context, ...change }
-      if (state === 'ready')
+      if (state() === 'ready')
         post({ jsonrpc: '2.0', method: 'ui/notifications/host-context-changed', params: change })
     },
     async teardown(reason, timeout = 3000) {
-      if (state !== 'ready') {
+      if (state() !== 'ready') {
         dispose()
         return
       }

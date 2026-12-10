@@ -1012,7 +1012,14 @@ importers:
 
   packages/markdown: {}
 
-  packages/mcp-apps: {}
+  packages/mcp-apps:
+    dependencies:
+      '@real-enums/core':
+        specifier: ^2.2.0
+        version: 2.3.0
+      '@switchyard-ts/core':
+        specifier: '>=0.5.0 <0.9.0'
+        version: 0.8.0(@real-enums/core@2.3.0)
 
   packages/skills: {}
 

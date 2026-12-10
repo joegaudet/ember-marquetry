@@ -6,10 +6,32 @@ import { after, before, test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { createServer } from 'node:http'
+import { createRequire } from 'node:module'
+import { dirname, relative } from 'node:path'
 import { chromium } from 'playwright'
 import { createProxyPage } from '../dist/proxy-page.js'
 
 const dist = new URL('../dist/', import.meta.url)
+
+// `dist/index.js` imports its dependencies by name. The host page gets them through an import
+// map, and the server sends each file from the folder of its package.
+const require = createRequire(import.meta.url)
+const entries = {
+  '@switchyard-ts/core': require.resolve('@switchyard-ts/core'),
+  '@real-enums/core': require.resolve('@real-enums/core'),
+}
+entries['@sindresorhus/is'] = createRequire(entries['@switchyard-ts/core']).resolve(
+  '@sindresorhus/is',
+)
+const depDirs = Object.values(entries).map(entry => dirname(entry))
+const importMap = JSON.stringify({
+  imports: Object.fromEntries(
+    Object.entries(entries).map(([name, entry], i) => [
+      name,
+      `/deps/${i}/${relative(depDirs[i], entry)}`,
+    ]),
+  ),
+})
 
 /** What the app does. It reports each result to the host through the proxy, as a log. */
 const APP = `<!doctype html><html><body><script>
@@ -39,6 +61,7 @@ top.postMessage({ jsonrpc: '2.0', id: 2, method: 'ui/open-link', params: { url: 
 const HOST = `<!doctype html><html lang="en"><head><title>Host</title></head><body>
 <p id="private">The private data of the host</p>
 <iframe title="App" sandbox="allow-scripts allow-same-origin"></iframe>
+<script type="importmap">IMPORT_MAP</script>
 <script type="module">
 import { createAppHost } from '/mcp-apps/index.js'
 const frame = document.querySelector('iframe')
@@ -97,7 +120,9 @@ before(async () => {
       secretRequests++
       response.writeHead(200, { 'access-control-allow-origin': '*' }).end('secret')
     } else if (path === '/') {
-      response.writeHead(200, { 'content-type': 'text/html' }).end(HOST)
+      response
+        .writeHead(200, { 'content-type': 'text/html' })
+        .end(HOST.replace('IMPORT_MAP', importMap))
     } else if (path === '/away.html') {
       const away = AWAY.replace('SECRET_URL', JSON.stringify(`${hostOrigin}/secret`))
       response.writeHead(200, { 'content-type': 'text/html' }).end(away)
@@ -105,6 +130,10 @@ before(async () => {
       response.writeHead(200, { 'content-type': 'text/html' }).end(STRANGER)
     } else if (/^\/mcp-apps\/[\w-]+\.js$/.test(path)) {
       const file = await readFile(new URL(path.slice('/mcp-apps/'.length), dist))
+      response.writeHead(200, { 'content-type': 'text/javascript' }).end(file)
+    } else if (/^\/deps\/\d+\/[\w/.-]+\.js$/.test(path) && !path.includes('..')) {
+      const [, , index, ...rest] = path.split('/')
+      const file = await readFile(`${depDirs[Number(index)]}/${rest.join('/')}`)
       response.writeHead(200, { 'content-type': 'text/javascript' }).end(file)
     } else {
       response.writeHead(404).end()
