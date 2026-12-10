@@ -4,8 +4,9 @@ import { htmlSafe } from '@ember/template'
 import { waitForPromise } from '@ember/test-waiters'
 import { Render, type MarquetryError } from '@ember-marquetry/ember'
 import { Confirm } from '@ember-marquetry/joinery'
+import { Table } from '@ember-joinery/ember'
 import { highlight } from '../highlight.ts'
-import { DEFAULT_THEME, stageTokens } from '../preview.ts'
+import { DEFAULT_THEME, pageIsDark, stageTokens } from '../preview.ts'
 import { catalogExamples, guideCatalog, guideRegistry, propsOf } from '../guide-catalog.ts'
 
 interface CatalogComponentSignature {
@@ -17,6 +18,9 @@ interface CatalogComponentSignature {
 
 const SCHEMA = guideCatalog.jsonSchema()
 const TOKENS = htmlSafe(stageTokens(DEFAULT_THEME))
+/** The page's own theme, for the props table: Joinery's style sheets apply in a stage only. */
+const PAGE_DARK = pageIsDark()
+const PAGE_TOKENS = htmlSafe(stageTokens({ ...DEFAULT_THEME, dark: PAGE_DARK }))
 const noop = () => undefined
 
 /**
@@ -109,21 +113,32 @@ export class CatalogComponent extends Component<CatalogComponentSignature> {
 
       <h2 id="props">Props</h2>
       {{#if this.props.length}}
-        <table data-test-catalog-props>
-          <thead>
-            <tr><th>Prop</th><th>Type</th><th>Required</th><th>Description</th></tr>
-          </thead>
-          <tbody>
-            {{#each this.props as |prop|}}
-              <tr>
-                <td><code>{{prop.name}}</code></td>
-                <td><code>{{prop.type}}</code></td>
-                <td>{{if prop.required "Yes" "No"}}</td>
-                <td>{{prop.description}}</td>
-              </tr>
-            {{/each}}
-          </tbody>
-        </table>
+        <div
+          class="catalog-props {{if PAGE_DARK 'dark'}}"
+          data-style={{DEFAULT_THEME.style}}
+          style={{PAGE_TOKENS}}
+        >
+          <Table data-test-catalog-props as |t|>
+            <t.Header>
+              <t.Row>
+                <t.Head>Prop</t.Head>
+                <t.Head>Type</t.Head>
+                <t.Head>Required</t.Head>
+                <t.Head>Description</t.Head>
+              </t.Row>
+            </t.Header>
+            <t.Body>
+              {{#each this.props as |prop|}}
+                <t.Row>
+                  <t.Cell><code>{{prop.name}}</code></t.Cell>
+                  <t.Cell><code>{{prop.type}}</code></t.Cell>
+                  <t.Cell>{{if prop.required "Yes" "No"}}</t.Cell>
+                  <t.Cell>{{prop.description}}</t.Cell>
+                </t.Row>
+              {{/each}}
+            </t.Body>
+          </Table>
+        </div>
       {{else}}
         <p>The component has no props.</p>
       {{/if}}
