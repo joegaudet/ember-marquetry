@@ -2,7 +2,8 @@ import Component from '@glimmer/component'
 import type { TOC } from '@ember/component/template-only'
 import { Badge, ScrollArea, Table, Tabs } from '@ember-joinery/ember'
 import type { Spec, StreamError } from '@ember-marquetry/core'
-import type { GenerationPatch, MarquetryError } from '@ember-marquetry/ember'
+import { translate, type GenerationPatch, type MarquetryError } from '@ember-marquetry/ember'
+import { messages } from '../messages.ts'
 import {
   json,
   problems,
@@ -38,8 +39,10 @@ const NONE: readonly never[] = []
 const next = (depth: number): number => depth + 1
 const value = (patch: GenerationPatch): string => ('value' in patch.op ? json(patch.op.value) : '')
 
+type Translate = (message: (typeof messages)[keyof typeof messages]) => string
+
 interface NodeSignature {
-  Args: { node: InspectorNode; depth: number }
+  Args: { node: InspectorNode; depth: number; t: Translate }
 }
 
 /**
@@ -51,16 +54,16 @@ const TreeNode: TOC<NodeSignature> = <template>
     <li data-test-mq-inspector-node={{@node.id}} data-depth={{@depth}}>
       <code>{{@node.id}}</code>
       {{#if @node.missing}}
-        <Badge @variant="outline">missing</Badge>
+        <Badge @variant="outline">{{@t messages.missing}}</Badge>
       {{else}}
         <Badge @variant="secondary" data-test-mq-inspector-type>{{@node.type}}</Badge>
       {{/if}}
-      {{#if @node.slot}}<span>in slot <code>{{@node.slot}}</code></span>{{/if}}
-      {{#if @node.cycle}}<Badge @variant="outline">cycle</Badge>{{/if}}
+      {{#if @node.slot}}<span>{{@t messages.inSlot}} <code>{{@node.slot}}</code></span>{{/if}}
+      {{#if @node.cycle}}<Badge @variant="outline">{{@t messages.cycle}}</Badge>{{/if}}
       {{#if @node.children.length}}
         <ul>
           {{#each @node.children as |child|}}
-            <TreeNode @node={{child}} @depth={{next @depth}} />
+            <TreeNode @node={{child}} @depth={{next @depth}} @t={{@t}} />
           {{/each}}
         </ul>
       {{/if}}
@@ -81,8 +84,10 @@ const Empty: TOC<{ Blocks: { default: [] } }> = <template>
  */
 export class Inspector extends Component<InspectorSignature> {
   get label(): string {
-    return this.args.label ?? 'Marquetry inspector'
+    return this.args.label ?? this.t(messages.label)
   }
+
+  t: Translate = message => translate(this, message)
 
   get tree(): InspectorNode[] {
     return specTree(this.args.spec)
@@ -110,13 +115,13 @@ export class Inspector extends Component<InspectorSignature> {
     <section class="mq-inspector" aria-label={{this.label}} data-test-mq-inspector ...attributes>
       <Tabs @defaultValue="spec" as |tabs|>
         <tabs.List aria-label={{this.label}}>
-          <tabs.Trigger @value="spec" data-test-mq-inspector-tab="spec">Spec</tabs.Trigger>
+          <tabs.Trigger @value="spec" data-test-mq-inspector-tab="spec">{{this.t messages.spec}}</tabs.Trigger>
           <tabs.Trigger @value="patches" data-test-mq-inspector-tab="patches">
-            Patches ({{this.patches.length}})
+            {{this.t messages.patches}} ({{this.patches.length}})
           </tabs.Trigger>
-          <tabs.Trigger @value="state" data-test-mq-inspector-tab="state">State</tabs.Trigger>
+          <tabs.Trigger @value="state" data-test-mq-inspector-tab="state">{{this.t messages.state}}</tabs.Trigger>
           <tabs.Trigger @value="problems" data-test-mq-inspector-tab="problems">
-            Problems ({{this.problems.length}})
+            {{this.t messages.problems}} ({{this.problems.length}})
           </tabs.Trigger>
         </tabs.List>
 
@@ -124,10 +129,10 @@ export class Inspector extends Component<InspectorSignature> {
           <ScrollArea style="height: 24rem;">
             {{#if this.tree.length}}
               <ul data-test-mq-inspector-tree>
-                {{#each this.tree as |node|}}<TreeNode @node={{node}} @depth={{0}} />{{/each}}
+                {{#each this.tree as |node|}}<TreeNode @node={{node}} @depth={{0}} @t={{this.t}} />{{/each}}
               </ul>
             {{else}}
-              <Empty>The spec has no root element.</Empty>
+              <Empty>{{this.t messages.noRoot}}</Empty>
             {{/if}}
             <pre data-test-mq-inspector-json="spec" style="margin: 0; font-size: 0.75rem; white-space: pre-wrap; overflow-wrap: anywhere;">{{json @spec}}</pre>
           </ScrollArea>
@@ -137,13 +142,13 @@ export class Inspector extends Component<InspectorSignature> {
           <ScrollArea style="height: 24rem;">
             {{#if this.patches.length}}
               <Table as |table|>
-                <table.Caption>The patches of the stream, in order.</table.Caption>
+                <table.Caption>{{this.t messages.patchesCaption}}</table.Caption>
                 <table.Header>
                   <table.Row>
-                    <table.Head>Line</table.Head>
-                    <table.Head>Operation</table.Head>
-                    <table.Head>Path</table.Head>
-                    <table.Head>Value</table.Head>
+                    <table.Head>{{this.t messages.line}}</table.Head>
+                    <table.Head>{{this.t messages.operation}}</table.Head>
+                    <table.Head>{{this.t messages.path}}</table.Head>
+                    <table.Head>{{this.t messages.value}}</table.Head>
                   </table.Row>
                 </table.Header>
                 <table.Body>
@@ -158,7 +163,7 @@ export class Inspector extends Component<InspectorSignature> {
                 </table.Body>
               </Table>
             {{else}}
-              <Empty>No patches.</Empty>
+              <Empty>{{this.t messages.noPatches}}</Empty>
             {{/if}}
           </ScrollArea>
         </tabs.Content>
@@ -173,12 +178,12 @@ export class Inspector extends Component<InspectorSignature> {
           <ScrollArea style="height: 24rem;">
             {{#if this.problems.length}}
               <Table as |table|>
-                <table.Caption>The problems of the spec, the stream and the render.</table.Caption>
+                <table.Caption>{{this.t messages.problemsCaption}}</table.Caption>
                 <table.Header>
                   <table.Row>
-                    <table.Head>Source</table.Head>
-                    <table.Head>Where</table.Head>
-                    <table.Head>Message</table.Head>
+                    <table.Head>{{this.t messages.source}}</table.Head>
+                    <table.Head>{{this.t messages.where}}</table.Head>
+                    <table.Head>{{this.t messages.message}}</table.Head>
                   </table.Row>
                 </table.Header>
                 <table.Body>
@@ -194,7 +199,7 @@ export class Inspector extends Component<InspectorSignature> {
                 </table.Body>
               </Table>
             {{else}}
-              <Empty>No problems.</Empty>
+              <Empty>{{this.t messages.noProblems}}</Empty>
             {{/if}}
           </ScrollArea>
         </tabs.Content>
