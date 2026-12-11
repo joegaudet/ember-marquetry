@@ -2,9 +2,11 @@ import { tracked } from '@glimmer/tracking'
 import {
   createSpecStream,
   emptySpec,
+  startRunSpan,
   type Catalog,
   type Issue,
   type PatchOp,
+  type RunOutcome,
   type Spec,
   type StreamError,
   type StreamEvent,
@@ -115,6 +117,11 @@ class GenerationMachine extends Machine<GenerationState> {
   })
   async read(signal: AbortSignal) {
     const stream = createSpecStream({ spec: this.spec, mixed: this.options.mixed })
+    // The OpenTelemetry span of the run: counts and the outcome, and no content. The loop only
+    // adds to a count. With no SDK in the page, the span does nothing.
+    const run = startRunSpan('generation')
+    let outcome: RunOutcome = 'done'
+    let failure: unknown
     const apply = (events: StreamEvent[]) => {
       let text = ''
       const patches: GenerationPatch[] = []
@@ -123,13 +130,19 @@ class GenerationMachine extends Machine<GenerationState> {
         else if (event.type === 'patch') patches.push({ line: event.line, op: event.op })
       }
       if (text !== '') this.text += text
-      if (patches.length > 0) this.patches = [...this.patches, ...patches]
+      if (patches.length > 0) {
+        this.patches = [...this.patches, ...patches]
+        run.count('patch', patches.length)
+      }
       if (stream.spec !== this.spec) this.spec = stream.spec
       if (stream.errors.length !== this.errors.length) this.errors = [...stream.errors]
     }
     try {
       const source = this.source!
-      const reader = open(await (typeof source === 'function' ? source(signal) : source))
+      // A request that the source starts gets the trace context of the run span.
+      const reader = open(
+        await run.active(() => (typeof source === 'function' ? source(signal) : source)),
+      )
       // A read that waits does not see the abort, so the abort ends the loop from the outside.
       const stop = new Promise<{ done: true; value?: undefined }>(resolve => {
         const onAbort = () => {
@@ -141,8 +154,11 @@ class GenerationMachine extends Machine<GenerationState> {
       })
       const decoder = new TextDecoder()
       for (;;) {
-        const { done, value } = await Promise.race([reader.next(), stop])
-        if (signal.aborted) return
+        const { done, value } = await Promise.race([run.active(() => reader.next()), stop])
+        if (signal.aborted) {
+          outcome = 'aborted'
+          return
+        }
         if (done) break
         if (value === undefined) continue
         apply(
@@ -152,9 +168,17 @@ class GenerationMachine extends Machine<GenerationState> {
       apply(stream.end())
     } catch (error) {
       // An error after an abort is the result of the abort. It is not a failure of the run.
-      if (signal.aborted) return
+      if (signal.aborted) {
+        outcome = 'aborted'
+        return
+      }
+      outcome = 'error'
+      failure = error
       this.error = error
       throw error
+    } finally {
+      run.count('stream_error', stream.errors.length)
+      run.end(outcome, failure)
     }
   }
 }

@@ -1,3 +1,5 @@
+import { injectTraceContext } from '@ember-marquetry/core'
+
 /** A response whose status is not in the 200 range. */
 export class HttpError extends Error {
   override name = 'HttpError'
@@ -106,7 +108,14 @@ export function streamFrom(
   const { fetch: fetcher = globalThis.fetch, format = 'auto', ...init } = options
 
   return async function* (signal) {
-    const response = await fetcher(input, { ...init, signal })
+    // The trace context of the active span goes in the headers of the request (W3C
+    // `traceparent`). With no OpenTelemetry SDK in the page, the request does not change.
+    const given = init.headers ?? (input instanceof Request ? input.headers : undefined)
+    const headers = injectTraceContext(given)
+    const response = await fetcher(
+      input,
+      headers === given ? { ...init, signal } : { ...init, headers, signal },
+    )
     if (!response.ok) {
       const text = await response.text().catch(() => '')
       throw new HttpError(response.status, response.statusText, text)

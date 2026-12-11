@@ -18,6 +18,7 @@ import { Chat, type ToolComponentSignature } from '@ember-marquetry/chat'
 import { ChatHarness, scriptedTransport } from '@ember-marquetry/chat/test-support'
 import { catalog, registry } from '@ember-marquetry/joinery'
 import { RenderHarness } from '@ember-marquetry/test-support'
+import { recordSpans, spanText } from '../../helpers/otel'
 
 const start: AgentEvent = { type: 'run-start' }
 const finish: AgentEvent = { type: 'finish' }
@@ -421,6 +422,90 @@ module('Integration | chat | Chat', function (hooks) {
     await chat.send('Hi')
     assert.deepEqual(chat.notices, ['Line 3: The line is not JSON'])
     assert.false(chat.messages[1]!.text.includes('tokens'))
+    await a11yAudit()
+  })
+})
+
+module('Integration | chat | Chat | OpenTelemetry', function (hooks) {
+  setupRenderingTest(hooks)
+  const recorder = recordSpans(hooks)
+
+  test('a run makes one run span, and one span for each tool call, with no content', async function (assert) {
+    const Weather: TOC<ToolComponentSignature> = <template>
+      <p data-test-weather>{{@part.status}}</p>
+    </template>
+    const toolComponents = { weather: Weather }
+    const transport = scriptedTransport([
+      [
+        start,
+        say('SECRET-text'),
+        { type: 'tool-call', toolCallId: 'w1', toolName: 'weather', input: { city: 'SECRET-in' } },
+        { type: 'tool-result', toolCallId: 'w1', output: { sky: 'SECRET-out' } },
+        { type: 'tool-call', toolCallId: 'd1', toolName: 'SECRET-tool', input: {} },
+        { type: 'tool-result', toolCallId: 'd1', error: 'SECRET-error' },
+        finish,
+      ],
+    ])
+    await render(
+      <template>
+        <Chat
+          @transport={{transport}}
+          @catalog={{catalog}}
+          @registry={{registry}}
+          @toolComponents={{toolComponents}}
+        />
+      </template>,
+    )
+    const chat = new ChatHarness()
+    await chat.send('SECRET-prompt')
+
+    assert.deepEqual(recorder.names(), ['execute_tool weather', 'execute_tool', 'marquetry.run'])
+    const run = recorder.named('marquetry.run')
+    assert.deepEqual(run.attributes, {
+      'marquetry.run.kind': 'chat',
+      'marquetry.run.outcome': 'done',
+      'marquetry.run.event_count': 7,
+      'marquetry.run.tool_call_count': 2,
+      'marquetry.run.patch_count': 0,
+    })
+    const tool = recorder.named('execute_tool weather')
+    assert.strictEqual(tool.parentSpanContext?.spanId, run.spanContext().spanId)
+    assert.deepEqual(tool.attributes, {
+      'gen_ai.operation.name': 'execute_tool',
+      'gen_ai.tool.name': 'weather',
+      'gen_ai.tool.call.id': 'w1',
+      'marquetry.tool.status': 'output-available',
+    })
+    assert.false(spanText(recorder.spans()).includes('SECRET'))
+    await a11yAudit()
+  })
+
+  test('the stop button ends the run span as aborted, and an error ends it as an error', async function (assert) {
+    const transport = scriptedTransport()
+    transport.push(start, say('Partial'))
+    await render(
+      <template>
+        <Chat @transport={{transport}} @catalog={{catalog}} @registry={{registry}} />
+      </template>,
+    )
+    const chat = new ChatHarness()
+    const sent = chat.send('Write a long story')
+    await waitUntil(() => chat.isStreaming && chat.messages[1]?.text === 'Partial')
+    assert.deepEqual(recorder.spans(), [], 'the span is open while the reply streams')
+    await chat.stop()
+    await sent
+    assert.strictEqual(
+      recorder.named('marquetry.run').attributes['marquetry.run.outcome'],
+      'aborted',
+    )
+
+    transport.push(start, { type: 'error', message: 'SECRET-busy' })
+    transport.end()
+    await chat.send('Again')
+    const [, failed] = recorder.spans()
+    assert.strictEqual(failed?.attributes['marquetry.run.outcome'], 'error')
+    assert.strictEqual(failed?.attributes['error.type'], 'agent_error')
+    assert.false(spanText(recorder.spans()).includes('SECRET'))
     await a11yAudit()
   })
 })

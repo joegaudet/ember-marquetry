@@ -62,6 +62,8 @@
     "@jig-ts/harnessed": "^0.2.0",
     "@jig-ts/test": "^0.2.0",
     "@jig-ts/vite": "^0.2.0",
+    "@opentelemetry/api": "~1.9.0",
+    "@opentelemetry/sdk-trace-base": "^2.12.0",
     "@rollup/plugin-babel": "^7.1.0",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/user-event": "^14.6.14",

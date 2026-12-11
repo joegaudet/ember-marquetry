@@ -161,3 +161,26 @@ length, number and item limits, `uniqueItems`, and the formats `email`, `uri` (h
 model can stop the page. It also does not read references or combinators. Each keyword that it
 does not read is in `issues`, and a schema deeper than 32 levels checks nothing. Pass
 `{ messages }` to translate the messages. The server must validate the data again.
+
+## Telemetry
+
+Marquetry makes OpenTelemetry spans with `@opentelemetry/api`, a peer dependency. With no
+OpenTelemetry SDK in the page, each call does nothing.
+
+```bash
+pnpm add @opentelemetry/api
+```
+
+- `TRACER_NAME` is the name of the tracer: `@ember-marquetry/core`.
+- `startRunSpan(kind)` starts the `marquetry.run` span of one run. `Generation` uses it.
+- `traceAgentRun(events, signal, { toolNames })` gives the events of an agent run unchanged. It
+  makes the run span, and one `execute_tool` span for each tool call. `<Chat>` uses it.
+- `traceToolCall(toolName, call)` makes an `execute_tool` span around a tool call that the
+  browser runs.
+- `injectTraceContext(headers)` adds the W3C `traceparent` header of the active span to the
+  headers of a request. `streamFrom` of `@ember-marquetry/sse` uses it.
+
+A span holds names, counts and an outcome. It never holds a prompt, text of the model, a spec,
+the input or the output of a tool, or the message of an error. Marquetry makes no model call,
+so it makes no `chat` span: your server makes that span. The guide has the list of the
+attributes: [Telemetry](https://ember-workbench.dev/marquetry/guide/production/telemetry).

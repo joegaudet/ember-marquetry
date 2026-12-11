@@ -8,4 +8,5 @@ export { getAt, isPlainObject, joinPointer, parsePointer, safeGetAt } from './po
 export * from './replay'
 export * from './spec'
 export * from './stream'
+export * from './telemetry'
 export * from './thread'

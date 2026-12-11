@@ -4,7 +4,7 @@ import { registerDestructor } from '@ember/destroyable'
 import { waitForPromise } from '@ember/test-waiters'
 import { modifier } from 'ember-modifier'
 import { Alert } from '@ember-joinery/ember'
-import type { MessagePart } from '@ember-marquetry/core'
+import { traceToolCall, type MessagePart } from '@ember-marquetry/core'
 import { translate } from '@ember-marquetry/ember'
 import {
   createAppHost,
@@ -130,7 +130,8 @@ export class McpApp extends Component<McpAppSignature> {
       if ((part.approvalId !== undefined && name === part.toolName) || needsApproval?.(name)) {
         return Promise.reject(new Error(`The tool "${name}" needs the approval of the user`))
       }
-      return call(name, args)
+      // The host checked the name against the tools of the server, so it can go into a span.
+      return traceToolCall(name, () => call(name, args))
     }
   }
 

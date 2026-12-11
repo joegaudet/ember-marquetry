@@ -19,6 +19,7 @@ import {
   emptyThread,
   reduceThread,
   setSurfaceState,
+  traceAgentRun,
   type AgentEvent,
   type ChatTransport,
   type Thread,
@@ -152,6 +153,16 @@ export class Chat extends Component<ChatSignature> implements ChatContext {
     this.args.onThreadChange?.(next)
   }
 
+  /** The tool names that the app registers. Only these names go into a span. */
+  get #toolNames(): string[] {
+    const { toolComponents, mcpApps } = this.args
+    return [
+      ...Object.keys(toolComponents ?? {}),
+      ...(mcpApps?.tools ?? []).map(tool => tool.name),
+      ...(mcpApps?.serverTools ?? []).map(tool => tool.name),
+    ]
+  }
+
   setDraft = (value: string) => (this.draft = value)
 
   submit = (event: SubmitEvent) => {
@@ -207,7 +218,14 @@ export class Chat extends Component<ChatSignature> implements ChatContext {
   async #read(controller: AbortController): Promise<void> {
     const apply = (event: AgentEvent) => this.#update(reduceThread(this.#base, event))
     try {
-      for await (const event of this.args.transport.send(this.#base, controller.signal)) {
+      // `traceAgentRun` makes the OpenTelemetry span of the run and of each tool call: names,
+      // counts and the outcome, and no content. With no SDK in the page, it does nothing.
+      const events = traceAgentRun(
+        this.args.transport.send(this.#base, controller.signal),
+        controller.signal,
+        { toolNames: this.#toolNames },
+      )
+      for await (const event of events) {
         if (isDestroying(this)) break
         apply(event)
       }

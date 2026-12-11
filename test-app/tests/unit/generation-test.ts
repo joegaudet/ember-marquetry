@@ -2,9 +2,11 @@ import { module, test } from 'qunit'
 import { setupTest } from 'test-app/tests/helpers'
 import { settled, waitUntil } from '@ember/test-helpers'
 import { destroy } from '@ember/destroyable'
+import { injectTraceContext, TRACER_NAME } from '@ember-marquetry/core'
 import { Generation, GenerationState } from '@ember-marquetry/ember'
 import { scriptedStream, streamOf } from '@ember-marquetry/test-support'
 import { catalog } from '../fixtures/catalog'
+import { recordSpans, spanText } from '../helpers/otel'
 
 const ROOT = { op: 'add', path: '/root', value: 'main' }
 const MAIN = { op: 'add', path: '/elements/main', value: { type: 'Text', props: { text: 'Hi' } } }
@@ -266,5 +268,84 @@ module('Unit | Generation', function (hooks) {
     await settled()
 
     assert.true(stream.aborted)
+  })
+})
+
+module('Unit | Generation | OpenTelemetry', function (hooks) {
+  setupTest(hooks)
+  const recorder = recordSpans(hooks)
+
+  test('a run that ends makes one run span with counts, and no content', async function (assert) {
+    const generation = new Generation({ owner: this.owner })
+    const stream = scriptedStream()
+    generation.run(stream)
+    stream.push(ROOT)
+    stream.push({ ...MAIN, value: { type: 'Text', props: { text: 'SECRET-spec' } } })
+    stream.pushRaw('SECRET-bad-line\n')
+    await waitUntil(() => generation.errors.length === 1)
+    assert.deepEqual(recorder.spans(), [], 'the span is open while the stream is open')
+    stream.end()
+    await settled()
+
+    assert.strictEqual(generation.status, GenerationState.Done)
+    const run = recorder.named('marquetry.run')
+    assert.strictEqual(run.instrumentationScope.name, TRACER_NAME)
+    assert.deepEqual(run.attributes, {
+      'marquetry.run.kind': 'generation',
+      'marquetry.run.outcome': 'done',
+      'marquetry.run.patch_count': 2,
+      'marquetry.run.stream_error_count': 1,
+    })
+    assert.false(spanText(recorder.spans()).includes('SECRET'))
+  })
+
+  test('a source that throws ends the run span with the type of the error only', async function (assert) {
+    const generation = new Generation({ owner: this.owner })
+    generation.run(() => Promise.reject(new TypeError('SECRET-message')))
+    await settled()
+
+    assert.strictEqual(generation.status, GenerationState.Error)
+    const run = recorder.named('marquetry.run')
+    assert.strictEqual(run.attributes['marquetry.run.outcome'], 'error')
+    assert.strictEqual(run.attributes['error.type'], 'TypeError')
+    assert.false(spanText(recorder.spans()).includes('SECRET'))
+  })
+
+  test('an abort ends the run span as aborted, and a second run makes a second span', async function (assert) {
+    const generation = new Generation({ owner: this.owner })
+    const first = scriptedStream()
+    generation.run(first)
+    first.push(ROOT)
+    await waitUntil(() => generation.spec.root === 'main')
+    generation.abort()
+    await settled()
+    assert.deepEqual(
+      recorder.spans().map(span => span.attributes['marquetry.run.outcome']),
+      ['aborted'],
+    )
+    assert.strictEqual(recorder.spans()[0]?.attributes['error.type'], undefined)
+
+    const second = scriptedStream()
+    generation.run(second)
+    second.end()
+    await settled()
+    assert.deepEqual(
+      recorder.spans().map(span => span.attributes['marquetry.run.outcome']),
+      ['aborted', 'done'],
+    )
+  })
+
+  test('a request that the source starts gets the trace context of the run span', async function (assert) {
+    const generation = new Generation({ owner: this.owner })
+    const seen: (HeadersInit | undefined)[] = []
+    // A source as `streamFrom` makes it: the request starts in the first step of the stream.
+    generation.run(async function* () {
+      seen.push(injectTraceContext(undefined))
+      yield JSON.stringify(ROOT) + '\n'
+    })
+    await settled()
+
+    const { traceId, spanId } = recorder.named('marquetry.run').spanContext()
+    assert.strictEqual(new Headers(seen[0]).get('traceparent'), `00-${traceId}-${spanId}-01`)
   })
 })

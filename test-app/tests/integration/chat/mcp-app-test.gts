@@ -8,6 +8,7 @@ import type { UiTool } from '@ember-marquetry/mcp-apps'
 import { Chat, McpApp, type McpAppResource, type McpAppsConfig } from '@ember-marquetry/chat'
 import { ChatHarness, McpAppHarness, scriptedTransport } from '@ember-marquetry/chat/test-support'
 import { catalog, registry } from '@ember-marquetry/joinery'
+import { recordSpans, spanText } from '../../helpers/otel'
 
 type ToolPart = Extract<MessagePart, { type: 'tool' }>
 
@@ -486,6 +487,63 @@ module('Integration | chat | McpApp', function (hooks) {
     assert.strictEqual(new McpAppHarness('w1').frame?.getAttribute('src'), proxyUrl)
     assert.strictEqual(chat.tool('s1').status, 'input-available')
     await chat.countOf('[data-test-mq-mcp-app="s1"]').should.equal(0)
+    await a11yAudit()
+  })
+})
+
+module('Integration | chat | McpApp | OpenTelemetry', function (hooks) {
+  setupRenderingTest(hooks)
+  const recorder = recordSpans(hooks)
+
+  test('a tool call of the app makes an execute_tool span, with no arguments and no result', async function (assert) {
+    const pay: UiTool = { name: 'pay' }
+    const serverTools = [weather, pay]
+    const onCallTool = (name: string) =>
+      name === 'pay'
+        ? Promise.resolve({ content: [{ type: 'text', text: 'SECRET-result' }] })
+        : Promise.reject(new RangeError('SECRET-message'))
+    const loadResource = () => Promise.resolve({ html: '<p>Weather</p>' })
+    const echo = recordEchoes()
+    await render(
+      <template>
+        <McpApp
+          @part={{part}}
+          @tool={{weather}}
+          @serverTools={{serverTools}}
+          @proxyUrl={{proxyUrl}}
+          @loadResource={{loadResource}}
+          @onCallTool={{onCallTool}}
+        />
+      </template>,
+    )
+    await waitUntil(() => echo.echoes.includes('loaded'))
+    const frame = new McpAppHarness('w1').frame!.contentWindow
+    const call = (id: number, name: string) =>
+      postFrom(frame, proxyOrigin, {
+        jsonrpc: '2.0',
+        id,
+        method: 'tools/call',
+        params: { name, arguments: { card: 'SECRET-argument' } },
+      })
+    call(7, 'pay')
+    call(8, 'weather')
+    call(9, 'SECRET-unknown-tool')
+    await waitUntil(() => [7, 8, 9].every(id => echo.find(e => e.id === id)))
+    echo.stop()
+
+    assert.deepEqual(recorder.names().sort(), ['execute_tool pay', 'execute_tool weather'])
+    assert.deepEqual(recorder.named('execute_tool pay').attributes, {
+      'gen_ai.operation.name': 'execute_tool',
+      'gen_ai.tool.name': 'pay',
+      'marquetry.tool.status': 'output-available',
+    })
+    assert.deepEqual(recorder.named('execute_tool weather').attributes, {
+      'gen_ai.operation.name': 'execute_tool',
+      'gen_ai.tool.name': 'weather',
+      'marquetry.tool.status': 'output-error',
+      'error.type': 'RangeError',
+    })
+    assert.false(spanText(recorder.spans()).includes('SECRET'))
     await a11yAudit()
   })
 })
